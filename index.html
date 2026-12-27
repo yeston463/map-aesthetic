@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map Aesthetic · 开源 Web 地图设计技能</title>
+  <meta name="description" content="Map Aesthetic 是为 AI 编程助手打造的开源 Web 地图设计技能。拖动对比地图样式，体验交互案例，下载技能包和地图设计指南。">
+  <meta name="theme-color" content="#f9faf7">
+  <link rel="canonical" href="https://yeston463.github.io/map-aesthetic/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Map Aesthetic · 开源 Web 地图设计技能">
+  <meta property="og:description" content="用同一片地图，对比底图层次、路线样式和标注设计。">
+  <meta property="og:url" content="https://yeston463.github.io/map-aesthetic/">
+  <meta property="og:image" content="https://yeston463.github.io/map-aesthetic/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/relief.webp">
+  <link rel="preload" as="font" href="assets/manrope.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/noto-sc.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview" data-en="Skip to content">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="39" height="39" alt="">Map Aesthetic</a>
+      <nav id="navigation" aria-label="主导航" data-label="Main navigation">
+        <a href="#overview" aria-current="location" data-en="Overview">概览</a>
+        <a href="#examples" data-en="Examples">案例展示</a>
+        <a href="#guides" data-en="Guides">设计指南</a>
+        <a href="#start" data-en="Quick start">快速开始</a>
+      </nav>
+      <div class="actions">
+        <button type="button" id="language" aria-label="Switch to English" data-label="切换到简体中文">
+          <svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><span data-en="中文">EN</span>
+        </button>
+        <button type="button" id="theme" class="icon-button" aria-label="切换深色外观" data-label="Toggle dark mode" aria-pressed="false">
+          <svg aria-hidden="true"><use href="assets/icons.svg#moon"/></svg>
+        </button>
+        <a class="github" aria-label="GitHub" href="https://github.com/yeston463/map-aesthetic" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg><span>GitHub</span><svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg>
+        </a>
+        <button type="button" id="menu" class="icon-button" aria-label="导航菜单" data-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+          <svg aria-hidden="true"><use href="assets/icons.svg#list"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview" aria-labelledby="headline">
+      <div class="wrap intro">
+        <div class="hero-text">
+          <div class="eyebrow"><svg aria-hidden="true"><use href="assets/icons.svg#stack"/></svg><span data-en="Open-source Agent Skill">开源 Agent Skill</span></div>
+          <h1 id="headline"><span data-en="Clearer maps.">让地图更清晰，</span><br><em data-en="Better design.">也更好看。</em></h1>
+          <p data-en="Map Aesthetic guides your AI coding assistant through styling basemaps, routes, labels and controls in your existing web map.">Map Aesthetic 是为 AI 编程助手打造的地图设计技能，帮你优化 Web 地图的底图、图层、标注与交互。</p>
+          <div class="buttons">
+            <a class="button primary" href="#start"><span data-en="Quick start">快速开始</span><svg aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+            <a class="button secondary" href="map-aesthetic.zip" download><svg aria-hidden="true"><use href="assets/icons.svg#download-simple"/></svg><span data-en="Download skill">下载 Skill</span></a>
+          </div>
+        </div>
+      </div>
+      <figure class="compare" aria-label="瑞士因特拉肯地图设计对比" data-label="Map design comparison in Interlaken, Switzerland">
+        <div class="map-art">
+          <img src="assets/atlas.webp" width="2048" height="1280" alt="" draggable="false">
+          <img class="refined" src="assets/relief.webp" width="2048" height="1280" alt="" draggable="false" fetchpriority="high">
+        </div>
+        <div class="slider">
+          <input aria-label="拖动分隔线，对比优化前后的地图" data-label="Drag the divider to compare map styles" type="range" min="0" max="100" value="37">
+          <div class="divider">
+            <div class="compare-tags" aria-hidden="true"><span data-en="Before">优化前</span><span data-en="After">优化后</span></div>
+            <div class="grip"><svg aria-hidden="true"><use href="assets/icons.svg#caret-left"/></svg><svg aria-hidden="true"><use href="assets/icons.svg#caret-right"/></svg></div>
+          </div>
+        </div>
+        <button type="button" class="expand map-control" aria-label="放大对比地图" data-label="Expand the map comparison" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="assets/icons.svg#arrows-out"/></svg>
+        </button>
+        <figcaption>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">© Mapterhorn</a> · <a href="https://www.swisstopo.admin.ch/en/height-model-swissalti3d" target="_blank" rel="noopener">swisstopo</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap examples" id="examples" aria-labelledby="example-title">
+      <div class="section-title">
+        <h2 id="example-title" data-en="Interactive maps">案例展示</h2>
+        <div class="stepper">
+          <button type="button" class="icon-button" aria-label="上一个案例" data-label="Previous example" aria-controls="gallery" disabled><svg aria-hidden="true"><use href="assets/icons.svg#arrow-left"/></svg></button>
+          <button type="button" class="icon-button" aria-label="下一个案例" data-label="Next example" aria-controls="gallery"><svg aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
+        </div>
+      </div>
+      <div class="gallery" id="gallery">
+        <a href="demo/street-atlas-refined/" class="sample" target="_blank" rel="noopener">
+          <div class="print"><img width="800" height="484" src="assets/delivery.webp" alt=""></div>
+          <h3><span data-en="Street delivery">街区配送</span><svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></h3>
+          <p data-en="Trace a route and select each numbered stop.">沿街巷追踪配送路线，点击编号查看站点。</p>
+        </a>
+        <a href="demo/three-directions/?style=dark-monitoring" class="sample" target="_blank" rel="noopener">
+          <div class="print"><img width="800" height="484" src="assets/night.webp" alt=""></div>
+          <h3><span data-en="Night operations">夜间监控</span><svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></h3>
+          <p data-en="Compare three themes at the same zoom level.">切换三种主题，对比同一视野下的色阶与标注。</p>
+        </a>
+        <a href="demo/cultural-atlas/" class="sample" target="_blank" rel="noopener">
+          <div class="print"><img width="800" height="484" src="assets/culture.webp" alt=""></div>
+          <h3><span data-en="Cultural atlas">城市文化地图</span><svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></h3>
+          <p data-en="Filter venues by type and compare annual visits.">按类别筛选文化场所，用符号大小比较访问量。</p>
+        </a>
+        <a href="demo/street-atlas-scene/scene-a/" class="sample" target="_blank" rel="noopener">
+          <div class="print"><img width="800" height="484" src="assets/routes.webp" alt="" loading="lazy"></div>
+          <h3><span data-en="Route planning">多线路运营</span><svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></h3>
+          <p data-en="Change shifts to see active routes and service areas.">切换班次，查看各时段的线路和覆盖片区。</p>
+        </a>
+      </div>
+      <small class="attribution"><span data-en="Illustrative data · Street maps">示例数据 · 街区底图</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></small>
+    </section>
+
+    <section id="guides" class="guides" aria-labelledby="guide-title">
+      <div class="wrap split">
+        <div class="guide-intro">
+          <h2 id="guide-title" data-en="Design guides">设计指南</h2>
+          <p data-en="Start with a map problem or choose a guide for your current SDK.">按常见的地图问题查找设计方法，或直接阅读所用地图引擎的适配指南。</p>
+          <div class="engines">
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/adapters/leaflet.md">Leaflet</a>
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/adapters/mapbox.md">Mapbox GL JS</a>
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/adapters/arcgis.md">ArcGIS JS</a>
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/adapters/amap.md" data-en="AMap">高德地图</a>
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/adapters/baidu.md" data-en="Baidu Maps">百度地图</a>
+          </div>
+        </div>
+        <div class="scenarios">
+          <details name="scenario" open>
+            <summary><svg aria-hidden="true"><use href="assets/icons.svg#path"/></svg><span data-en="Separate routes from roads">让路线从路网中凸显</span></summary>
+            <p data-en="Add a wider casing under the route so it stays visible where it crosses a road. Check a busy junction at several zoom levels.">在路线下方加一层稍宽的描边，让线路穿过道路时依然连贯。选一个繁忙路口，缩放地图检查效果。</p>
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/scenarios/route-road-confusion.md" data-en="Read the route guide">阅读路线指南</a>
+          </details>
+          <details name="scenario">
+            <summary><svg aria-hidden="true"><use href="assets/icons.svg#map-pin"/></svg><span data-en="Keep dense points legible">区分密集的站点</span></summary>
+            <p data-en="Use smaller markers at low zoom and show high-priority sites first. Zoom in to reveal secondary points and names.">远景缩小符号，优先显示重要站点；放大后再逐步显示其他点位和名称。</p>
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/scenarios/dense-points.md" data-en="Read the marker guide">阅读点位指南</a>
+          </details>
+          <details name="scenario">
+            <summary><svg aria-hidden="true"><use href="assets/icons.svg#tag"/></svg><span data-en="Prevent label collisions">减少长标注重叠</span></summary>
+            <p data-en="Keep the words that distinguish similar names. Try a different label position before abbreviating, then check that landmarks remain visible.">优先调整文字位置，缩写时保留能区分相近地名的部分。避让后再确认关键地标没有消失。</p>
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/scenarios/chinese-long-labels.md" data-en="Read the label guide">阅读标注指南</a>
+          </details>
+          <details name="scenario">
+            <summary><svg aria-hidden="true"><use href="assets/icons.svg#devices"/></svg><span data-en="Keep selected sites visible on mobile">避免手机弹窗遮挡选中点</span></summary>
+            <p data-en="Reserve space for the bottom sheet and offset the popup. Test a site near the bottom edge with the panel expanded.">为底部面板预留空间，再调整弹窗偏移。打开面板，点击地图下沿的站点，检查弹窗和选中点能否同时看清。</p>
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/scenarios/mobile-sheet-popup-occlusion.md" data-en="Read the mobile guide">阅读移动端指南</a>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap start" id="start" aria-labelledby="start-title">
+      <h2 id="start-title" data-en="Quick start">快速开始</h2>
+      <ol>
+        <li>
+          <div><h3 data-en="Install the skill">安装技能</h3>
+            <p><a href="map-aesthetic.zip" download data-en="Download skill">下载 Skill</a><span data-en=", unzip it, and put the map-aesthetic folder in the skills directory below for Codex.">，解压后将 map-aesthetic 文件夹放进下方的 Codex 技能目录。</span></p>
+          </div>
+          <div class="snippet">
+            <div class="snippet-bar"><div class="systems"><button type="button" aria-pressed="true">macOS / Linux</button><button type="button" aria-pressed="false">Windows</button></div><button type="button" class="copy" aria-label="复制目录路径" data-label="Copy directory path"><svg aria-hidden="true"><use href="assets/icons.svg#copy"/></svg></button></div>
+            <code class="copy-text" id="folder">~/.agents/skills/</code>
+          </div>
+        </li>
+        <li>
+          <div><h3 data-en="Run it in your map project">在地图项目中使用</h3>
+            <p data-en="Open your project in Codex and send this prompt. If the skill is missing, restart Codex.">用 Codex 打开已有的地图项目，发送这段提示词。如果未识别技能，重启 Codex 后再试。</p>
+          </div>
+          <div class="snippet">
+            <div class="snippet-bar"><span data-en="Example prompt">示例提示词</span><button type="button" class="copy" aria-label="复制提示词" data-label="Copy prompt"><svg aria-hidden="true"><use href="assets/icons.svg#copy"/></svg></button></div>
+            <p class="copy-text" data-en="Use $map-aesthetic to refine this map. Keep the SDK, data and interactions. Reduce basemap clutter, highlight routes and key sites, and compare desktop and mobile screenshots at matching zoom levels.">请用 $map-aesthetic 优化当前地图。保留现有 SDK、数据和交互，降低底图干扰，突出路线与关键站点，并在桌面和手机上用相同视野截图对比。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="30" height="30" alt="">Map Aesthetic</a>
+      <a href="https://github.com/yeston463/map-aesthetic/blob/main/README.zh-CN.md" id="readme" data-en="Documentation">项目文档</a>
+      <a href="https://github.com/yeston463/map-aesthetic/issues" data-en="Issues">问题反馈</a>
+      <a href="LICENSE.txt">MIT License</a>
+      <a href="https://github.com/yeston463/map-aesthetic/tree/main/website" data-en="Credits">地图与素材来源</a>
+    </div>
+  </footer>
+  <dialog id="lightbox" aria-labelledby="map-title">
+    <div class="dialog-heading"><strong id="map-title" data-en="Interlaken, Switzerland">瑞士 · 因特拉肯</strong><button class="icon-button" aria-label="关闭地图" data-label="Close map" type="button" autofocus><svg aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button></div>
+    <div class="map-slot"></div>
+    <p data-en="Drag to compare the route, terrain and labels. This illustrative route is not for navigation.">拖动查看路线、地形和标注的变化。线路为设计示意，不用于导航。</p>
+  </dialog>
+  <div class="notice" role="status"></div>
+</body>
+</html>
