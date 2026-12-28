@@ -14,6 +14,7 @@ const query = name => document.querySelector(`[data-testid="${name}"]`);
 const readout = (name, value) => { query(name).textContent = String(value); };
 const themes = { day: dayTheme, night: nightTheme };
 const BREAKS = [400, 800, 1200];
+const SELECTED_RADIUS = 12;
 const CENTER = [121.4385, 31.2265];
 
 const digest = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))]
@@ -108,7 +109,7 @@ function applyTheme() {
     { id: 'station-selected', target: 'paint', values: {
       'circle-stroke-color': ['case', ['boolean', ['feature-state', 'selected'], false], cartography.selection.color, ['rgba', 0, 0, 0, 0]],
       'circle-stroke-width': cartography.selection.widthPx,
-      'circle-radius': ['case', ['boolean', ['feature-state', 'selected'], false], 12, 0] } },
+      'circle-radius': ['case', ['boolean', ['feature-state', 'selected'], false], SELECTED_RADIUS, 0] } },
   ]);
   readout('style-readout', `${current} · ${theme.id}`);
   renderLegend(theme);
@@ -258,6 +259,18 @@ window.__case = {
     if (f) select(uid, f);
   },
   selected: () => selectedUid,
+  // This flat map draws selection in WebGL, not as a DOM marker. Include the
+  // outer stroke and translate projected CSS pixels to viewport coordinates.
+  markerBox: uid => {
+    if (uid !== selectedUid || !map.getLayer('station-selected')) return null;
+    const feature = features.find(item => item.properties.uid === uid);
+    if (feature?.geometry.type !== 'Point') return null;
+    const point = map.project(feature.geometry.coordinates);
+    const origin = map.getContainer().getBoundingClientRect();
+    const x = point.x + origin.left, y = point.y + origin.top;
+    const r = SELECTED_RADIUS + map.getPaintProperty('station-selected', 'circle-stroke-width');
+    return { left: x - r, right: x + r, top: y - r, bottom: y + r };
+  },
   current: () => current,
   theme: () => themes[current],
   routeDeclared: () => themes[current].cartography.route.color,

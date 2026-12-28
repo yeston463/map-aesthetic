@@ -17,7 +17,7 @@ import { startCaseServer } from '../cases/serve.mjs';
 const exec = promisify(execFile);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECKER = resolve(ROOT, 'skills/map-aesthetic/scripts/consistency.mjs');
-const OUT = resolve(ROOT, 'output/consistency');
+const OUT = resolve(ROOT, process.env.DEMO_EVIDENCE_DIR || 'output/consistency');
 const STYLES = ['light-operations', 'warm-city-guide', 'dark-monitoring'];
 const WIDTHS = '1440,1024,768,390';
 // The second pass opens a popup via ?site=, so the popup geometry rule is
@@ -57,8 +57,14 @@ try {
       .filter(row => row.cell !== 'PASS');
     const popupCells = report.table.find(row => row.rule === 'popup-covers-feature')?.cells ?? [];
     const popupSkipped = popupCells.filter(cell => cell === 'SKIP').length;
+    const unexpectedSkips = nonPass.filter(({ cell, rule, width }) => cell === 'SKIP'
+      && !(['default-popup', 'popup-covers-feature'].includes(rule) && !mode.suffix)
+      && !(rule === 'sheet-covers-selection' && (!mode.suffix || width > 760)));
+    const complete = report.states.map(state => state.width).join(',') === WIDTHS
+      && report.table.length === 27 && report.table.every(row => row.cells.length === report.states.length);
     results.push({ style: name, fails: report.fails, warns: report.warns,
-      nonPass, states: report.states.length, popupSkipped,
+      ...(!complete && { error: 'incomplete rule or viewport coverage' }),
+      nonPass, states: report.states.length, popupSkipped, unexpectedSkips,
       selected: mode.suffix === '-selected' });
   }
 } finally {
@@ -75,6 +81,6 @@ for (const row of results) {
   row.nonPass.forEach(cell => console.log(`  ${cell.width}px ${cell.rule}: ${cell.cell}`));
 }
 const bad = results.filter(row => row.error || row.fails !== 0 || row.warns !== 0
-  || (row.selected && row.popupSkipped > 0));
-console.log(`\n${bad.length ? 'REGRESSION' : 'CLEAN'}: ${bad.length} of ${results.length} directions not clean`);
+  || row.unexpectedSkips.length > 0);
+console.log(`\n${bad.length ? 'REGRESSION' : 'CLEAN'}: ${bad.length} of ${results.length} demo runs not clean`);
 process.exit(bad.length ? 1 : 0);

@@ -23,10 +23,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python -m pip install -r requirements-dev.txt
       - run: python scripts/check_project.py
       - run: python scripts/check_citations.py --offline
       - run: python -m unittest discover -s tests -v
+      - run: python skills/map-aesthetic/scripts/audit_claims.py
+      - run: python scripts/package_skill.py
+      - run: python scripts/verify_skill_package.py
 
   demo:
     runs-on: ubuntu-latest
@@ -41,11 +47,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - run: npm run test:node
+      - run: npm run verify:demo
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: browser-test-results
-          path: test-results/
+          path: |
+            test-results/
+            output/consistency/
           retention-days: 7
 
   cases:

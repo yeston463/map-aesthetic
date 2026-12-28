@@ -120,11 +120,17 @@ function measure(page) {
           if (width > 2 && height > 2) pairs.push([a.tier, b.tier]);
         }
       }
-      // R1 of the case: the three district names are the orientation anchors, so they
-      // must not collide with anything. Street-level (tier 2) collisions are disclosed
-      // as residual, because core Leaflet has no collision engine and none is claimed.
+      // A collision count of zero is also possible if every important label vanished.
+      // Read the actual text within the frame independently of the layer registry.
+      const anchors = [...map.getContainer().querySelectorAll('.map-label.tier-0 span')]
+        .filter(node => {
+          const rect = node.getBoundingClientRect();
+          return node.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+            && rect.width > 0 && rect.height > 0 && rect.left >= box.left && rect.right <= box.right
+            && rect.top >= box.top && rect.bottom <= box.bottom;
+        }).map(node => node.textContent.trim());
       const critical = pairs.filter(([left, right]) => left === 0 || right === 0);
-      return { visible: boxes.length, overlappingPairs: pairs.length, criticalOverlaps: critical.length, pairs };
+      return { visible: boxes.length, anchors, overlappingPairs: pairs.length, criticalOverlaps: critical.length, pairs };
     })();
     const popup = window.__case.popupBox();
     // The content alone can fit while the popup frame and close button are clipped.
@@ -282,19 +288,26 @@ async function runLeaflet(browser, manifest) {
     const imageSha256 = createHash('sha256').update(readFileSync(`${EVIDENCE}/leaflet-${variant}-map.png`)).digest('hex');
     captured[variant] = { shot, pixels, fixed, clip, prefix: 'leaflet', imageSha256 };
 
-    const labelDetail = { overlappingPairs: shot.labels.overlappingPairs,
-                          criticalOverlaps: shot.labels.criticalOverlaps, visible: shot.labels.visible };
+    const labelDetail = ({ overlappingPairs, criticalOverlaps, visible }) => ({ overlappingPairs, criticalOverlaps, visible });
     if (variant === 'improved') {
-      check('aesthetic', `${name} R1 district labels never collide`, shot.labels.criticalOverlaps === 0, labelDetail);
-      check('aesthetic', `${name} R2 no label pair collides`, shot.labels.overlappingPairs === 0, labelDetail);
+      // All tier-0 names are unique and in this desktop extent. Check retention
+      // and collisions together so opening a popup cannot mask a failed state.
+      const required = readData('labels').features.filter(f => f.properties.tier === 0).map(f => f.properties.name);
+      for (const [state, { labels }] of [['selected', shot], ['unselected', pixels]]) {
+        const retained = required.filter(label => labels.anchors.includes(label));
+        check('aesthetic', `${name} ${state} R1 keeps all tier-0 names in the map frame`,
+          required.length > 0 && retained.length === required.length, { required, retained });
+        check('aesthetic', `${name} ${state} R1 tier-0 labels never collide`, labels.criticalOverlaps === 0, labelDetail(labels));
+        check('aesthetic', `${name} ${state} R2 no label pair collides`, labels.overlappingPairs === 0, labelDetail(labels));
+      }
       check('aesthetic', `${name} popup does not cover its own site`, shot.popupOverTarget === 0,
         { popupOverTarget: shot.popupOverTarget, insideMap: shot.popupInsideMap });
     } else {
-      record(`${name} label collisions (recorded, not asserted)`, labelDetail);
+      record(`${name} label collisions (recorded, not asserted)`, labelDetail(shot.labels));
       record(`${name} popup over its own site (recorded)`, { popupOverTarget: shot.popupOverTarget, insideMap: shot.popupInsideMap });
     }
     console.log(`   · ${variant}: ${shot.labels.visible} labels, ${shot.labels.overlappingPairs} overlapping pairs `
-      + `(${shot.labels.criticalOverlaps} involving a district name), ${fixed.metersPerPixel.toFixed(1)} m/px at zoom ${fixed.zoom}`);
+      + `(${shot.labels.criticalOverlaps} involving a tier-0 name), ${fixed.metersPerPixel.toFixed(1)} m/px at zoom ${fixed.zoom}`);
 
     // Mobile: the open sheet is the occluder, and only the improved variant reserves
     // space for it. Baseline is measured, not asserted, because the occlusion is the

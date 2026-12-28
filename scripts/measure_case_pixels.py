@@ -26,13 +26,15 @@ from __future__ import annotations
 import importlib.util
 import hashlib
 import json
+import os
 import statistics
 import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "cases" / "evidence"
+# Follow verify_cases.mjs when a run is isolated from the historical evidence.
+EVIDENCE = Path(os.environ.get("CASE_EVIDENCE_DIR") or ROOT / "cases" / "evidence").resolve()
 
 spec = importlib.util.spec_from_file_location("theme_validator",
                                               ROOT / "skills/map-aesthetic/scripts/validate_theme.py")

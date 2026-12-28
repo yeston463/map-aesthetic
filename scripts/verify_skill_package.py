@@ -193,7 +193,9 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def finish(report: Report, as_json: bool, archive_path: Path) -> int:
-    record = {"archive": str(archive_path), "ok": report.ok, "checks": report.checks}
+    # Keep the tracked verification record portable across developer machines.
+    archive = archive_path.relative_to(ROOT).as_posix() if archive_path.is_relative_to(ROOT) else archive_path.name
+    record = {"archive": archive, "ok": report.ok, "checks": report.checks}
     out = ROOT / "output" / "package-verification.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

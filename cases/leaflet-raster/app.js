@@ -443,9 +443,13 @@ window.__case = {
   measure: () => measure,
   metersPerPixel,
   labelBoxes: () => labelLayers.filter(marker => map.hasLayer(marker)).map(marker => {
-    // DOMRect exposes its edges on the prototype, so spreading it yields nothing.
-    const rect = marker.getElement()?.getBoundingClientRect();
+    // Keep the padded placement box for the case verifier. Adjacent icons can
+    // share padding even when their actual text spans are disjoint.
+    const element = marker.getElement();
+    const rect = element?.getBoundingClientRect();
+    const span = element?.querySelector('span');
     return rect ? { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
+                    text: span?.textContent.trim(), textBox: span?.getBoundingClientRect().toJSON(),
                     tier: marker.properties.tier, siteId: marker.properties.site_id ?? null } : null;
   }).filter(Boolean),
   sheetBox: () => document.querySelector('[data-testid="sheet"]')?.getBoundingClientRect() ?? null,

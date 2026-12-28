@@ -1,6 +1,6 @@
 {
   "name": "map-aesthetic",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "An agent skill for cartographic design and visual refinement across web map SDKs.",
@@ -11,7 +11,7 @@
     "build": "vite build demo --outDir ../dist --emptyOutDir",
     "preview": "vite preview demo --outDir ../dist --host 127.0.0.1 --port 4173 --strictPort",
     "test:browser": "playwright test",
-    "test:node": "node --test tests-node/restore.test.mjs tests-node/case-server.test.mjs tests-node/mapbox-variant.test.mjs tests-node/consistency-checker.test.mjs tests-node/rule-fixtures.test.mjs",
+    "test:node": "node --test tests-node/restore.test.mjs tests-node/case-server.test.mjs tests-node/mapbox-variant.test.mjs tests-node/consistency-checker.test.mjs tests-node/map-observations.test.mjs tests-node/rule-fixtures.test.mjs",
     "case:serve": "node cases/serve.mjs",
     "case:verify": "node scripts/verify_cases.mjs",
     "verify:demo": "node scripts/verify_demo_consistency.mjs",

@@ -49,8 +49,7 @@ def main() -> int:
         "skill": "map-aesthetic",
         "version": version,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "note": "Content-complete rebuild. Earlier .tmp/releases zips are stale and omit "
-                "the executable checkers and the reference files added after 0.2.0.",
+        "note": "Skill-only archive. Repository demos, test fixtures and historical evidence are not included.",
         "files": entries,
     }
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
