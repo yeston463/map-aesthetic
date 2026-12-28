@@ -26,7 +26,7 @@ Sources: [Leaflet reference](https://leafletjs.com/reference.html), [React Leafl
 | Polyline, polygon, circle paths | Native | Use path options or `setStyle`. |
 | GeoJSON features | Native | Resolve per-feature styling; point handling can differ. |
 | Marker icons | Native | Use `Icon`/`DivIcon` and `setIcon`; preserve anchors. |
-| Popups, tooltips, controls | Native plus application CSS | Scope UI styles to the map container. |
+| Popups, tooltips, controls | Native plus application CSS | Scope UI styles to the map container (e.g., `.leaflet-container .leaflet-control-zoom a` and `.leaflet-container .leaflet-control-attribution` in dark themes). |
 | Automatic label collision | Plugin-specific | Never promise Mapbox-like collision behavior from core Leaflet. |
 
 Raster roads, water, and text arrive as pixels. Opacity or a CSS filter cannot independently restyle those features.
