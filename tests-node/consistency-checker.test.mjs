@@ -11,7 +11,7 @@ const CHECKER = resolve(ROOT, 'skills/map-aesthetic/scripts/consistency.mjs');
 
 function fixture(kind) {
   const different = kind === 'different' ? ' class="different"' : '';
-  const hidden = kind === 'hidden' ? '<section hidden><h2>Hidden heading</h2></section>' : '';
+  const hidden = kind === 'hidden' ? '<section hidden><h2>Hidden heading</h2><button style="color:red">Learn more</button><span>TODO</span></section>' : '';
   const pageError = kind === 'error' ? '<script>throw new Error("fixture page crash")</script>' : '';
   const motion = kind === 'motion' ? ' motion' : '';
   return `<!doctype html><html><head><style>
@@ -52,6 +52,9 @@ test('checker distinguishes real findings from hidden or unavailable states', as
       const rows = new Map(report.table.map(row => [row.rule, row.cells[0]]));
       assert.equal(rows.get('button-styles'), 'PASS');
       assert.equal(rows.get('heading-scale'), 'PASS');
+      assert.equal(rows.get('placeholder-text'), 'PASS');
+      assert.equal(rows.get('raw-colour'), 'PASS');
+      assert.equal(rows.get('filler-words'), 'PASS');
       assert.equal(rows.get('annotation-overlap'), 'SKIP');
       assert.equal(rows.get('annotation-outside'), 'SKIP');
       assert.equal(rows.get('popup-covers-feature'), 'SKIP');

@@ -1,22 +1,42 @@
 # Consistency checks
 
-`scripts/consistency.mjs` is the executable form of the checklist. It opens a
-running map page in headless Chrome and reports what a reviewer would otherwise
-have to find by eye.
-
-The premise is borrowed from `Leonxlnx/taste-skill`: **a taste that cannot be
-stated as a rule cannot be checked, and a rule that cannot be checked is an
-opinion.** So each rule here states a fault a designer would mark, a severity, and
-a one-line fix. Nothing in this file needs taste to agree with; it needs the
-numbers.
+Use the project's own checks first. Replace `<skill-dir>` with the installed
+folder. Pick the command for the surface you changed; the examples are independent.
 
 ```bash
-node <skill-dir>/scripts/consistency.mjs <url> \
-  --widths 1440,1024,768,390 [--out dir] [--json]
+python <skill-dir>/scripts/check_anti_patterns.py <source-path>
+python <skill-dir>/scripts/validate_theme.py <theme.json>
+python <skill-dir>/scripts/solve_contrast.py --ground "#f2f4f6" --color "#78828d" --target 4.5
 ```
 
-Exit 1 when anything FAILs, 0 when clean, 2 when the page could not be checked.
-It needs Node 22+ and Playwright.
+The first scans source heuristically; verify findings against the actual code
+path. The second needs `jsonschema` and checks the [theme contract](theme-contract.md),
+including contrast and CIEDE2000 thresholds. The third suggests an OKLCH text
+color for a known solid background. Recheck actual rendering over variable tiles.
+
+For a running page, use Node 22+, Playwright and Chromium. Keep the installed
+`scripts` directory together. The checker looks for Playwright in the calling
+project as well as beside the script. `PLAYWRIGHT_PATH` can name a module entry.
+
+```bash
+node <skill-dir>/scripts/consistency.mjs <url> --widths 1440,390 --out <report-dir>
+node <skill-dir>/scripts/consistency.mjs <url> --widths 390 --ready '#map.ready' --click '#station-11' --after '.leaflet-popup' --json
+```
+
+Replace selectors with the project's own signals. For each width the checker
+loads a fresh page and records **one state**, after the optional single click.
+`--ready` and `--after` wait for a matching element to be attached, not just
+visible. Use a state-specific selector when the action loads data asynchronously.
+Without `--after` the original readiness check is repeated. Without `--ready`
+the checker uses `[data-testid="ready"][data-state="ready"]` if the status
+element exists, otherwise a 1.2 s fallback. It also checks fonts, exposed map
+loading/movement and short animations. None of these detects all async work.
+
+`--out` writes `consistency.json`; `--json` prints the same report. Inspect
+`states[].map` for engine, hook, zoom and measurement sources. `results[id]` is
+an array of findings or `null` with a reason in `skips[id]`. Exit 1 includes
+load, readiness, action and page errors; 0 means no FAIL (possibly WARN or SKIP);
+2 means the checker could not run. See [observation limits](#adapting-the-rules-to-a-project).
 
 ## The rules
 
@@ -24,7 +44,7 @@ It needs Node 22+ and Playwright.
 
 | Rule | Severity | Fault |
 | --- | --- | --- |
-| `text-contrast` | FAIL | Text below 4.5:1 against its ground (3:1 for large text). The ground is found by walking up the tree, so a label on a coloured card is measured against the card, not the page. |
+| `text-contrast` | FAIL | Text below 4.5:1 against a known solid ground (3:1 for large text). The scan omits uncertain samples such as translucent text and text over map imagery. |
 | `body-size` | WARN | A paragraph under 12px. A map panel's note works at 11–12px; running text does not. |
 | `tap-target` | WARN | A control under 44px on a touch screen, under 32px with a pointer. |
 
@@ -41,10 +61,11 @@ It needs Node 22+ and Playwright.
 
 | Rule | Severity | Fault |
 | --- | --- | --- |
-| `annotation-overlap` | FAIL | Two labels overlap. |
-| `annotation-outside` | FAIL | A label leaves the canvas. |
+| `annotation-overlap` | FAIL | Two in-view label rectangles intersect by more than 1 CSS px on both axes. |
+| `annotation-outside` | FAIL | A partially visible label crosses a map edge by more than 1 CSS px. |
 | `popup-covers-feature` | FAIL | The popup covers the feature it describes. |
-| `legend-correspondence` | FAIL | A bound legend colour cannot be found among SVG colours or pattern fills. This is a one-way heuristic, not proof that every map colour has a legend entry. |
+| `sheet-covers-selection` | FAIL | A visible sheet intersects the selected marker or the full popup shell. |
+| `legend-correspondence` | FAIL | A bound legend colour is missing from the observable palette. This is a one-way check. |
 | `attribution-present` | FAIL | The map carries only the engine's name; the data source is not named. |
 | `controls-reachable` | WARN | No zoom control, or one under 28px. |
 
@@ -87,20 +108,49 @@ class that has no member, a source that was swapped without being recorded.
 
 ## Adapting the rules to a project
 
-The rules read the page, not the project, so they work on any map. But they look
-for conventions that are this skill's, not everyone's:
+**Start with the DOM.** A single `.leaflet-container` or `.maplibregl-map`
+enables checks of standard zoom controls and attribution. Open compact credits to
+check their legibility. Custom controls require separate inspection. An unknown
+engine skips SDK-specific rules. Use `data-map-root` for generic DOM geometry.
 
-- `annotation-overlap` and `annotation-outside` need a `window.__demo.labelBoxes()`
-  that returns the rendered boxes of the labels. A project that exposes the same
-  shape gets the two rules for free; one that does not gets them skipped.
-- `popup-covers-feature` needs `window.__demo.markerBox(id)` and `selected()`.
-- `legend-correspondence` reads the legend's `data-color` attribute and the SVG
-  fills on the page. It compares normalised hex, so `#14558a` and
-  `rgb(20, 85, 138)` match.
+**Add only the missing observations.** If the project allows a test-only hook,
+expose synchronous readers on `window.__mapAesthetic`. The bundled pages also
+support `__demo` or `__case` (first available object wins, no merging). All boxes
+use viewport CSS pixels, with finite `left`, `top`, `right`, `bottom`, as in
+`getBoundingClientRect()`. Do not mix canvas device pixels and map-local pixels.
 
-A rule without the required observation surface is reported as `SKIP`, not as a
-pass. `popup-covers-feature` is also skipped when no popup is open. Run the checker
-on the relevant interaction state as well as the initial page. Its DOM-based colour
-estimate cannot reliably measure text over map canvas, imagery, transparency or
-gradients; independently inspect and measure those states. A clean run does not
-establish WCAG conformance.
+| Observation | DOM inside the root | Optional hook |
+| --- | --- | --- |
+| Map | One recognized container | `map` (SDK instance with `getContainer()` to choose among maps), `mapBox()` |
+| Labels | Text ranges in `[data-map-label]`, `.map-label`, `.leaflet-tooltip` | `labelBoxes()` → array of boxes with `text` and optional tighter `textBox` |
+| Popup | One visible SDK popup or `[data-map-popup]` | `popupFrameBox()` → outer rectangle |
+| Selection | One `[data-map-marker="ID"][aria-selected="true"]` | `selected()` → ID, `markerBox(id)` → rectangle or `null` |
+| Sheet | One visible `[data-map-sheet]` | `sheetBox()` → rectangle or `null` (also works for sibling panels) |
+| Legend | `[data-map-legend] [data-color]` or `[data-testid="legend"] [data-color]` | `legendColors()` → array of `{ text, bound }`; `mapColors()` → array of CSS colors |
+
+For example, with a MapLibre instance and a sibling sheet in the app's test build:
+
+```js
+window.__mapAesthetic = {
+  map,
+  selected: () => selectedId,
+  markerBox: id => markers.get(id)?.getElement()?.getBoundingClientRect() ?? null,
+  sheetBox: () => document.querySelector('.sheet.open')?.getBoundingClientRect() ?? null,
+};
+```
+
+- For WebGL circles use `map.project()` plus the map's viewport origin and
+  rendered radius including stroke on a flat, unscaled map. Check the actual
+  transform for pitched or scaled views. A missing target skips both overlap
+  rules. The built-in MapLibre check excludes the triangular pointer when testing
+  the marker, but includes the whole shell against a sheet. Check clipping,
+  close-button reachability and stacking order separately.
+- No label geometry means SKIP, including canvas glyphs. `map.overlapPairs`
+  counts pairs up to 10,000 (`overlapCapped`); at most eight examples are listed.
+  Multiline boxes and rotations are approximations. Compare priority names with
+  source data; lower counts can result from hiding labels.
+- Without `mapColors()`, the palette comes from Leaflet SVG/marker styles or
+  MapLibre `map.getStyle()` fill, line and circle paint. Supported outputs include
+  hex, RGB/HSL, `case`, `match`, `step` and `interpolate` stops. An unmatched
+  binding with unresolved dynamic paint is SKIP. A match says nothing about
+  class meaning, actual pixels, visibility of any one feature or WCAG compliance.

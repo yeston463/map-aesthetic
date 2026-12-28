@@ -4,9 +4,10 @@ The failures below are not taste judgements. They are the specific things that m
 map read as machine-made, and each one is stated so that a script or a person can
 decide it.
 
-This file is the companion to [cartographic design](cartographic-design.md): that
-one says what a map should do, this one says what it must not do. Where the two
-overlap, this one is the stricter.
+Use the relevant section to diagnose a visible problem. The reader's task,
+data semantics, accessibility and provider constraints take precedence over
+illustrative defaults. See [cartographic design](cartographic-design.md) for
+tradeoffs involving layer ownership or scale.
 
 Not every line below is exercised by the bundled demo, and not every number is
 enforced by a script. [Implementation status](implementation-status.md) records,
@@ -17,18 +18,18 @@ this document. Read it before treating a passing check as full compliance.
 
 ## 1. The hard red lines
 
-### 1.1 No default street basemap under a data layer
+### 1.1 A street basemap that overpowers the data
 
 A default provider street tile set is a photo of somebody else's design decisions:
 its colours, its label sizes and its hierarchy were chosen for a general-purpose
 map, not for this data. Under a thematic layer it reads as noise, and the data
 looks pasted on.
 
-- Never use a default OpenStreetMap raster tile set (`tile.openstreetmap.org`) as
-  the basemap of a themed map. The exception is a navigation street view, where the
-  street image is the content.
-- Never stack a data layer on a basemap whose hierarchy the data cannot outrank.
-  If the base is louder than the data, remove the base, mute it, or replace it.
+- Check where the existing basemap competes with data. Street detail may be
+  essential for navigation. On a fixed raster base, isolate the overlay with
+  casing, outlines or label backing. Preserve the source and its attribution.
+- Mute competing details only on layers the project can edit. A different
+  provider or a new data source needs explicit scope and appropriate rights.
 - The check is not "is it pretty" but "does the eye land on the data first". If a
   reader's first click is on the basemap, the basemap won.
 
@@ -153,6 +154,10 @@ Rules that travel with them:
 
 ## 3. Layer rendering
 
+The following recipes describe one operations-map treatment. Use them only
+when they solve the observed problem. A glow on every station can hide the
+only alert, and a floating legend may cover the very comparison it explains.
+
 ### 3.1 Polygons
 
 - Fill opacity 0.35 at rest, 0.65 on hover, with the transition eased and short
@@ -182,13 +187,13 @@ count. A radius that means nothing is a decoration.
 
 - Every interactive feature sets `cursor: pointer`. A feature that responds to a
   click and does not say so is a trap.
-- A camera move is a smooth transition, not a jump. The API and the unit are
+- When a camera tour helps orientation, the API and the unit are
   SDK-specific: Leaflet uses `map.flyTo(latlng, zoom, { duration: 1.6 })`
   (seconds), Mapbox GL JS / MapLibre use
-  `map.flyTo({ center, duration: 1600, essential: true })` (milliseconds).
+  `map.flyTo({ center, duration: 1600 })` (milliseconds).
   `essential` is a Mapbox/MapLibre option and **does not exist in Leaflet**.
-  Under reduced motion, shorten the duration through the engine's handling of
-  `prefers-reduced-motion`; do not remove the move.
+  Respect `prefers-reduced-motion`: apply the required destination without a
+  decorative flight. Do not mark a decorative transition essential.
 - An instant `animate: false` pan is correct for a boundary correction after a
   selection, and wrong as a substitute for a camera tour. Name which one an
   interaction is, so a checker does not have to guess.
@@ -199,8 +204,9 @@ count. A radius that means nothing is a decoration.
 
 ## 4. Floating interface and typography
 
-A map is the page. The panel is an instrument on top of it, not a page with a
-picture in it.
+For an exploration-first, full-screen experience the design premise is:
+**A map is the page.** For repeated comparisons a docked list can work better.
+Choose using the [occupied layout](design-direction.md), not a fixed panel width.
 
 ### 4.1 The floating panel
 

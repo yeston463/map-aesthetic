@@ -17,8 +17,8 @@
 
 ## 3. 编辑表面 (Editable Surfaces)
 
-- **SDK 弹窗配置**：Leaflet Popup / Mapbox Popup 的 `offset`、`autoPan`、`autoPanPadding`、`maxWidth`。
-- **移动端视口协调逻辑**：平移居中函数（`setView` / `flyTo` / `easeTo`）中的 `padding` 选项（如 `padding: { bottom: 168, top: 40, left: 20, right: 20 }`）。
+- **SDK 弹窗配置**：Leaflet Popup 可检查 `offset`、`autoPan`、`autoPanPadding` 和 `maxWidth`。Mapbox GL JS 的 Popup 和相机是不同对象，不要把 Leaflet 自动平移参数照搬过去。
+- **视口协调逻辑**：从地图与面板实测边界计算可用区域。根据实际 SDK 支持的相机内边距或像素平移 API 实现；不要假定所有 `setView` 都接受 `padding`。
 - **CSS 响应式布局**：底部抽屉（Bottom Sheet）的最大高度、折叠态（Collapsed）高度与伸缩手柄（Handle）。
 
 ## 4. 优先调整顺序 (Priority Adjustment Order)
@@ -52,7 +52,7 @@
 ## 7. 能力不足时的替代方案 (Fallbacks When Capability Is Lacking)
 
 - **老旧 SDK 不支持 `padding` 视口平移参数**：
-  - 前端算法：在执行 `map.panTo(latlng)` 前，先利用 `map.project(latlng)` 将经纬度转为容器像素，加上 Y 轴负偏移（如 `-sheetHeight / 2`），再由 `map.unproject` 逆转回经纬度进行定位。
+   - 将弹窗外框和目标的并集与可用区域在同一屏幕坐标系里比较，计算水平和垂直方向的最小平移。确认 SDK 平移参数表示的是相机移动还是画面移动，平移结束后复测。若并集比可用区域大，改用抽屉展示详情，不要反复平移。
 
 ## 8. 验收方法 (Acceptance Methods)
 

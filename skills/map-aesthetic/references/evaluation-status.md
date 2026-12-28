@@ -8,9 +8,9 @@ skill changes what an agent produces. Only the first two have evidence so far.
 
 | Statement | Evidence | Scope |
 | --- | --- | --- |
-| The 35 executable rules can fire and can stay silent | `tests-node/rule-fixtures.test.mjs`: one violation fixture and one compliant fixture per rule; 26 browser + 9 static; `output/rule-coverage.json` | Synthetic fixtures written by hand. Proves the rules are not dead code. Proves nothing about real projects. |
+| The 36 executable rules can fire and can stay silent | `tests-node/rule-fixtures.test.mjs`: one violation fixture and one compliant fixture per rule; 27 browser + 9 static; `output/rule-coverage.json` | Synthetic fixtures written by hand. Proves the rules are not dead code. Proves nothing about real projects. |
 | The bundled demo has no finding from any implemented rule in the states visited | `npm run verify:demo`: three directions × four widths, with and without an open popup; `output/consistency/` | One hand-authored page. SKIP cells are reported, not counted as PASS. |
-| The documented claims still match the demo source | `scripts/audit_claims.py`: 17 claims, `output/claim-audit.json` | Internal consistency of the repository, not design quality. |
+| The documented claims still match the demo source | `scripts/audit_claims.py`: 21 claims, `output/claim-audit.json` | Internal consistency of the repository, not design quality. |
 | The release archive contains exactly the reviewed files | `scripts/verify_skill_package.py`: manifest, hashes, links, frontmatter, syntax | Packaging integrity. Not a runtime load test. |
 
 All of the above are **authored artefacts checked against authored rules**. A
@@ -41,12 +41,14 @@ agent given this skill would produce a better page.
    and `rule_status PENDING_USER_CONFIRMATION`, and the rater sheet says
    `UNCONFIRMED_BEFORE_EXECUTION` — a provenance gap that was recorded, not
    silently repaired.
-3. **No end-to-end load test.** The package has valid frontmatter and resolves
-   its own links, but no agent runtime has been shown to load this archive as a
-   skill and follow it on a fresh project. That is a separate integration test.
-4. **No cross-project validation.** Every passing run to date is on the bundled
-   synthetic case. Leaflet, MapLibre, ArcGIS, AMap and Baidu adapters are
-   documentation, not verified behaviour across real SDK versions.
+3. **No automatic discovery result for this revision.** The repository's
+   `output/agent-skill-load-report.md` records one 0.2.0 exercise: an agent was
+   given the extracted path, read the entry, edited a sandbox copy of a bundled
+   example and ran checks. This is historical load evidence, not a test of the
+   current package, automatic discovery or a new project's design outcome.
+4. **No cross-project validation.** The local Leaflet and MapLibre fixtures do
+   not verify behavior on unrelated products, other SDK versions or commercial
+   services. The MapLibre fixture is not a Mapbox GL JS runtime test.
 
 ## Protocol for a real effectiveness result
 

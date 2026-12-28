@@ -5,7 +5,8 @@ actually true of the bundled demo?** It exists because "the checkers pass" and
 "the guidance is implemented" are different statements, and earlier rounds
 sometimes reported the first as if it were the second.
 
-Re-check the ledger after any edit to the demo or to these references:
+Maintainers: re-check the ledger from a repository checkout after edits to the
+demo or these references. An installed ZIP lacks the demo and test evidence.
 
 ```bash
 python <skill-dir>/scripts/audit_claims.py          # 21 claims, evidence + doc anchors
@@ -39,7 +40,7 @@ output; see [evaluation status](evaluation-status.md).
 | `theme-measurement` | IMPLEMENTED | `scripts/measure_demo_themes.py` exports the palettes from their ES modules and measures them with the shipped validator's CIEDE2000 / deuteranopia / WCAG functions. Seven measurements were below threshold and were fixed by small colour edits: quiet-ground separation, no-data vs lowest class, and one colour-blind class pair. Result: `output/theme-measurements.json`, 0 failures. |
 | `attribution` | IMPLEMENTED | A named source sits on the map, independent of the optional raster comparison layer. |
 | `deep-link` | IMPLEMENTED | `?style=…&site=S01` opens a popup on load, so `popup-covers-feature` is evaluated rather than SKIP at every width. |
-| `rule-fixtures` | IMPLEMENTED | 26 browser + 9 static rules each have a violation fixture and a compliant fixture. |
+| `rule-fixtures` | IMPLEMENTED | 27 browser + 9 static rules each have a violation fixture and a compliant fixture. |
 
 ## What the checks actually cover
 
@@ -79,5 +80,5 @@ state was visited, or the design is good.
 4. An effectiveness result. One blind pair recorded a relative preference for
    the control arm with no dimension scores; nothing here replaces a
    comparative agent run. See [evaluation status](evaluation-status.md).
-5. A real runtime load test: no agent has been shown to load the packaged ZIP
-   as a skill and follow it on a fresh project.
+5. A fresh-project test of automatic discovery. The historical 0.2.0 load
+   exercise used an explicit path and a sandbox copy of a repository example.

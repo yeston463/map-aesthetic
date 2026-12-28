@@ -26,6 +26,7 @@ Redact credentials and sensitive content from logs, screenshots, and shared arti
 | Sparse points | Working view, selected point, long popup | Unclear anchors, excessive symbol weight, occlusion |
 | Dense points | Overview, cluster transition, detail | Noise, unstable categories, blocked targets |
 | Routes | Overview and detailed turn or crossing | Broken continuity, base competition, hidden endpoints |
+| Shaded relief | Matched light slope, dark valley, shoreline and selected stop | Inverted light, contour seams, shifted water mask, route lost in shade, hidden summit or endpoint |
 | Thematic polygons | Adjacent classes, missing data, legend | Misleading values, opacity overlap, illegible boundaries |
 | Imagery or raster base | Bright and dark regions, overlays | Text contrast, uneditable baked-in labels |
 | Panel-heavy application | Panel open/closed, results, popup | Geography hidden by UI, unusable visible area |
@@ -79,13 +80,38 @@ Compare these observations with the recorded primary task:
 - Provider attribution and required branding remain unobstructed and legible.
 - No accidental crop, scroll overflow, or overlay covers a required action.
 
-Record concrete findings with a screenshot reference and affected state.
+### Compare, revise and recheck
+
+Open the matched frames side by side. At reduced size identify the dominant
+shape or cluster without reading the panel. At actual size trace the requested
+action, checking the busiest crossing, longest name or nearest edge. Describe
+the position of a visible change; a capture path alone is not a finding.
+
+| Change | Check for improvement | Check for lost information |
+| --- | --- | --- |
+| Declutter | Count overlapping pairs at the same scale | List which required names remain readable out of the original in-view set; check unique names and anchor identity |
+| Emphasize a route | Trace each bend across roads and fills | Locate both endpoints, the next turn and relevant road names |
+| Calm an area map | Compare two neighbors using the key | Check a zero, a missing observation and a selected class against the data |
+| Move details | Open the same result by its visible control | Verify the marker, popup frame, close control and context after motion; report any change in camera |
+
+Choose the required features **before** editing. A missing or empty reference
+set cannot establish retention. For canvas or raster text without reliable
+boxes, report a visual comparison of named landmarks instead of an invented
+count. A box on the map is not proof that the words are legible or unobscured.
+
+Correct the largest remaining conflict on its owning surface. Repeat the same
+capture and check a neighboring state for regressions. Keep the stronger version
+or explain the unresolved tradeoff. Record what was actually inspected with the
+screenshot reference and affected state.
 Do not replace inspection with a subjective numeric beauty score.
 Use an image diff as supporting evidence only; intended layout changes also produce diffs.
 Avoid hard pixel thresholds for maps whose labels or tiles vary between requests.
 
 ## 6. Exercise interaction
 
+Use visible controls first. A programmatic state change can set up a fixture,
+but does not test the button. Compare the map with its list and legend after
+the action: a changed count alone does not demonstrate that a route was drawn.
 Pan and zoom with the input methods relevant to the application.
 Select overlapping features and verify that the chosen target remains identifiable.
 Open and close representative popups, panels, search results, and layer controls.

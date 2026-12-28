@@ -117,14 +117,14 @@ CLAIMS = (
         "ramp direction, the class breaks and the count per class. It is collapsible with a 44px "
         "control and folds automatically when a popup would overlap it."),
     Claim(
-        "hud-compass", "SKILL.md", "A map is not the interface",
+        "hud-compass", "references/implementation-status.md", "three distinct north indicators",
         "demo/three-directions/hud.js", r"function compassSvg\(kind\)", "present",
         "IMPLEMENTED",
         "Three different north indicators: a thin-line rose (operations), a dashed seal with a "
         "serif north character (city guide), and a 24-tick instrument dial (monitoring). They "
         "state 000 degrees rather than pretending to be bearing instruments."),
     Claim(
-        "hud-yields", "SKILL.md", "Coordinate overlays and side panels",
+        "hud-yields", "references/implementation-status.md", "folds the legend while a popup is open",
         "demo/three-directions/app.js", r"function syncHudWithPopup\(\)", "present",
         "IMPLEMENTED",
         "Leaflet's transformed mapPane traps every pane in one stacking context, so a popup can "
@@ -172,16 +172,16 @@ CLAIMS = (
         "IMPLEMENTED",
         "A named source is present on the map, independent of the optional raster layer."),
     Claim(
-        "deep-link", "SKILL.md", "Make the judgement executable",
+        "deep-link", "references/implementation-status.md", "`?style=…&site=S01` opens a popup on load",
         "demo/three-directions/app.js", r"params\.get\('site'\)", "present",
         "IMPLEMENTED",
         "?site=S01 opens a popup on load, so popup-covers-feature is actually evaluated instead "
         "of being SKIP at every width."),
     Claim(
-        "rule-fixtures", "SKILL.md", "A taste that cannot be stated as a rule cannot be checked",
+        "rule-fixtures", "references/implementation-status.md", "27 browser + 9 static rules each have a violation fixture and a compliant fixture",
         "tests-node/rule-fixtures.test.mjs", r"const BROWSER_CASES = \{", "present",
         "IMPLEMENTED",
-        "26 browser + 9 static rules each have a violation fixture and a compliant fixture; "
+        "27 browser + 9 static rules each have a violation fixture and a compliant fixture; "
         "the record is output/rule-coverage.json."),
 )
 

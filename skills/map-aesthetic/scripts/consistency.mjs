@@ -4,15 +4,15 @@
 // Usage:
 //   node consistency.mjs <url> [--widths 1440,1024,820,768,390] [--out dir]
 //     [--page map|console|guide|wall] [--primary "<main action>"]
-//     [--json] [--quick]
+//     [--ready <selector>] [--click <selector> [--after <selector>]] [--json]
 //
-// It opens the page in its own headless Chrome, walks every screen at each width,
-// and prints every finding as FAIL or WARN with the element, what is wrong and a
-// one-line fix, then a table of every check as PASS, WARN or FAIL.
+// It samples one state per width in a fresh Chromium page and prints every
+// finding as FAIL or WARN with the element, what is wrong and a
+// one-line fix, then a table of every check as PASS, WARN, FAIL or SKIP.
 //
 // FAIL: the builder must fix it, or report why it is false.
 // WARN: look at it.
-// Exit 1 when anything FAILs, 0 when clean, 2 when the page could not be checked.
+// Exit 1 for FAIL (including load/action errors), 0 for no FAIL, 2 for CLI errors.
 //
 // The idea is taken from Leonxlnx/taste-skill's consistency.mjs: a taste that
 // cannot be stated as a rule cannot be checked, and a rule that cannot be checked
@@ -25,6 +25,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
+import { inspectMap } from './map-observations.mjs';
 
 async function loadPlaywright() {
   const candidates = [process.env.PLAYWRIGHT_PATH, 'playwright'].filter(Boolean);
@@ -37,7 +38,11 @@ async function loadPlaywright() {
   for (const candidate of candidates) {
     try {
       const specifier = isAbsolute(candidate) ? pathToFileURL(candidate).href : candidate;
-      return await import(specifier);
+      // require.resolve() can select Playwright's CommonJS entry in the
+      // calling project, even when this installed script is an ES module.
+      const module = await import(specifier);
+      const playwright = module.chromium ? module : module.default;
+      if (playwright?.chromium?.launch) return playwright;
     } catch {
       // try the next candidate
     }
@@ -73,18 +78,22 @@ const RULES = [
         const [hi, lo] = a > b ? [a, b] : [b, a];
         return (hi + 0.05) / (lo + 0.05);
       };
-      // The effective ground behind a text node: walk up until a background is found.
+      // Transparent document backgrounds expose the browser's white page, not
+      // black. Do not substitute a container color for tiles or a canvas.
       const groundOf = (el) => {
         let node = el;
-        while (node && node !== document.documentElement) {
-          const bg = getComputedStyle(node).backgroundColor;
+        while (node) {
+          if (node.matches('.leaflet-container, .maplibregl-map, [data-map-root]')) return null;
+          const style = getComputedStyle(node);
+          if (style.backgroundImage !== 'none') return null;
+          const bg = style.backgroundColor;
+          if (!bg.startsWith('rgb(') && !bg.startsWith('rgba(')) return null;
           const m = bg.match(/[\\d.]+/g);
-          if (m && (m.length < 4 || Number(m[3]) > 0.9)) {
-            if (!(m.length < 4 && Number(m[3]) === 0)) return bg;
-          }
+          if (m && (m.length === 3 || Number(m[3]) === 1)) return bg;
+          if (m && Number(m[3]) > 0) return null;
           node = node.parentElement;
         }
-        return getComputedStyle(document.body).backgroundColor;
+        return 'rgb(255, 255, 255)';
       };
       const seen = new Set();
       document.querySelectorAll('body *').forEach(el => {
@@ -94,17 +103,23 @@ const RULES = [
         if (!el.getClientRects().length) return;
         const style = getComputedStyle(el);
         if (style.visibility === 'hidden' || style.display === 'none') return;
-        if (Number(style.opacity) < 0.5) return;
+        // Blended foregrounds and inherited opacity require pixel sampling.
+        if (!style.color.startsWith('rgb(')) return;
+        for (let node = el; node; node = node.parentElement) {
+          if (Number(getComputedStyle(node).opacity) !== 1) return;
+        }
         const size = parseFloat(style.fontSize);
         const weight = Number(style.fontWeight) || 400;
         const large = size >= 24 || (size >= 18.66 && weight >= 700);
         const need = large ? 3 : 4.5;
-        const r = ratio(style.color, groundOf(el));
+        const ground = groundOf(el);
+        if (!ground) return;
+        const r = ratio(style.color, ground);
         if (r === null || r >= need) return;
-        const key = style.color + '|' + groundOf(el);
+        const key = style.color + '|' + ground;
         if (seen.has(key)) return;
         seen.add(key);
-        results.push({ text: text.slice(0, 40), color: style.color, ground: groundOf(el),
+        results.push({ text: text.slice(0, 40), color: style.color, ground,
           ratio: Number(r.toFixed(2)), need });
       });
       return results;
@@ -113,13 +128,8 @@ const RULES = [
   {
     id: 'body-size',
     severity: 'warn',
-    fix: 'a paragraph is under 13px; a panel note may be 11px',
+    fix: 'keep running text at 12px or larger and map overlays at least 10px',
     check: `(() => {
-      // The 16px floor belongs to a marketing page. A map panel is a dense, fixed
-      // instrument: its notes are read at a glance next to the map, and 11-12px is
-      // the working size there. What still matters is that a paragraph of running
-      // text is not smaller than 13px, and that nothing in the map's own overlay is
-      // below 10px, where it stops being legible.
       const results = [];
       document.querySelectorAll('p, li, dd').forEach(el => {
         if (el.children.length) return;
@@ -133,7 +143,7 @@ const RULES = [
         if (size >= 12) return;
         results.push({ text: text.slice(0, 40), size, kind: 'paragraph' });
       });
-      document.querySelectorAll('.leaflet-container span, .leaflet-container div').forEach(el => {
+      document.querySelectorAll(':is(.leaflet-container, .maplibregl-map) :is(span, div)').forEach(el => {
         if (el.children.length) return;
         if (!el.getClientRects().length) return;
         const text = (el.textContent || '').trim();
@@ -159,7 +169,7 @@ const RULES = [
       const results = [];
       document.querySelectorAll('button, a[href], select, input').forEach(el => {
         // A link inside the attribution is a credit, not a control.
-        if (el.closest('.leaflet-control-attribution')) return;
+        if (el.closest('.leaflet-control-attribution, .maplibregl-ctrl-attrib')) return;
         // A checkbox or a radio is sized by its own box; its label is the target.
         if (el.type === 'checkbox' || el.type === 'radio') return;
         const rect = el.getBoundingClientRect();
@@ -290,6 +300,7 @@ const RULES = [
       const results = [];
       const seen = new Set();
       document.querySelectorAll('body *').forEach(el => {
+        if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
         const style = getComputedStyle(el);
         ['color', 'backgroundColor', 'borderTopColor', 'fill', 'stroke'].forEach(prop => {
           const hex = toHex(style[prop]);
@@ -306,95 +317,33 @@ const RULES = [
   },
   {
     id: 'opaque-fill',
+    map: true,
     severity: 'fail',
-    fix: 'a thematic polygon over a basemap fills at 0.35, not 1.0',
-    check: `(() => {
-      const results = [];
-      // Only the thematic area counts. The basemap's own land and water fills are
-      // opaque by nature, and a half-transparent river is not a river.
-      const panes = [...document.querySelectorAll('.leaflet-pane')]
-        .filter(pane => /districts/.test(pane.className));
-      const paths = [];
-      panes.forEach(pane => paths.push(...pane.querySelectorAll('path')));
-      paths.forEach(el => {
-        // A no-data hatch lives in <defs><pattern> inside the same SVG. Those
-        // helper paths are opaque by construction and are not thematic areas.
-        if (el.closest('defs, pattern, marker, clipPath, mask')) return;
-        const style = getComputedStyle(el);
-        const value = Number(style.fillOpacity);
-        if (!Number.isFinite(value) || value < 0.99) return;
-        // A full-opacity fill is right for a mask and for a selection, so the
-        // finding says what it might be rather than asserting a defect.
-        results.push({ fill: style.fill, fillOpacity: style.fillOpacity });
-      });
-      return results.slice(0, 8);
-    })()`,
+    fix: 'check whether an opaque thematic polygon hides necessary basemap context',
   },
   {
     id: 'cursor-pointer',
+    map: true,
     severity: 'warn',
     fix: 'an interactive feature needs cursor: pointer',
-    check: `(() => {
-      const results = [];
-      document.querySelectorAll('.leaflet-interactive').forEach(el => {
-        const style = getComputedStyle(el);
-        if (style.cursor === 'pointer') return;
-        results.push({ tag: el.tagName.toLowerCase(), cursor: style.cursor,
-          className: String(el.getAttribute('class') || '').slice(0, 40) });
-      });
-      return results.slice(0, 6);
-    })()`,
   },
   {
     id: 'default-popup',
+    map: true,
     severity: 'warn',
     fix: "the engine's default popup is a white box with a heavy shadow; restyle it",
-    check: `(() => {
-      const wrapper = document.querySelector('.leaflet-popup-content-wrapper');
-      if (!wrapper) return [];
-      const style = getComputedStyle(wrapper);
-      const radius = parseFloat(style.borderRadius) || 0;
-      const shadow = style.boxShadow;
-      const heavy = /rgba\\(0,\\s*0,\\s*0,\\s*0\\.5\\)|rgb\\(0,\\s*0,\\s*0\\)/.test(shadow);
-      if (radius > 0 && !heavy) return [];
-      return [{ borderRadius: style.borderRadius, boxShadow: shadow.slice(0, 60) }];
-    })()`,
   },
   {
     id: 'pin-density',
+    map: true,
     severity: 'warn',
     fix: 'above 30 points use circles, a cluster layer or a hexbin layer',
-    check: `(() => {
-      // A pin is an image icon. A circle marker is a path. Count the image icons.
-      const pins = document.querySelectorAll('.leaflet-marker-icon img');
-      if (pins.length <= 30) return [];
-      return [{ pinCount: pins.length,
-        note: 'this many pin icons will cover the map' }];
-    })()`,
   },
   {
     id: 'attribution-legible',
+    map: true,
     severity: 'fail',
     fix: 'the attribution must stay visible and legible',
-    check: `(() => {
-      const controls = [...document.querySelectorAll('.leaflet-control-attribution')];
-      if (!controls.length) return [];
-      const results = [];
-      controls.forEach(el => {
-        const style = getComputedStyle(el);
-        if (style.display === 'none' || style.visibility === 'hidden') {
-          results.push({ what: 'hidden' });
-          return;
-        }
-        if (Number(style.opacity) < 0.5) {
-          results.push({ what: 'faded', opacity: style.opacity });
-          return;
-        }
-        const size = parseFloat(style.fontSize);
-        if (size && size < 9) results.push({ what: 'too small', fontSize: size });
-      });
-      return results;
-    })()`,
   },
   {
     id: 'tabular-numbers',
@@ -425,139 +374,45 @@ const RULES = [
   // --- 地图专有 ------------------------------------------------------------
   {
     id: 'annotation-overlap',
+    map: true,
     severity: 'fail',
-    fix: 'two labels overlap; drop the lower-priority one or move it',
-    check: `(() => {
-      if (!window.__demo?.labelBoxes) return null;
-      const boxes = window.__demo.labelBoxes();
-      const results = [];
-      for (let i = 0; i < boxes.length; i += 1) {
-        for (let j = i + 1; j < boxes.length; j += 1) {
-          const a = boxes[i], b = boxes[j];
-          const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-          const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-          if (w > 1 && h > 1) results.push({ a: a.text, b: b.text });
-        }
-      }
-      return results.slice(0, 8);
-    })()`,
+    fix: 'two labels overlap; reposition them and check priority names are retained',
   },
   {
     id: 'annotation-outside',
+    map: true,
     severity: 'fail',
-    fix: 'a label leaves the canvas; move its anchor or drop it',
-    check: `(() => {
-      if (!window.__demo?.labelBoxes || !window.__demo?.mapBox) return null;
-      const map = window.__demo.mapBox();
-      return window.__demo.labelBoxes()
-        .filter(box => box.left < map.left - 1 || box.right > map.right + 1
-          || box.top < map.top - 1 || box.bottom > map.bottom + 1)
-        .map(box => ({ text: box.text }));
-    })()`,
+    fix: 'a label is clipped by the map edge; try another anchor',
   },
   {
     id: 'popup-covers-feature',
+    map: true,
     severity: 'fail',
     fix: 'the popup covers the feature it describes; pan the map or offset the popup',
-    check: `(() => {
-      if (!window.__demo?.markerBox || !window.__demo?.selected || !document.querySelector('.leaflet-popup')) return null;
-      const results = [];
-      document.querySelectorAll('.leaflet-popup').forEach(popup => {
-        const p = popup.getBoundingClientRect();
-        window.__demo.selected();
-        const marker = window.__demo.markerBox(window.__demo.selected());
-        if (!marker) return;
-        const w = Math.min(p.right, marker.right) - Math.max(p.left, marker.left);
-        const h = Math.min(p.bottom, marker.bottom) - Math.max(p.top, marker.top);
-        if (w > 0 && h > 0) {
-          results.push({ overlapPx2: Math.round(w * h), site: window.__demo.selected() });
-        }
-      });
-      return results;
-    })()`,
+  },
+  {
+    id: 'sheet-covers-selection',
+    map: true,
+    severity: 'fail',
+    fix: 'reserve the open sheet area when fitting the selection and the whole popup',
   },
   {
     id: 'legend-correspondence',
+    map: true,
     severity: 'fail',
-    fix: 'a legend colour is not on the map, or a map colour is not in the legend',
-    check: `(() => {
-      if (!window.__demo?.legendColors) return null;
-      const legend = window.__demo.legendColors();
-      // The correspondence is between the legend and the data layers it describes,
-      // not the basemap. A station colour is not a basemap colour, and requiring it
-      // to be one would be a false positive.
-      const toHex = (value) => {
-        const m = String(value).match(/rgba?\\(([^)]+)\\)/);
-        if (m) {
-          const [r, g, b] = m[1].split(',').map(Number);
-          return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
-        }
-        return /^#[0-9a-f]{3,8}$/i.test(String(value)) ? String(value).slice(0, 7) : null;
-      };
-      const dataColors = new Set();
-      document.querySelectorAll('.leaflet-marker-icon, path').forEach(el => {
-        // A Leaflet path paints through the SVG presentation attributes, and
-        // getComputedStyle reports 'none' for a fill that was never set. So both the
-        // attribute and the computed value are read, and the hex form is normalised
-        // so that '#14558a' and 'rgb(20, 85, 138)' compare equal.
-        const style = getComputedStyle(el);
-        const values = [
-          style.fill, style.stroke,
-          el.getAttribute('fill'), el.getAttribute('stroke'),
-          style.backgroundColor, style.borderTopColor,
-        ];
-        values.forEach(value => {
-          if (!value || value === 'none' || value === 'transparent') return;
-          const hex = toHex(value);
-          if (hex) dataColors.add(hex.toLowerCase());
-        });
-      });
-      // A missing-value class is drawn with a pattern, not a flat colour, so its
-      // legend swatch has no matching fill on the map. It is checked by its pattern
-      // instead, and skipped when the map does use one.
-      const patterns = new Set();
-      document.querySelectorAll('pattern').forEach(el => {
-        const fill = el.querySelector('rect')?.getAttribute('fill');
-        if (fill) patterns.add(toHex(fill)?.toLowerCase());
-      });
-      const orphans = legend.filter(entry => {
-        if (!entry.bound || entry.kind === 'line') return false;
-        const hex = toHex(entry.bound)?.toLowerCase();
-        if (!hex) return false;
-        if (dataColors.has(hex)) return false;
-        if (patterns.has(hex)) return false;
-        return true;
-      });
-      return orphans.map(entry => ({ text: entry.text, color: entry.bound }));
-    })()`,
+    fix: 'check the unmatched bound legend color against the active map layers',
   },
   {
     id: 'attribution-present',
+    map: true,
     severity: 'fail',
     fix: 'the map has no attribution; the data source must be named',
-    check: `(() => {
-      // Every attribution control on the page is read, not just the first: a project
-      // may name its data source in a second control.
-      const texts = [...document.querySelectorAll('.leaflet-control-attribution')]
-        .map(el => (el.textContent || '').trim());
-      const named = texts.map(text =>
-        text.replace(/Leaflet/gi, '').replace(/[\\s|·]+/g, '')).filter(text => text.length >= 4);
-      if (named.length) return [];
-      return [{ text: texts.join(' | ') || '(no attribution control)' }];
-    })()`,
   },
   {
     id: 'controls-reachable',
+    map: true,
     severity: 'warn',
     fix: 'the map has no zoom control or the control is too small',
-    check: `(() => {
-      const results = [];
-      const zoom = document.querySelector('.leaflet-control-zoom');
-      if (!zoom) return [{ what: 'no zoom control' }];
-      const rect = zoom.getBoundingClientRect();
-      if (rect.width < 28) results.push({ what: 'zoom control too small', width: Math.round(rect.width) });
-      return results;
-    })()`,
   },
 
   // --- 排版与文案 ----------------------------------------------------------
@@ -571,6 +426,7 @@ const RULES = [
         'Learn more', 'Read more', 'Discover', 'Explore', 'Click here'];
       const results = [];
       document.querySelectorAll('button, a, h1, h2, h3').forEach(el => {
+        if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
         const text = (el.textContent || '').trim();
         if (!text || text.length > 40) return;
         if (banned.some(word => text.includes(word))) results.push({ text: text.slice(0, 30) });
@@ -585,7 +441,7 @@ const RULES = [
     check: `(() => {
       const results = [];
       document.querySelectorAll('body *').forEach(el => {
-        if (el.children.length) return;
+        if (el.children.length || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
         const text = (el.textContent || '').trim();
         if (!text) return;
         if (/\\[.+\\]|lorem ipsum|TODO|待补充|待定|占位/i.test(text)) {
@@ -603,6 +459,7 @@ const RULES = [
       const banned = ['功能一览', '模块', '其他', '更多内容', '相关内容', '概述'];
       const results = [];
       document.querySelectorAll('h1, h2, h3, button').forEach(el => {
+        if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
         const text = (el.textContent || '').trim();
         if (text.length > 24) return;
         if (banned.some(word => text.includes(word))) results.push({ text });
@@ -675,21 +532,60 @@ function parseArgs(argv) {
   const args = { widths: [1440, 1024, 768, 390], out: null, page: null, primary: null, json: false, quick: false };
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
-    if (token === '--widths') args.widths = argv[++i].split(',').map(Number);
+    if (token === '--widths') {
+      args.widths = argv[++i]?.split(',').map(Number);
+      if (!args.widths || args.widths.some(n => !Number.isSafeInteger(n) || n <= 0)) {
+        throw new Error('--widths needs positive integers separated by commas');
+      }
+    } else if (token === '--ready' || token === '--click' || token === '--after') {
+      const selector = argv[++i];
+      if (!selector || selector.startsWith('--')) throw new Error(`${token} needs a selector`);
+      args[token.slice(2)] = selector;
+    }
     else if (token === '--out') args.out = argv[++i];
     else if (token === '--page') args.page = argv[++i];
     else if (token === '--primary') args.primary = argv[++i];
     else if (token === '--json') args.json = true;
     else if (token === '--quick') args.quick = true;
-    else if (!token.startsWith('--')) args.url = token;
+    else if (!token.startsWith('--') && !args.url) args.url = token;
+    else throw new Error(`Unexpected argument: ${token}`);
   }
+  if (args.after && !args.click) throw new Error('--after requires --click');
   return args;
+}
+
+async function waitForMap(page, selector) {
+  const timeout = 15000;
+  const ready = selector || (await page.locator('[data-testid="ready"][data-state]').count()
+    ? '[data-testid="ready"][data-state="ready"]' : null);
+  if (ready) await page.waitForSelector(ready, { state: 'attached', timeout });
+  else await page.waitForTimeout(1200);
+  // The ready flag can precede Leaflet's next-frame popup fade. Let styles
+  // commit before checking animations, both on load and after a click.
+  await page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+  });
+  await page.waitForFunction(() => {
+    const api = window.__mapAesthetic ?? window.__demo ?? window.__case;
+    const map = api?.map;
+    if (document.fonts.status !== 'loaded' || api?.basemapLayer?.isLoading?.()
+      || map?.isMoving?.() || (typeof map?.loaded === 'function' && !map.loaded())
+      || document.querySelector('.leaflet-zoom-anim, .leaflet-pan-anim')) return false;
+    // An infinite spinner must not prevent a report. The reduced-motion rule
+    // still sees animations running when it takes its own sample.
+    return !document.getAnimations().some(animation => {
+      const end = animation.effect?.getComputedTiming().endTime;
+      return animation.playState === 'running' && end > 0 && end <= 2500;
+    });
+  }, null, { timeout });
+  return ready || 'fallback-delay';
 }
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.url) {
-    console.error('usage: node consistency.mjs <url> [--widths ...] [--out dir] [--json]');
+    console.error('usage: node consistency.mjs <url> [--widths ...] [--ready selector] [--click selector [--after selector]] [--out dir] [--json]');
     process.exit(2);
   }
 
@@ -705,21 +601,43 @@ async function main() {
     page.on('pageerror', error => consoleErrors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
 
+    const state = { width, height, consoleErrors, results: {}, skips: {} };
+    report.states.push(state);
+    let step = 'page-load';
+    let snapshot;
     try {
-      await page.goto(args.url, { waitUntil: 'load', timeout: 30000 });
-      await page.waitForTimeout(1200);
+      const response = await page.goto(args.url, { waitUntil: 'load', timeout: 30000 });
+      if (response && !response.ok()) throw new Error(`HTTP ${response.status()}`);
+      step = 'map-ready';
+      state.ready = await waitForMap(page, args.ready);
+      if (args.click) {
+        step = 'map-action';
+        await page.locator(args.click).click({ timeout: 10000 });
+        state.click = args.click;
+        state.after = await waitForMap(page, args.after || args.ready);
+      }
+      step = 'map-observation';
+      snapshot = await page.evaluate(inspectMap);
+      state.map = snapshot.info;
+      state.skips = snapshot.skips;
     } catch (error) {
-      report.findings.push({ width, rule: 'page-load', severity: 'fail', detail: String(error).slice(0, 120) });
+      const detail = String(error).slice(0, 240);
+      report.findings.push({ width, rule: step, severity: 'fail', detail });
+      for (const rule of RULES) {
+        state.results[rule.id] = null;
+        state.skips[rule.id] = `${step} failed`;
+      }
+      if (!args.json) console.error(`${width}px FAIL ${step}: ${detail}`);
       await context.close();
       continue;
     }
 
-    const state = { width, height, consoleErrors, results: {} };
     for (const rule of RULES) {
       let findings = [];
       try {
         if (rule.id === 'reduced-motion') await page.emulateMedia({ reducedMotion: 'reduce' });
-        findings = await page.evaluate(rule.check);
+        if (rule.map) findings = snapshot.results[rule.id];
+        else findings = await page.evaluate(rule.check);
       } catch (error) {
         findings = [{ error: String(error).slice(0, 120) }];
       } finally {
@@ -735,10 +653,10 @@ async function main() {
         fix: 'resolve page and resource errors before judging the rendered result',
         findings: consoleErrors.map(error => ({ error })) });
     }
-    report.states.push(state);
-
     if (!args.json) {
-      console.log(`\n=== ${width}x${height} ===`);
+      console.log(`\n=== ${width}x${height} · ${state.map.engine} · ${state.ready} ===`);
+      for (const [rule, reason] of Object.entries(state.skips)) console.log(`  SKIP ${rule}: ${reason}`);
+      for (const message of consoleErrors) console.log(`  FAIL page-errors: ${message}`);
       for (const rule of RULES) {
         const findings = state.results[rule.id];
         if (!findings?.length) continue;

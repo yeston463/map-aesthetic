@@ -63,13 +63,14 @@ function fixture(overrides = {}) {
       { text: '乙', left: 70, right: 120, top: 10, bottom: 30 }
     ],
     mapBox: () => ({ left: 0, right: 390, top: 0, bottom: 800 }),
-    selected: () => null,
-    markerBox: () => null,
+    selected: () => 's1',
+    markerBox: () => ({ left: 120, right: 136, top: 50, bottom: 66 }),
+    sheetBox: () => ({ left: 0, right: 390, top: 720, bottom: 800 }),
     legendColors: () => [{ text: '低值', bound: '#7a9cc6' }]
   };
   ${overrides.demo || ''}
 </script>
-</head><body>
+</head><body data-testid="ready" data-state="ready">
   <h1>站点分布总览</h1>
   <h2>城区业务量</h2>
   <p>这是一段足够长的说明文字，用来检查正文字号是否达到可读下限。</p>
@@ -91,6 +92,7 @@ function fixture(overrides = {}) {
     ${overrides.popup === undefined
       ? '<div class="leaflet-popup"><div class="leaflet-popup-content-wrapper">站点详情</div></div>'
       : overrides.popup}
+    ${overrides.pins || ''}
   </div>
   ${overrides.body || ''}
 </body></html>`;
@@ -144,8 +146,8 @@ const BROWSER_CASES = {
   },
   'pin-density': {
     expected: 'WARN',
-    page: { body: Array.from({ length: 31 }, () =>
-      `<div class="leaflet-marker-icon"><img alt="pin" src="${PIXEL}"></div>`).join('') },
+    page: { pins: Array.from({ length: 31 }, () =>
+      `<img class="leaflet-marker-icon" width="12" height="18" alt="pin" src="${PIXEL}">`).join('') },
   },
   'attribution-legible': {
     expected: 'FAIL',
@@ -173,6 +175,13 @@ const BROWSER_CASES = {
         + '<div class="leaflet-popup-content-wrapper">站点详情</div></div>',
       demo: `window.__demo.selected = () => 's1';
         window.__demo.markerBox = () => ({ left: 0, right: 100, top: 0, bottom: 100 });`,
+    },
+  },
+  'sheet-covers-selection': {
+    expected: 'FAIL',
+    page: {
+      popup: '<div class="leaflet-popup" style="position:fixed;left:24px;top:640px;width:180px;height:110px">站点详情</div>',
+      demo: `window.__demo.markerBox = () => ({ left: 100, right: 116, top: 760, bottom: 776 });`,
     },
   },
   'legend-correspondence': {
@@ -393,6 +402,6 @@ test('write the coverage record', async () => {
   };
   await mkdir(resolve(ROOT, 'output'), { recursive: true });
   await writeFile(OUTPUT, `${JSON.stringify(record, null, 2)}\n`, 'utf8');
-  assert.equal(record.totals.browser_covered, 26);
+  assert.equal(record.totals.browser_covered, 27);
   assert.equal(record.totals.static_covered, 9);
 });

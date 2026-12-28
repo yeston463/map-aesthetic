@@ -13,8 +13,9 @@ Distinguish observed facts, inferences, and unknowns. Do not include credentials
 
 ## Design direction
 
-Explain the hierarchy, palette semantics, symbol system, label priorities,
-scale behavior, and relationship to the application's existing visual system.
+Name the first thing to find, context to keep, competing element to quiet and
+action that will demonstrate the change. Identify the required names/features
+in the baseline. Explain the main design tradeoff in the existing visual system.
 
 ## Capability mapping
 
@@ -26,9 +27,18 @@ scale behavior, and relationship to the application's existing visual system.
 List changed files, token/configuration locations, state/lifecycle handling,
 provider-console steps if any, and the reversible baseline.
 
+## Visual comparison
+
+| State and action | Before: capture and visible conflict | After: capture and observation | Context retained or lost | Correction and recheck |
+| --- | --- | --- | --- | --- |
+
+Note any difference in camera, data or layout. If captures were unavailable or
+not inspected, mark that explicitly. For screenshot-only reviews, give the
+observed conflict and proposed acceptance check; omit unperformed steps.
+
 ## Verification evidence
 
-| Scenario | Extent / resolution / viewport / state | Evidence location | Pass / fail / not run | Observation |
+| Scenario | Extent / resolution / viewport / state | Evidence location | Pass / fail / skipped / not run | Observation |
 | --- | --- | --- | --- | --- |
 
 Cover only scenarios relevant to this task, including the affected interactions.

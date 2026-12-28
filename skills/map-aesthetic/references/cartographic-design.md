@@ -132,4 +132,4 @@ Summarize the task, design choices, affected surfaces, and supported capabilitie
 Record deliberate limitations, including raster constraints or missing provider credentials.
 Capture before and after at fixed geographic extents and representative UI states.
 Distinguish code inspection, documentation review, and executed visual validation.
-Read `visual-qa.md` before declaring the map ready.
+For a multi-state change, select the relevant rows in the [visual QA matrix](visual-qa.md).
