@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>示意拓扑线网图 · Schematic Transit | Map Aesthetic</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="/node_modules/leaflet/dist/leaflet.js" defer></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="title">
+      <strong>轨交示意线网</strong>
+      <span class="tag">示意拓扑 · 非按比例</span>
+    </div>
+    <div class="filters" role="group" aria-label="筛选线路">
+      <button type="button" data-line="L1" aria-pressed="true"><i style="--c:#1e6091"></i>1 号线</button>
+      <button type="button" data-line="L2" aria-pressed="true"><i style="--c:#c44d34"></i>2 号线</button>
+      <button type="button" data-line="L3" aria-pressed="true"><i style="--c:#2d7d63"></i>3 号线</button>
+    </div>
+    <button type="button" id="reset" class="reset">全网视图</button>
+  </header>
+  <main>
+    <div id="map" role="region" aria-label="示意拓扑线网，选择站点查看换乘信息"></div>
+    <aside class="card" aria-label="图例与站点详情">
+      <div class="key" data-testid="legend">
+        <span><b class="swatch-line" style="background:#1e6091"></b>环湖线</span>
+        <span><b class="swatch-line" style="background:#c44d34"></b>中轴线</span>
+        <span><b class="swatch-line" style="background:#2d7d63"></b>滨江线</span>
+        <span><b class="swatch-hub"></b>换乘站</span>
+      </div>
+      <div class="detail" aria-live="polite">
+        <strong id="station-name">点击任意站点查看线路</strong>
+        <p id="station-meta">无真实街网与比例尺 · 仅表达连接与换乘顺序</p>
+      </div>
+    </aside>
+    <p class="status" role="status" data-testid="ready" data-state="loading">载入线网…</p>
+  </main>
+</body>
+</html>

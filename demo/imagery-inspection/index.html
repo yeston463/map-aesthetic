@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>无染色影像核查图 · Imagery Inspection | Map Aesthetic</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="/node_modules/leaflet/dist/leaflet.js" defer></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="title">
+      <strong>影像核查工作台</strong>
+      <span class="badge">合成示例 · 原像素无染色</span>
+    </div>
+    <div class="actions" role="group" aria-label="核查叠加开关">
+      <button type="button" id="toggle-overlay" aria-pressed="true">核查框与引线</button>
+      <button type="button" id="reset">完整影像</button>
+    </div>
+  </header>
+  <main>
+    <div id="map" role="region" aria-label="合成遥感影像核查视图，点击核查区查看记录"></div>
+    <aside class="panel" aria-label="影像元数据与核查区列表">
+      <dl class="meta">
+        <div><dt>影像来源</dt><dd>合成生成（非真实地物）</dd></div>
+        <div><dt>示例日期</dt><dd>2026-12-01</dd></div>
+        <div><dt>地面分辨率</dt><dd>2.0 m / px</dd></div>
+        <div><dt>像素保真</dt><dd id="fidelity">filter: none · opacity: 1</dd></div>
+      </dl>
+      <h2>核查目标</h2>
+      <ul class="roi-list" id="roi-list"></ul>
+      <div class="note" id="roi-detail" aria-live="polite">
+        选择目标可将核查框居中放大。框内不填充底色，标注引出框外，避免遮盖原始像素。
+      </div>
+    </aside>
+    <p class="status" role="status" data-testid="ready" data-state="loading">载入影像…</p>
+  </main>
+</body>
+</html>
