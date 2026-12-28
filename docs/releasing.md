@@ -6,7 +6,7 @@ maintainer actions. No GitHub Release is implied by version strings.
 
 ## Before publishing
 
-1. Read both READMEs and the verification record. Keep runtime claims limited to
+1. Read both READMEs and the [verification record](verification-v0.4.md). Keep runtime claims limited to
    actual evidence. Set the project description to the capability it currently has.
 2. Confirm the MIT license attribution and dependency notices match the intended
    ownership. Add an owner, repository URL, or issue links only when they exist.
@@ -36,9 +36,14 @@ python -m pip install -r requirements-dev.txt
 python scripts/check_project.py
 python scripts/check_citations.py --offline
 python -m unittest discover -s tests -v
+python skills/map-aesthetic/scripts/audit_claims.py
 npm run build
 npx playwright install chromium
 npm run test:browser
+npm run test:node
+npm run verify:demo
+npm run case:verify
+python scripts/measure_case_pixels.py
 python scripts/check_citations.py
 ```
 
@@ -54,11 +59,11 @@ label a run against a reduced fixture as exactly that rather than as a case pass
 
 ## Version and artifacts
 
-The initial project version is `0.2.0`, recorded in `package.json` and its lockfile.
+The local candidate is `0.4.0`, recorded in `package.json` and its lockfile.
 The theme contract has an independent `schemaVersion` (`1.1`). Documentation
 clarifications need not break the contract; incompatible token changes do.
 
-After checks pass, create a `v0.2.0` tag and a GitHub release if desired. Include
+After checks pass, create a `v0.4.0` tag and a GitHub release if desired. Include
 the skill folder as a ZIP with `map-aesthetic/SKILL.md` at its root directory;
 omit `node_modules`, test artifacts, `.git`, and local credentials. A GitHub source
 archive also contains the skill at `skills/map-aesthetic`.
@@ -67,9 +72,10 @@ Create the skill-only archive locally with:
 
 ```sh
 python scripts/package_skill.py
+python scripts/verify_skill_package.py
 ```
 
-The default output is `.tmp/releases/map-aesthetic-0.2.0.zip`; the command prints
+The default output is `.tmp/releases/map-aesthetic-0.4.0.zip`; the command prints
 its file count and SHA-256. The archive includes the skill's MIT notice. It does
 not publish or upload anything. Extract its `map-aesthetic` directory into the
 chosen skill location.

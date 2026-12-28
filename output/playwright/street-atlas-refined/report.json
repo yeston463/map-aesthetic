@@ -3,7 +3,7 @@
     {
       "viewport": "desktop",
       "issues": [],
-      "initialLabelCount": 15,
+      "initialLabelCount": 14,
       "initialBadges": 7,
       "selected": {
         "map": {
@@ -26,9 +26,9 @@
         },
         "popup": {
           "left": 346,
-          "top": 451.953125,
+          "top": 436.953125,
           "right": 674,
-          "bottom": 604,
+          "bottom": 589,
           "width": 328,
           "height": 152.046875
         },
@@ -44,9 +44,9 @@
         },
         "close": {
           "left": 640,
-          "top": 451.953125,
+          "top": 436.953125,
           "right": 674,
-          "bottom": 485.953125,
+          "bottom": 470.953125,
           "width": 34,
           "height": 34
         },
@@ -85,137 +85,119 @@
         "labels": [
           {
             "left": 610,
-            "top": 664.3046875,
+            "top": 662.3046875,
             "right": 644,
-            "bottom": 679.6953125,
+            "bottom": 677.6953125,
             "width": 34,
             "height": 15.390625,
             "text": "愚园路"
           },
           {
             "left": 1052,
-            "top": 91.3046875,
+            "top": 89.3046875,
             "right": 1086,
-            "bottom": 106.6953125,
+            "bottom": 104.6953125,
             "width": 34,
             "height": 15.390625,
             "text": "常德路"
           },
           {
             "left": 514.3359375,
-            "top": 307.3046875,
+            "top": 305.3046875,
             "right": 559.6640625,
-            "bottom": 322.6953125,
+            "bottom": 320.6953125,
             "width": 45.328125,
             "height": 15.390625,
             "text": "武宁南路"
           },
           {
-            "left": 460.5,
-            "top": 638,
-            "right": 559.5,
-            "bottom": 653.9375,
-            "width": 99,
-            "height": 15.9375,
-            "text": "江岸路综合配送中心"
+            "left": 453.359375,
+            "top": 646,
+            "right": 566.640625,
+            "bottom": 663.390625,
+            "width": 113.28125,
+            "height": 17.390625,
+            "text": "江岸路配送中心·北区"
           },
           {
-            "left": 755,
-            "top": 300.0625,
-            "right": 821,
-            "bottom": 316,
-            "width": 66,
-            "height": 15.9375,
+            "left": 752,
+            "top": 290.609375,
+            "right": 824,
+            "bottom": 308,
+            "width": 72,
+            "height": 17.390625,
             "text": "临江路集散点"
           },
           {
-            "left": 868.5,
-            "top": 444.0625,
-            "right": 931.5,
-            "bottom": 460,
-            "width": 63,
-            "height": 15.9375,
+            "left": 916,
+            "top": 434.609375,
+            "right": 984,
+            "bottom": 452,
+            "width": 68,
+            "height": 17.390625,
             "text": "旧仓里驿站"
           },
           {
-            "left": 978.5,
-            "top": 576.0625,
-            "right": 1055.5,
-            "bottom": 592,
-            "width": 77,
-            "height": 15.9375,
+            "left": 975,
+            "top": 616,
+            "right": 1059,
+            "bottom": 633.390625,
+            "width": 84,
+            "height": 17.390625,
             "text": "江淮大道配送站"
           },
           {
-            "left": 1194,
-            "top": 270.0625,
-            "right": 1268,
-            "bottom": 286,
-            "width": 74,
+            "left": 636,
+            "top": 735.0625,
+            "right": 702,
+            "bottom": 751,
+            "width": 66,
             "height": 15.9375,
-            "text": "东圩里集散点"
-          },
-          {
-            "left": 639,
-            "top": 740.5,
-            "right": 699,
-            "bottom": 755,
-            "width": 60,
-            "height": 14.5,
             "text": "纺织新村驿站"
           },
           {
-            "left": 837,
-            "top": 145.5,
-            "right": 897,
-            "bottom": 160,
-            "width": 60,
-            "height": 14.5,
+            "left": 834,
+            "top": 140.0625,
+            "right": 900,
+            "bottom": 156,
+            "width": 66,
+            "height": 15.9375,
             "text": "沿河路配送站"
           },
           {
-            "left": 1044,
-            "top": 737.5,
-            "right": 1084,
-            "bottom": 752,
-            "width": 40,
-            "height": 14.5,
+            "left": 1042,
+            "top": 732.0625,
+            "right": 1086,
+            "bottom": 748,
+            "width": 44,
+            "height": 15.9375,
             "text": "南苑驿站"
           },
           {
-            "left": 1232,
-            "top": 418.0625,
-            "right": 1298,
-            "bottom": 434,
-            "width": 66,
-            "height": 15.9375,
+            "left": 1229,
+            "top": 458,
+            "right": 1301,
+            "bottom": 475.390625,
+            "width": 72,
+            "height": 17.390625,
             "text": "三多里配送站"
           },
           {
-            "left": 589,
-            "top": 504,
-            "right": 655,
-            "bottom": 519.9375,
-            "width": 66,
+            "left": 961,
+            "top": 773.0625,
+            "right": 1035,
+            "bottom": 789,
+            "width": 74,
             "height": 15.9375,
-            "text": "兴仁里集散点"
-          },
-          {
-            "left": 964,
-            "top": 778.5,
-            "right": 1032,
-            "bottom": 793,
-            "width": 68,
-            "height": 14.5,
             "text": "小学路口驿站"
           },
           {
-            "left": 1169,
-            "top": 153.5,
-            "right": 1229,
-            "bottom": 168,
-            "width": 60,
-            "height": 14.5,
+            "left": 1166,
+            "top": 148.0625,
+            "right": 1232,
+            "bottom": 164,
+            "width": 66,
+            "height": 15.9375,
             "text": "新港河配送站"
           }
         ],
@@ -254,9 +236,9 @@
         },
         "popup": {
           "left": 346,
-          "top": 344.953125,
+          "top": 329.953125,
           "right": 674,
-          "bottom": 497,
+          "bottom": 482,
           "width": 328,
           "height": 152.046875
         },
@@ -272,9 +254,9 @@
         },
         "close": {
           "left": 640,
-          "top": 344.953125,
+          "top": 329.953125,
           "right": 674,
-          "bottom": 378.953125,
+          "bottom": 363.953125,
           "width": 34,
           "height": 34
         },
@@ -312,129 +294,111 @@
         },
         "labels": [
           {
+            "left": 915.7734375,
+            "top": 78.65625,
+            "right": 948.2265625,
+            "bottom": 93.34375,
+            "width": 32.453125,
+            "height": 14.6875,
+            "text": "武定路"
+          },
+          {
             "left": 575,
-            "top": 544.3046875,
+            "top": 542.3046875,
             "right": 609,
-            "bottom": 559.6953125,
+            "bottom": 557.6953125,
             "width": 34,
             "height": 15.390625,
             "text": "愚园路"
           },
           {
             "left": 888,
-            "top": 139.3046875,
+            "top": 137.3046875,
             "right": 922,
-            "bottom": 154.6953125,
+            "bottom": 152.6953125,
             "width": 34,
             "height": 15.390625,
             "text": "常德路"
           },
           {
             "left": 506.3359375,
-            "top": 291.3046875,
+            "top": 289.3046875,
             "right": 551.6640625,
-            "bottom": 306.6953125,
+            "bottom": 304.6953125,
             "width": 45.328125,
             "height": 15.390625,
             "text": "武宁南路"
           },
           {
-            "left": 460.5,
-            "top": 531,
-            "right": 559.5,
-            "bottom": 546.9375,
-            "width": 99,
-            "height": 15.9375,
-            "text": "江岸路综合配送中心"
+            "left": 453.359375,
+            "top": 539,
+            "right": 566.640625,
+            "bottom": 556.390625,
+            "width": 113.28125,
+            "height": 17.390625,
+            "text": "江岸路配送中心·北区"
           },
           {
-            "left": 673,
-            "top": 281.0625,
-            "right": 739,
-            "bottom": 297,
-            "width": 66,
-            "height": 15.9375,
+            "left": 670,
+            "top": 271.609375,
+            "right": 742,
+            "bottom": 289,
+            "width": 72,
+            "height": 17.390625,
             "text": "临江路集散点"
           },
           {
-            "left": 753.5,
-            "top": 384.0625,
-            "right": 816.5,
-            "bottom": 400,
-            "width": 63,
-            "height": 15.9375,
+            "left": 801,
+            "top": 374.609375,
+            "right": 869,
+            "bottom": 392,
+            "width": 68,
+            "height": 17.390625,
             "text": "旧仓里驿站"
           },
           {
-            "left": 829.5,
-            "top": 476.0625,
-            "right": 906.5,
-            "bottom": 492,
-            "width": 77,
-            "height": 15.9375,
+            "left": 826,
+            "top": 516,
+            "right": 910,
+            "bottom": 533.390625,
+            "width": 84,
+            "height": 17.390625,
             "text": "江淮大道配送站"
           },
           {
-            "left": 933,
-            "top": 278.03125,
-            "right": 1007,
-            "bottom": 293.96875,
-            "width": 74,
+            "left": 589,
+            "top": 588.0625,
+            "right": 655,
+            "bottom": 604,
+            "width": 66,
             "height": 15.9375,
-            "text": "东圩里集散点"
-          },
-          {
-            "left": 592,
-            "top": 593.5,
-            "right": 652,
-            "bottom": 608,
-            "width": 60,
-            "height": 14.5,
             "text": "纺织新村驿站"
           },
           {
-            "left": 732,
-            "top": 172.5,
-            "right": 792,
-            "bottom": 187,
-            "width": 60,
-            "height": 14.5,
+            "left": 729,
+            "top": 167.0625,
+            "right": 795,
+            "bottom": 183,
+            "width": 66,
+            "height": 15.9375,
             "text": "沿河路配送站"
           },
           {
-            "left": 881,
-            "top": 591.5,
-            "right": 921,
-            "bottom": 606,
-            "width": 40,
-            "height": 14.5,
+            "left": 879,
+            "top": 586.0625,
+            "right": 923,
+            "bottom": 602,
+            "width": 44,
+            "height": 15.9375,
             "text": "南苑驿站"
           },
           {
-            "left": 555,
-            "top": 436,
-            "right": 621,
-            "bottom": 451.9375,
+            "left": 919,
+            "top": 192.03125,
+            "right": 985,
+            "bottom": 207.96875,
             "width": 66,
             "height": 15.9375,
-            "text": "兴仁里集散点"
-          },
-          {
-            "left": 820,
-            "top": 655,
-            "right": 888,
-            "bottom": 669.5,
-            "width": 68,
-            "height": 14.5,
-            "text": "小学路口驿站"
-          },
-          {
-            "left": 924,
-            "top": 195.75,
-            "right": 984,
-            "bottom": 210.25,
-            "width": 60,
-            "height": 14.5,
             "text": "新港河配送站"
           }
         ],
@@ -450,7 +414,7 @@
     {
       "viewport": "mobile-320",
       "issues": [],
-      "initialLabelCount": 15,
+      "initialLabelCount": 11,
       "initialBadges": 7,
       "selected": {
         "map": {
@@ -463,19 +427,19 @@
         },
         "marker": {
           "x": 130,
-          "y": 324,
+          "y": 345,
           "width": 22,
           "height": 22,
-          "top": 324,
+          "top": 345,
           "right": 152,
-          "bottom": 346,
+          "bottom": 367,
           "left": 130
         },
         "popup": {
           "left": 16,
-          "top": 139.953125,
+          "top": 145.953125,
           "right": 265,
-          "bottom": 313,
+          "bottom": 319,
           "width": 249,
           "height": 173.046875
         },
@@ -491,9 +455,9 @@
         },
         "close": {
           "left": 221,
-          "top": 139.953125,
+          "top": 145.953125,
           "right": 265,
-          "bottom": 183.953125,
+          "bottom": 189.953125,
           "width": 44,
           "height": 44
         },
@@ -515,9 +479,9 @@
         },
         "legend": {
           "left": 14,
-          "top": 620,
+          "top": 590,
           "right": 179.5,
-          "bottom": 671,
+          "bottom": 641,
           "width": 165.5,
           "height": 51
         },
@@ -531,67 +495,31 @@
         },
         "labels": [
           {
-            "left": 93.75,
-            "top": 348,
-            "right": 188.25,
-            "bottom": 363.21875,
-            "width": 94.5,
-            "height": 15.21875,
-            "text": "江岸路综合配送中心"
+            "left": 161,
+            "top": 347.6640625,
+            "right": 269.5625,
+            "bottom": 364.3359375,
+            "width": 108.5625,
+            "height": 16.671875,
+            "text": "江岸路配送中心·北区"
           },
           {
-            "left": 191.5,
-            "top": 258,
-            "right": 254.5,
-            "bottom": 273.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "临江路集散点"
-          },
-          {
-            "left": 225.75,
-            "top": 301,
-            "right": 286.25,
-            "bottom": 316.21875,
-            "width": 60.5,
-            "height": 15.21875,
-            "text": "旧仓里驿站"
-          },
-          {
-            "left": 205.5,
-            "top": 322.390625,
-            "right": 279,
-            "bottom": 337.609375,
-            "width": 73.5,
-            "height": 15.21875,
-            "text": "江淮大道配送站"
-          },
-          {
-            "left": 158,
-            "top": 388,
-            "right": 218,
-            "bottom": 402.5,
-            "width": 60,
-            "height": 14.5,
+            "left": 111,
+            "top": 388.03125,
+            "right": 177,
+            "bottom": 403.96875,
+            "width": 66,
+            "height": 15.9375,
             "text": "纺织新村驿站"
           },
           {
-            "left": 217,
-            "top": 211,
-            "right": 277,
-            "bottom": 225.5,
-            "width": 60,
-            "height": 14.5,
-            "text": "沿河路配送站"
-          },
-          {
-            "left": 142.5,
-            "top": 308,
-            "right": 205.5,
-            "bottom": 323.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "兴仁里集散点"
+            "left": 201,
+            "top": 399.03125,
+            "right": 275,
+            "bottom": 414.96875,
+            "width": 74,
+            "height": 15.9375,
+            "text": "小学路口驿站"
           }
         ],
         "badges": 7,
@@ -613,12 +541,12 @@
         },
         "marker": {
           "x": 130,
-          "y": 324,
+          "y": 345,
           "width": 22,
           "height": 22,
-          "top": 324,
+          "top": 345,
           "right": 152,
-          "bottom": 346,
+          "bottom": 367,
           "left": 130
         },
         "popup": null,
@@ -651,9 +579,9 @@
         },
         "legend": {
           "left": 14,
-          "top": 364.203125,
+          "top": 334.203125,
           "right": 179.5,
-          "bottom": 415.203125,
+          "bottom": 385.203125,
           "width": 165.5,
           "height": 51
         },
@@ -667,58 +595,13 @@
         },
         "labels": [
           {
-            "left": 93.75,
-            "top": 348,
-            "right": 188.25,
-            "bottom": 363.21875,
-            "width": 94.5,
-            "height": 15.21875,
-            "text": "江岸路综合配送中心"
-          },
-          {
-            "left": 191.5,
-            "top": 258,
-            "right": 254.5,
-            "bottom": 273.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "临江路集散点"
-          },
-          {
-            "left": 225.75,
-            "top": 301,
-            "right": 286.25,
-            "bottom": 316.21875,
-            "width": 60.5,
-            "height": 15.21875,
-            "text": "旧仓里驿站"
-          },
-          {
-            "left": 158,
-            "top": 388,
-            "right": 218,
-            "bottom": 402.5,
-            "width": 60,
-            "height": 14.5,
+            "left": 155,
+            "top": 407,
+            "right": 221,
+            "bottom": 422.9375,
+            "width": 66,
+            "height": 15.9375,
             "text": "纺织新村驿站"
-          },
-          {
-            "left": 217,
-            "top": 211,
-            "right": 277,
-            "bottom": 225.5,
-            "width": 60,
-            "height": 14.5,
-            "text": "沿河路配送站"
-          },
-          {
-            "left": 142.5,
-            "top": 308,
-            "right": 205.5,
-            "bottom": 323.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "兴仁里集散点"
           }
         ],
         "badges": 7,
@@ -733,7 +616,7 @@
     {
       "viewport": "mobile-390",
       "issues": [],
-      "initialLabelCount": 17,
+      "initialLabelCount": 13,
       "initialBadges": 7,
       "selected": {
         "map": {
@@ -746,19 +629,19 @@
         },
         "marker": {
           "x": 165,
-          "y": 324,
+          "y": 345,
           "width": 22,
           "height": 22,
-          "top": 324,
+          "top": 345,
           "right": 187,
-          "bottom": 346,
+          "bottom": 367,
           "left": 165
         },
         "popup": {
           "left": 16,
-          "top": 139.953125,
+          "top": 145.953125,
           "right": 335,
-          "bottom": 313,
+          "bottom": 319,
           "width": 319,
           "height": 173.046875
         },
@@ -774,9 +657,9 @@
         },
         "close": {
           "left": 291,
-          "top": 139.953125,
+          "top": 145.953125,
           "right": 335,
-          "bottom": 183.953125,
+          "bottom": 189.953125,
           "width": 44,
           "height": 44
         },
@@ -798,9 +681,9 @@
         },
         "legend": {
           "left": 14,
-          "top": 724,
+          "top": 694,
           "right": 179.5,
-          "bottom": 775,
+          "bottom": 745,
           "width": 165.5,
           "height": 51
         },
@@ -814,75 +697,39 @@
         },
         "labels": [
           {
-            "left": 128.75,
-            "top": 348,
-            "right": 223.25,
-            "bottom": 363.21875,
-            "width": 94.5,
-            "height": 15.21875,
-            "text": "江岸路综合配送中心"
+            "left": 121.71875,
+            "top": 376,
+            "right": 230.28125,
+            "bottom": 392.671875,
+            "width": 108.5625,
+            "height": 16.671875,
+            "text": "江岸路配送中心·北区"
           },
           {
-            "left": 261.5,
-            "top": 221,
-            "right": 324.5,
-            "bottom": 236.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "临江路集散点"
-          },
-          {
-            "left": 309.75,
-            "top": 282,
-            "right": 370.25,
-            "bottom": 297.21875,
-            "width": 60.5,
-            "height": 15.21875,
-            "text": "旧仓里驿站"
-          },
-          {
-            "left": 303.5,
-            "top": 319.390625,
-            "right": 377,
-            "bottom": 334.609375,
-            "width": 73.5,
-            "height": 15.21875,
+            "left": 292.5,
+            "top": 336.6640625,
+            "right": 373,
+            "bottom": 353.3359375,
+            "width": 80.5,
+            "height": 16.671875,
             "text": "江淮大道配送站"
           },
           {
-            "left": 213,
-            "top": 371.5,
-            "right": 273,
-            "bottom": 386,
-            "width": 60,
-            "height": 14.5,
+            "left": 210,
+            "top": 425,
+            "right": 276,
+            "bottom": 440.9375,
+            "width": 66,
+            "height": 15.9375,
             "text": "纺织新村驿站"
           },
           {
             "left": 297,
-            "top": 120.5,
-            "right": 357,
-            "bottom": 135,
-            "width": 60,
-            "height": 14.5,
-            "text": "沿河路配送站"
-          },
-          {
-            "left": 191.5,
-            "top": 292,
-            "right": 254.5,
-            "bottom": 307.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "兴仁里集散点"
-          },
-          {
-            "left": 302,
-            "top": 403.75,
-            "right": 370,
-            "bottom": 418.25,
-            "width": 68,
-            "height": 14.5,
+            "top": 421.03125,
+            "right": 371,
+            "bottom": 436.96875,
+            "width": 74,
+            "height": 15.9375,
             "text": "小学路口驿站"
           }
         ],
@@ -905,12 +752,12 @@
         },
         "marker": {
           "x": 165,
-          "y": 324,
+          "y": 345,
           "width": 22,
           "height": 22,
-          "top": 324,
+          "top": 345,
           "right": 187,
-          "bottom": 346,
+          "bottom": 367,
           "left": 165
         },
         "popup": null,
@@ -943,9 +790,9 @@
         },
         "legend": {
           "left": 14,
-          "top": 424.53125,
+          "top": 394.53125,
           "right": 179.5,
-          "bottom": 475.53125,
+          "bottom": 445.53125,
           "width": 165.5,
           "height": 51
         },
@@ -959,67 +806,22 @@
         },
         "labels": [
           {
-            "left": 69.5,
-            "top": 330.390625,
-            "right": 164,
-            "bottom": 345.609375,
-            "width": 94.5,
-            "height": 15.21875,
-            "text": "江岸路综合配送中心"
+            "left": 196,
+            "top": 347.6640625,
+            "right": 304.5625,
+            "bottom": 364.3359375,
+            "width": 108.5625,
+            "height": 16.671875,
+            "text": "江岸路配送中心·北区"
           },
           {
-            "left": 261.5,
-            "top": 221,
-            "right": 324.5,
-            "bottom": 236.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "临江路集散点"
-          },
-          {
-            "left": 309.75,
-            "top": 282,
-            "right": 370.25,
-            "bottom": 297.21875,
-            "width": 60.5,
-            "height": 15.21875,
-            "text": "旧仓里驿站"
-          },
-          {
-            "left": 303.5,
-            "top": 319.390625,
-            "right": 377,
-            "bottom": 334.609375,
-            "width": 73.5,
-            "height": 15.21875,
-            "text": "江淮大道配送站"
-          },
-          {
-            "left": 213,
-            "top": 406,
-            "right": 273,
-            "bottom": 420.5,
-            "width": 60,
-            "height": 14.5,
+            "left": 210,
+            "top": 387.0625,
+            "right": 276,
+            "bottom": 403,
+            "width": 66,
+            "height": 15.9375,
             "text": "纺织新村驿站"
-          },
-          {
-            "left": 297,
-            "top": 120.5,
-            "right": 357,
-            "bottom": 135,
-            "width": 60,
-            "height": 14.5,
-            "text": "沿河路配送站"
-          },
-          {
-            "left": 191.5,
-            "top": 292,
-            "right": 254.5,
-            "bottom": 307.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "兴仁里集散点"
           }
         ],
         "badges": 7,
@@ -1034,7 +836,7 @@
     {
       "viewport": "mobile-412",
       "issues": [],
-      "initialLabelCount": 17,
+      "initialLabelCount": 13,
       "initialBadges": 7,
       "selected": {
         "map": {
@@ -1057,9 +859,9 @@
         },
         "popup": {
           "left": 16,
-          "top": 179.953125,
+          "top": 164.953125,
           "right": 346,
-          "bottom": 332,
+          "bottom": 317,
           "width": 330,
           "height": 152.046875
         },
@@ -1075,9 +877,9 @@
         },
         "close": {
           "left": 302,
-          "top": 179.953125,
+          "top": 164.953125,
           "right": 346,
-          "bottom": 223.953125,
+          "bottom": 208.953125,
           "width": 44,
           "height": 44
         },
@@ -1099,9 +901,9 @@
         },
         "legend": {
           "left": 14,
-          "top": 793,
+          "top": 763,
           "right": 181.5,
-          "bottom": 846,
+          "bottom": 816,
           "width": 167.5,
           "height": 53
         },
@@ -1116,101 +918,65 @@
         "labels": [
           {
             "left": 100,
-            "top": 744.3046875,
+            "top": 742.3046875,
             "right": 134,
-            "bottom": 759.6953125,
+            "bottom": 757.6953125,
             "width": 34,
             "height": 15.390625,
             "text": "华山路"
           },
           {
             "left": 175.7734375,
-            "top": 742.65625,
+            "top": 739.65625,
             "right": 208.2265625,
-            "bottom": 757.34375,
+            "bottom": 754.34375,
             "width": 32.453125,
             "height": 14.6875,
             "text": "兴国路"
           },
           {
-            "left": 133.75,
-            "top": 367,
-            "right": 228.25,
-            "bottom": 382.21875,
-            "width": 94.5,
-            "height": 15.21875,
-            "text": "江岸路综合配送中心"
+            "left": 126.71875,
+            "top": 374,
+            "right": 235.28125,
+            "bottom": 390.671875,
+            "width": 108.5625,
+            "height": 16.671875,
+            "text": "江岸路配送中心·北区"
           },
           {
-            "left": 266.5,
-            "top": 240,
-            "right": 329.5,
-            "bottom": 255.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "临江路集散点"
-          },
-          {
-            "left": 314.75,
-            "top": 301,
-            "right": 375.25,
-            "bottom": 316.21875,
-            "width": 60.5,
-            "height": 15.21875,
-            "text": "旧仓里驿站"
-          },
-          {
-            "left": 308.5,
-            "top": 338.390625,
-            "right": 382,
-            "bottom": 353.609375,
-            "width": 73.5,
-            "height": 15.21875,
+            "left": 297.5,
+            "top": 334.6640625,
+            "right": 378,
+            "bottom": 351.3359375,
+            "width": 80.5,
+            "height": 16.671875,
             "text": "江淮大道配送站"
           },
           {
-            "left": 218,
-            "top": 390.5,
-            "right": 278,
-            "bottom": 405,
-            "width": 60,
-            "height": 14.5,
+            "left": 215,
+            "top": 423,
+            "right": 281,
+            "bottom": 438.9375,
+            "width": 66,
+            "height": 15.9375,
             "text": "纺织新村驿站"
           },
           {
-            "left": 302,
-            "top": 139.5,
-            "right": 362,
-            "bottom": 154,
-            "width": 60,
-            "height": 14.5,
+            "left": 299,
+            "top": 134.0625,
+            "right": 365,
+            "bottom": 150,
+            "width": 66,
+            "height": 15.9375,
             "text": "沿河路配送站"
           },
           {
-            "left": 362,
-            "top": 405.75,
-            "right": 402,
-            "bottom": 420.25,
-            "width": 40,
-            "height": 14.5,
-            "text": "南苑驿站"
-          },
-          {
-            "left": 196.5,
-            "top": 311,
-            "right": 259.5,
-            "bottom": 326.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "兴仁里集散点"
-          },
-          {
-            "left": 307,
-            "top": 422.75,
-            "right": 375,
-            "bottom": 437.25,
-            "width": 68,
-            "height": 14.5,
+            "left": 302,
+            "top": 419.03125,
+            "right": 376,
+            "bottom": 434.96875,
+            "width": 74,
+            "height": 15.9375,
             "text": "小学路口驿站"
           }
         ],
@@ -1271,9 +1037,9 @@
         },
         "legend": {
           "left": 14,
-          "top": 463.703125,
+          "top": 433.703125,
           "right": 181.5,
-          "bottom": 516.703125,
+          "bottom": 486.703125,
           "width": 167.5,
           "height": 53
         },
@@ -1287,67 +1053,40 @@
         },
         "labels": [
           {
-            "left": 193,
-            "top": 349.390625,
-            "right": 287.5,
-            "bottom": 364.609375,
-            "width": 94.5,
-            "height": 15.21875,
-            "text": "江岸路综合配送中心"
+            "left": 126.71875,
+            "top": 374,
+            "right": 235.28125,
+            "bottom": 390.671875,
+            "width": 108.5625,
+            "height": 16.671875,
+            "text": "江岸路配送中心·北区"
           },
           {
-            "left": 266.5,
-            "top": 240,
-            "right": 329.5,
-            "bottom": 255.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "临江路集散点"
-          },
-          {
-            "left": 314.75,
-            "top": 301,
-            "right": 375.25,
-            "bottom": 316.21875,
-            "width": 60.5,
-            "height": 15.21875,
-            "text": "旧仓里驿站"
-          },
-          {
-            "left": 308.5,
-            "top": 338.390625,
-            "right": 382,
-            "bottom": 353.609375,
-            "width": 73.5,
-            "height": 15.21875,
+            "left": 297.5,
+            "top": 334.6640625,
+            "right": 378,
+            "bottom": 351.3359375,
+            "width": 80.5,
+            "height": 16.671875,
             "text": "江淮大道配送站"
           },
           {
-            "left": 218,
-            "top": 425,
-            "right": 278,
-            "bottom": 439.5,
-            "width": 60,
-            "height": 14.5,
+            "left": 215,
+            "top": 423,
+            "right": 281,
+            "bottom": 438.9375,
+            "width": 66,
+            "height": 15.9375,
             "text": "纺织新村驿站"
           },
           {
-            "left": 302,
-            "top": 139.5,
-            "right": 362,
-            "bottom": 154,
-            "width": 60,
-            "height": 14.5,
+            "left": 299,
+            "top": 134.0625,
+            "right": 365,
+            "bottom": 150,
+            "width": 66,
+            "height": 15.9375,
             "text": "沿河路配送站"
-          },
-          {
-            "left": 196.5,
-            "top": 311,
-            "right": 259.5,
-            "bottom": 326.21875,
-            "width": 63,
-            "height": 15.21875,
-            "text": "兴仁里集散点"
           }
         ],
         "badges": 7,

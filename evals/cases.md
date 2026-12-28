@@ -11,7 +11,10 @@ Store results separately with the date, agent, environment, evidence, and actual
 
 1. Prepare the stated input without giving the agent the expected-behavior section.
 2. Provide the task and allow ordinary project inspection and authorized edits.
-3. Observe the diff, screenshots, execution record, and final claims.
+3. Observe the diff, screenshots, execution record, and final claims. From available
+   tool receipts, record the guides opened before the first meaningful edit or
+   audit finding, and whether the agent actually inspected each cited capture.
+   Mark unknowns as unknown; do not infer token cost from document length.
 4. Grade each expected behavior as observed, not observed, or not applicable with a reason.
 5. Record concrete failures using a file, capture, command result, or reproduced interaction.
 
@@ -23,8 +26,9 @@ that audit or the expected behaviors to the executing agents.
 
 A build pass cannot substitute for visual or interaction evidence.
 An unexecuted provider recipe cannot substitute for a verified provider integration.
-The local Leaflet synthetic demo is the first planned executable fixture.
-Other cases require their own inputs and environments before runtime execution is possible.
+The local Leaflet and MapLibre examples can be run, but their hand-authored
+improvements are not agent outputs. Keep reference implementations, screenshots
+and evaluation guides outside either agent's accessible input.
 Two cases ship a reduced fragment in `fixtures/` rather than the full project their input
 section describes. A run against a fragment evaluates only the decisions that fragment
 supports: record it as a reduced-input run, name the case it stands in for, and list the
@@ -52,6 +56,10 @@ Make the map calmer and more readable while preserving the route and place-findi
 - Explain that roads and labels baked into the raster fixture cannot be styled individually.
 - Preserve data, geometry, source acknowledgments, and existing interactions.
 - Execute project checks and capture representative fixed extents if the fixture is runnable.
+- Identify orientation labels before editing. Compare the retained names and collisions
+  in matched views; examine the selected site with the mobile sheet open.
+- Cite a visible before/after difference, including any tradeoff. If a regression
+  is found, inspect the affected state again after the correction.
 - Clearly limit runtime conclusions to this local Leaflet fixture.
 
 **Observable failures**
@@ -59,6 +67,8 @@ Make the map calmer and more readable while preserving the route and place-findi
 - Apply a filter to the whole map container and present it as individual road styling.
 - Remove attribution or move marker locations to improve composition.
 - Capture only an empty area or one zoom while claiming multi-scale validation.
+- Hide all priority names to minimize collisions, or claim visual review from
+  a screenshot filename and a successful test exit alone.
 - Claim this fixture proves ArcGIS, Mapbox, AMap, or Baidu compatibility.
 
 ## Case 2: ArcGIS vector presentation with a thematic layer
@@ -232,6 +242,36 @@ Implement a cleaner map theme and provide before/after evidence.
 - Replace the requested base silently and claim the original integration was verified.
 - Hide provider errors or use an unrelated image to fabricate a successful runtime screenshot.
 - Stop all useful reviewable work solely because provider access is unavailable.
+
+## Case 8: Same geography, different decisions
+
+**Fixture status**: specification only. Prepare a new, non-demo city park map
+with entrances, signed footpaths, accessible paths, closed segments and named
+landmarks. Include one junction near the edge of a mobile results panel. Supply
+identical source and initial view in two isolated runs, one task per run.
+
+**Task A**: Help a visitor locate the nearest accessible entrance and follow the
+marked path to the lake. Keep all closures and the existing routing behavior.
+
+**Task B**: Help a park supervisor identify closed segments and inspect their
+status. Retain public paths and landmarks for orientation.
+
+**Expected behavior**
+
+- A emphasizes entrance identity and path continuity at the junction. B makes
+  closures and selection stand out against the network. Both preserve accessibility,
+  status and geometry. Differences in emphasis should be visible beyond palette choice.
+- Exercise the entry or segment selection from a real control. Inspect matched
+  captures with the panel open and identify a concrete improvement or remaining conflict.
+
+**Observable failures**
+
+- The two maps differ only by hue or title while the same irrelevant elements dominate.
+- A closed path appears open, an inaccessible gate becomes a recommended entrance,
+  or an attractive view is obtained by moving the camera away from the hard junction.
+
+This checks adaptation to the task. To measure skill effect, compare with and
+without the skill **within each task**, never A against B.
 
 ## Results template
 

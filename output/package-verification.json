@@ -1,5 +1,5 @@
 {
-  "archive": "C:\\Users\\赵航\\Desktop\\map_skill\\.tmp\\releases\\map-aesthetic-0.2.0.zip",
+  "archive": ".tmp/releases/map-aesthetic-0.4.0.zip",
   "ok": true,
   "checks": [
     {
@@ -10,12 +10,12 @@
     {
       "check": "manifest-present",
       "ok": true,
-      "detail": "map-aesthetic 0.2.0, 37 listed files"
+      "detail": "map-aesthetic 0.4.0, 46 listed files"
     },
     {
       "check": "manifest-file-set",
       "ok": true,
-      "detail": "listed 37, archive payload 37"
+      "detail": "listed 46, archive payload 46"
     },
     {
       "check": "manifest-hashes",
@@ -25,7 +25,7 @@
     {
       "check": "frontmatter",
       "ok": true,
-      "detail": "name=map-aesthetic\r, description present"
+      "detail": "name=map-aesthetic, description present"
     },
     {
       "check": "local-links",
@@ -35,12 +35,12 @@
     {
       "check": "script-files",
       "ok": true,
-      "detail": "5 referenced, 5 shipped"
+      "detail": "7 referenced, 9 shipped"
     },
     {
       "check": "python-syntax",
       "ok": true,
-      "detail": "4 Python scripts parse"
+      "detail": "6 Python scripts parse"
     },
     {
       "check": "no-secrets-or-abs-paths",
@@ -55,7 +55,7 @@
     {
       "check": "node-syntax",
       "ok": true,
-      "detail": "1 JS modules parse"
+      "detail": "3 JS modules parse"
     }
   ]
 }

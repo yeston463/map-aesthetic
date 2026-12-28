@@ -6,7 +6,17 @@ this repository are distributed under the root [MIT license](LICENSE).
 The demo imports Leaflet 1.9.4, licensed under BSD-2-Clause. Its copyright notice
 and license are retained by the package and copied to the demo's public assets.
 The authoritative source is [Leaflet LICENSE](https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE).
-The demo retains Leaflet attribution. It uses no third-party basemap data or tiles.
+The main synthetic demo retains Leaflet attribution and uses no third-party basemap data or tiles.
+
+The [alpine atlas example](demo/alpine-atlas/README.md), its preview and the skill's
+`alpine-reference.webp` use elevation © [swisstopo](https://www.swisstopo.admin.ch/en/height-model-swissalti3d)
+(Interlaken) and elevation derived from [GSI Japan / 国土地理院](https://service.gsi.go.jp/kiban/app/)
+(Mt. Fuji / Fuji Five Lakes, 出典：国土地理院（基盤地図情報の数値標高モデルを加工）),
+both via [Mapterhorn](https://mapterhorn.com/attribution/), and features © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+(ODbL 1.0) via [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/).
+The illustrative routes are fictional or simplified for demonstration. See [website credits](website/README.md) for the fonts and icons.
+The optional renderer uses NumPy, SciPy and Pillow; rebuilding the example inputs additionally uses
+mapbox-vector-tile and Shapely. The skill archive does not bundle those libraries.
 
 Development tools include Vite (MIT), Playwright (Apache-2.0), PyYAML (MIT), and
 jsonschema (MIT). Their packages retain their own notices. Consult the versions

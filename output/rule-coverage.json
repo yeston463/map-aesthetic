@@ -69,6 +69,10 @@
       "baseline": "PASS",
       "violation": "FAIL"
     },
+    "sheet-covers-selection": {
+      "baseline": "PASS",
+      "violation": "FAIL"
+    },
     "legend-correspondence": {
       "baseline": "PASS",
       "violation": "FAIL"
@@ -145,8 +149,8 @@
     }
   },
   "totals": {
-    "browser_covered": 26,
-    "browser_expected": 26,
+    "browser_covered": 27,
+    "browser_expected": 27,
     "static_covered": 9,
     "static_expected": 9
   }

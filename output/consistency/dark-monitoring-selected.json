@@ -1,5 +1,5 @@
 {
-  "url": "http://127.0.0.1:61027/demo/three-directions/?style=dark-monitoring&site=S01",
+  "url": "http://127.0.0.1:64354/demo/three-directions/?style=dark-monitoring&site=S01",
   "page": null,
   "widths": [
     1440,
@@ -30,6 +30,7 @@
         "annotation-overlap": [],
         "annotation-outside": [],
         "popup-covers-feature": [],
+        "sheet-covers-selection": null,
         "legend-correspondence": [],
         "attribution-present": [],
         "controls-reachable": [],
@@ -39,6 +40,22 @@
         "scroll-reveal": [],
         "motion-duration": [],
         "reduced-motion": []
+      },
+      "skips": {
+        "sheet-covers-selection": "Need one visible sheet box"
+      },
+      "ready": "[data-testid=\"ready\"][data-state=\"ready\"]",
+      "map": {
+        "engine": "leaflet",
+        "hook": "__demo",
+        "zoom": 16,
+        "labelSource": "labelBoxes",
+        "labelCount": 15,
+        "overlapPairs": 0,
+        "overlapCapped": false,
+        "selected": "S01",
+        "legendBindings": 10,
+        "palette": "svg-dom"
       }
     },
     {
@@ -63,6 +80,7 @@
         "annotation-overlap": [],
         "annotation-outside": [],
         "popup-covers-feature": [],
+        "sheet-covers-selection": null,
         "legend-correspondence": [],
         "attribution-present": [],
         "controls-reachable": [],
@@ -72,6 +90,22 @@
         "scroll-reveal": [],
         "motion-duration": [],
         "reduced-motion": []
+      },
+      "skips": {
+        "sheet-covers-selection": "Need one visible sheet box"
+      },
+      "ready": "[data-testid=\"ready\"][data-state=\"ready\"]",
+      "map": {
+        "engine": "leaflet",
+        "hook": "__demo",
+        "zoom": 15.875,
+        "labelSource": "labelBoxes",
+        "labelCount": 10,
+        "overlapPairs": 0,
+        "overlapCapped": false,
+        "selected": "S01",
+        "legendBindings": 10,
+        "palette": "svg-dom"
       }
     },
     {
@@ -96,6 +130,7 @@
         "annotation-overlap": [],
         "annotation-outside": [],
         "popup-covers-feature": [],
+        "sheet-covers-selection": null,
         "legend-correspondence": [],
         "attribution-present": [],
         "controls-reachable": [],
@@ -105,6 +140,22 @@
         "scroll-reveal": [],
         "motion-duration": [],
         "reduced-motion": []
+      },
+      "skips": {
+        "sheet-covers-selection": "Need one visible sheet box"
+      },
+      "ready": "[data-testid=\"ready\"][data-state=\"ready\"]",
+      "map": {
+        "engine": "leaflet",
+        "hook": "__demo",
+        "zoom": 15.25,
+        "labelSource": "labelBoxes",
+        "labelCount": 10,
+        "overlapPairs": 0,
+        "overlapCapped": false,
+        "selected": "S01",
+        "legendBindings": 10,
+        "palette": "svg-dom"
       }
     },
     {
@@ -129,6 +180,7 @@
         "annotation-overlap": [],
         "annotation-outside": [],
         "popup-covers-feature": [],
+        "sheet-covers-selection": [],
         "legend-correspondence": [],
         "attribution-present": [],
         "controls-reachable": [],
@@ -138,6 +190,20 @@
         "scroll-reveal": [],
         "motion-duration": [],
         "reduced-motion": []
+      },
+      "skips": {},
+      "ready": "[data-testid=\"ready\"][data-state=\"ready\"]",
+      "map": {
+        "engine": "leaflet",
+        "hook": "__demo",
+        "zoom": 14.875,
+        "labelSource": "labelBoxes",
+        "labelCount": 5,
+        "overlapPairs": 0,
+        "overlapCapped": false,
+        "selected": "S01",
+        "legendBindings": 10,
+        "palette": "svg-dom"
       }
     }
   ],
@@ -293,6 +359,15 @@
         "PASS",
         "PASS",
         "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "rule": "sheet-covers-selection",
+      "cells": [
+        "SKIP",
+        "SKIP",
+        "SKIP",
         "PASS"
       ]
     },

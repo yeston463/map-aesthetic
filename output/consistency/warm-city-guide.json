@@ -1,5 +1,5 @@
 {
-  "url": "http://127.0.0.1:61027/demo/three-directions/?style=warm-city-guide",
+  "url": "http://127.0.0.1:64354/demo/three-directions/?style=warm-city-guide",
   "page": null,
   "widths": [
     1440,
@@ -23,13 +23,14 @@
         "raw-colour": [],
         "opaque-fill": [],
         "cursor-pointer": [],
-        "default-popup": [],
+        "default-popup": null,
         "pin-density": [],
         "attribution-legible": [],
         "tabular-numbers": [],
         "annotation-overlap": [],
         "annotation-outside": [],
         "popup-covers-feature": null,
+        "sheet-covers-selection": null,
         "legend-correspondence": [],
         "attribution-present": [],
         "controls-reachable": [],
@@ -39,6 +40,23 @@
         "scroll-reveal": [],
         "motion-duration": [],
         "reduced-motion": []
+      },
+      "skips": {
+        "default-popup": "No visible Leaflet popup wrapper",
+        "popup-covers-feature": "Need one open popup frame",
+        "sheet-covers-selection": "Need one open popup frame"
+      },
+      "ready": "[data-testid=\"ready\"][data-state=\"ready\"]",
+      "map": {
+        "engine": "leaflet",
+        "hook": "__demo",
+        "zoom": 16,
+        "labelSource": "labelBoxes",
+        "labelCount": 18,
+        "overlapPairs": 0,
+        "overlapCapped": false,
+        "legendBindings": 10,
+        "palette": "svg-dom"
       }
     },
     {
@@ -56,13 +74,14 @@
         "raw-colour": [],
         "opaque-fill": [],
         "cursor-pointer": [],
-        "default-popup": [],
+        "default-popup": null,
         "pin-density": [],
         "attribution-legible": [],
         "tabular-numbers": [],
         "annotation-overlap": [],
         "annotation-outside": [],
         "popup-covers-feature": null,
+        "sheet-covers-selection": null,
         "legend-correspondence": [],
         "attribution-present": [],
         "controls-reachable": [],
@@ -72,6 +91,23 @@
         "scroll-reveal": [],
         "motion-duration": [],
         "reduced-motion": []
+      },
+      "skips": {
+        "default-popup": "No visible Leaflet popup wrapper",
+        "popup-covers-feature": "Need one open popup frame",
+        "sheet-covers-selection": "Need one open popup frame"
+      },
+      "ready": "[data-testid=\"ready\"][data-state=\"ready\"]",
+      "map": {
+        "engine": "leaflet",
+        "hook": "__demo",
+        "zoom": 15.875,
+        "labelSource": "labelBoxes",
+        "labelCount": 15,
+        "overlapPairs": 0,
+        "overlapCapped": false,
+        "legendBindings": 10,
+        "palette": "svg-dom"
       }
     },
     {
@@ -89,13 +125,14 @@
         "raw-colour": [],
         "opaque-fill": [],
         "cursor-pointer": [],
-        "default-popup": [],
+        "default-popup": null,
         "pin-density": [],
         "attribution-legible": [],
         "tabular-numbers": [],
         "annotation-overlap": [],
         "annotation-outside": [],
         "popup-covers-feature": null,
+        "sheet-covers-selection": null,
         "legend-correspondence": [],
         "attribution-present": [],
         "controls-reachable": [],
@@ -105,6 +142,23 @@
         "scroll-reveal": [],
         "motion-duration": [],
         "reduced-motion": []
+      },
+      "skips": {
+        "default-popup": "No visible Leaflet popup wrapper",
+        "popup-covers-feature": "Need one open popup frame",
+        "sheet-covers-selection": "Need one open popup frame"
+      },
+      "ready": "[data-testid=\"ready\"][data-state=\"ready\"]",
+      "map": {
+        "engine": "leaflet",
+        "hook": "__demo",
+        "zoom": 15.25,
+        "labelSource": "labelBoxes",
+        "labelCount": 7,
+        "overlapPairs": 0,
+        "overlapCapped": false,
+        "legendBindings": 10,
+        "palette": "svg-dom"
       }
     },
     {
@@ -122,13 +176,14 @@
         "raw-colour": [],
         "opaque-fill": [],
         "cursor-pointer": [],
-        "default-popup": [],
+        "default-popup": null,
         "pin-density": [],
         "attribution-legible": [],
         "tabular-numbers": [],
         "annotation-overlap": [],
         "annotation-outside": [],
         "popup-covers-feature": null,
+        "sheet-covers-selection": null,
         "legend-correspondence": [],
         "attribution-present": [],
         "controls-reachable": [],
@@ -138,6 +193,23 @@
         "scroll-reveal": [],
         "motion-duration": [],
         "reduced-motion": []
+      },
+      "skips": {
+        "default-popup": "No visible Leaflet popup wrapper",
+        "popup-covers-feature": "Need one open popup frame",
+        "sheet-covers-selection": "Need one open popup frame"
+      },
+      "ready": "[data-testid=\"ready\"][data-state=\"ready\"]",
+      "map": {
+        "engine": "leaflet",
+        "hook": "__demo",
+        "zoom": 14.875,
+        "labelSource": "labelBoxes",
+        "labelCount": 8,
+        "overlapPairs": 0,
+        "overlapCapped": false,
+        "legendBindings": 10,
+        "palette": "svg-dom"
       }
     }
   ],
@@ -236,10 +308,10 @@
     {
       "rule": "default-popup",
       "cells": [
-        "PASS",
-        "PASS",
-        "PASS",
-        "PASS"
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP"
       ]
     },
     {
@@ -289,6 +361,15 @@
     },
     {
       "rule": "popup-covers-feature",
+      "cells": [
+        "SKIP",
+        "SKIP",
+        "SKIP",
+        "SKIP"
+      ]
+    },
+    {
+      "rule": "sheet-covers-selection",
       "cells": [
         "SKIP",
         "SKIP",
