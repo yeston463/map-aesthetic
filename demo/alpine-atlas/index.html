@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>因特拉肯 · 山地路线图 | Map Aesthetic</title>
+  <link rel="icon" href="../../website/assets/mark.svg">
+  <link rel="stylesheet" href="/node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="/node_modules/leaflet/dist/leaflet.js" defer></script>
+  <script type="module" src="./atlas.js"></script>
+</head>
+<body>
+  <header>
+    <img src="../../website/assets/mark.svg" width="36" height="36" alt="">
+    <label class="region">
+      <select id="region" aria-label="切换地图区域">
+        <option value="interlaken">因特拉肯</option>
+        <option value="fuji">富士山</option>
+      </select>
+    </label>
+    <span id="subtitle"></span>
+    <div class="modes" role="group" aria-label="同视野底图对比">
+      <button data-mode="plain" aria-pressed="false">平面<span>底图</span></button>
+      <button data-mode="relief" aria-pressed="true">地形<span>晕渲</span></button>
+    </div>
+    <button id="reset">看全线</button>
+  </header>
+  <main>
+    <div id="map" role="region" aria-label="山地路线，选择途经点查看位置"></div>
+    <section class="key" aria-label="路线和途经点" hidden>
+      <div aria-live="polite">
+        <strong id="name"></strong>
+        <span id="info"></span>
+      </div>
+      <button id="prev" aria-label="上一站">‹</button>
+      <button id="next" aria-label="下一站">›</button>
+      <button id="clear" aria-label="关闭站点详情">×</button>
+    </section>
+    <p role="status" data-testid="ready" data-state="loading">正在载入地图…</p>
+  </main>
+</body>
+</html>

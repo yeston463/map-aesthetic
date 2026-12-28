@@ -8,14 +8,14 @@
 // Usage: node capture.mjs [--base URL] [--out DIR]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const valueOf = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const BASE = (valueOf('--base') ?? 'http://127.0.0.1:4174/demo/three-directions/').replace(/\/$/, '');
 const OUT = resolve(HERE, valueOf('--out') ?? 'shots');
-const PLAYWRIGHT = 'C:\\Users\\赵航\\Desktop\\studio\\_review_map_aesthetic\\node_modules\\playwright\\index.mjs';
 
 const STYLES = ['light-operations', 'warm-city-guide', 'dark-monitoring'];
 const VIEWPORTS = [
@@ -26,7 +26,6 @@ const SITE = 'S01';
 
 mkdirSync(OUT, { recursive: true });
 
-const { chromium } = await import(pathToFileURL(PLAYWRIGHT).href);
 const browser = await chromium.launch({ headless: true });
 
 const report = { kind: 'three_directions_capture', base: BASE, site: SITE, states: [] };
@@ -46,6 +45,10 @@ for (const viewport of VIEWPORTS) {
     await page.waitForTimeout(350);
 
     // Select the site through the control a reader would use on this size.
+    if (viewport.name === 'mobile') {
+      const toggle = page.locator('[data-testid="sheet-toggle"]');
+      if (await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
+    }
     const testid = viewport.name === 'mobile' ? 'site-sheet-S01' : 'site-S01';
     await page.click(`[data-testid="${testid}"]`);
     await page.waitForFunction(() => document.querySelector('.leaflet-popup') !== null,

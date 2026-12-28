@@ -1,0 +1,18 @@
+{
+  "bounds": [
+    7.734375,
+    46.498392258597626,
+    8.173828125,
+    46.86019101567026
+  ],
+  "size": [
+    2560,
+    3072
+  ],
+  "projection": "EPSG:3857",
+  "centreMetresPerPixel": 13.1104,
+  "contourMetres": 100,
+  "credit": "© swisstopo via Mapterhorn · © OpenStreetMap contributors via OpenFreeMap",
+  "relief": "relief.webp",
+  "plain": "plain.webp"
+}

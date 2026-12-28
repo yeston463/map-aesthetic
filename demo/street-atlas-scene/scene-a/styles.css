@@ -140,7 +140,8 @@ button:focus-visible, a:focus-visible, .map:focus-visible { outline: 2px solid v
 
 .marker-label span, .zone-label span, .road-label span { display: inline-block; white-space: nowrap; text-shadow: -1.4px 0 var(--label-halo), 1.4px 0 var(--label-halo), 0 -1.4px var(--label-halo), 0 1.4px var(--label-halo), 0 0 4px var(--label-halo); }
 .zone-label span { color: var(--ink); font: 600 11.5px/1.3 var(--serif); letter-spacing: .08em; transform: translate(-50%, -50%); }
-.marker-label span { color: #6c6a5c; font: 600 10px/1.45 var(--sans); transform: translate(-50%, calc(-100% - 9px)); }
+.marker-label span, .zone-label span, .road-label span { position: absolute; left: 0; top: 0; }
+.marker-label span { color: #414938; font: 600 12px/1.4 var(--sans); }
 .road-label span { color: #5d6a61; font: 500 10.5px/1.4 var(--sans); letter-spacing: .03em; transform: translate(-50%, -50%); }
 .road-label.is-major span { color: #445a4c; font-size: 11px; }
 
@@ -207,11 +208,12 @@ button:focus-visible, a:focus-visible, .map:focus-visible { outline: 2px solid v
   .bar-title { padding: 6px 10px; gap: 8px; flex: 1; min-width: 0; }
   .bar-text b { font-size: 12.5px; white-space: nowrap; }
   .bar-actions button { padding: 0 10px; min-height: 44px; }
-  .map-legend { left: 12px; right: auto; bottom: 12px; max-width: 210px; padding: 8px 10px; }
+  .map-legend { left: 12px; right: auto; bottom: 38px; max-width: 210px; padding: 8px 10px; }
+  .leaflet-bottom.leaflet-right { justify-items: end; }
   .leaflet-container .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
   .leaflet-bottom.leaflet-right { right: 12px; bottom: 12px; gap: 5px; }
   .leaflet-container .leaflet-control-attribution { margin: 0 12px 12px 0; font-size: 9.5px; }
-  .marker-label span, .road-label span { font-size: 9.8px; }
+  .marker-label span, .road-label span { font-size: 11px; }
   .zone-label span { font-size: 10.5px; }
   .leaflet-container a.leaflet-popup-close-button { width: 44px; height: 44px; line-height: 44px; }
   .leaflet-popup-content { max-width: calc(100vw - 130px); margin-right: 36px; }

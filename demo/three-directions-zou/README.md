@@ -7,12 +7,13 @@
 在项目根目录启动本地服务器：
 
 ```powershell
+npm ci  # 首次安装依赖
 node cases/serve.mjs
 ```
 
 打开 <http://127.0.0.1:4174/demo/three-directions-zou/>，通过顶部的「清简运营 / 纸墨街区 / 墨金夜图」切换。若 4174 端口已有本项目的服务器在运行，直接打开即可。手机端可展开站点目录；选择站点后，目录自动收起并显示详情。
 
-演示复用同级 `../three-directions/` 中的本地数据、Leaflet 和可选栅格资源，因此移动目录时要保留这一依赖关系。默认不请求在线地图或模型 API。
+演示复用同级 `../three-directions/` 中的本地数据和可选栅格资源，Leaflet 来自仓库根目录的 `node_modules/`。默认不请求在线地图或模型 API。
 
 ## 复核与截图
 

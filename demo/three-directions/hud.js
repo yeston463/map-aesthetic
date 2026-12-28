@@ -68,6 +68,7 @@ function swatch(entry) {
     // The no-data swatch is the same hatch the map paints, driven by the
     // direction's tokens rather than a generic grey gradient.
     mark.classList.add('missing-swatch');
+    mark.classList.toggle('cross-hatch', entry.pattern === 'cross-hatch');
     mark.style.setProperty('--swatch-ground', entry.color || '#e9e9e9');
     mark.style.setProperty('--swatch-hatch', entry.hatchColor || '#9aa3ac');
   } else if (entry.color) {
@@ -110,12 +111,15 @@ export function createHud() {
     letter.textContent = config.compass.label;
     caption.textContent = config.compass.caption;
 
-    kicker.textContent = config.legend.kicker;
-    title.textContent = config.legend.title;
-    scale.textContent = measure === 'deviation'
-      ? `发散色带 · 中心 ${config.legend.midpoint} · ${config.legend.unit}`
-      : `${config.legend.direction} · ${config.legend.unit}`;
-    foot.textContent = `断点 ${style.districts.breaks.join(' / ')} · ${context.missingCount} 个片区无数据`;
+    const relative = measure === 'deviation';
+    const hasAreas = entries.some(entry => entry.kind === 'area');
+    const reference = `均值 ${context.mean} ${config.legend.unit}`;
+    kicker.textContent = context.comparing ? '片区对比' : config.legend.kicker;
+    title.textContent = !entries.length ? '业务图层已关闭' : !hasAreas ? '线路与站点'
+      : relative ? '相对均值偏差' : config.legend.title;
+    scale.hidden = foot.hidden = !hasAreas;
+    scale.textContent = relative ? `${reference} · 相对偏差 (%)` : `${config.legend.direction} · ${config.legend.unit}`;
+    foot.textContent = relative ? '仅有数据的片区参与均值计算' : `断点 ${style.districts.breaks.join(' / ')} · ${context.missingCount} 个片区无数据`;
 
     list.replaceChildren();
     GROUPS.forEach(group => {
@@ -127,7 +131,7 @@ export function createHud() {
       // each row, and a group header without one would break that measurement.
       heading.append(Object.assign(document.createElement('i'), { className: 'group-mark' }));
       const label = document.createElement('span');
-      label.textContent = group.title;
+      label.textContent = relative && group.kinds.includes('area') ? '相对均值偏差' : group.title;
       heading.append(label);
       list.append(heading);
       members.forEach(entry => {

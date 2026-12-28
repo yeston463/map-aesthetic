@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 
 const output = resolve('output/playwright/street-atlas-scene');
+const base = process.env.CASE_BASE || 'http://127.0.0.1:4174';
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const viewports = [
@@ -53,7 +54,7 @@ for (const variant of ['a', 'b']) {
     const state = { variant, viewport: vp.name, issues };
     report.variants.push(state);
     try {
-      await page.goto(`http://127.0.0.1:4174/demo/street-atlas-scene/scene-${variant}/`, { waitUntil: 'load', timeout: 30000 });
+      await page.goto(`${base}/demo/street-atlas-scene/scene-${variant}/`, { waitUntil: 'load', timeout: 30000 });
       await page.waitForFunction(() => document.querySelector('[data-testid="ready"]')?.dataset.state === 'ready', null, { timeout: 30000 });
       await page.evaluate(() => document.fonts.ready);
       const snapshot = await page.evaluate(metrics);
@@ -66,15 +67,15 @@ for (const variant of ['a', 'b']) {
       const initialRoutes = await page.evaluate(() =>
         [...document.querySelectorAll('.route-row')].map(r => r.dataset.routeId));
       if (initialRoutes.length === 0) issues.push('no route rows rendered');
+      const slotsInSheet = mobile && variant === 'a';
+      if (slotsInSheet) await page.getByTestId('sheet-toggle').click();
       for (const slotName of ['mid', 'late', 'early']) {
-        await page.evaluate(name => window.__sceneApp.setSlot(name), slotName);
-        await page.waitForTimeout(150);
+        await page.locator(`button[data-slot="${slotName}"]`).click();
         const after = await page.evaluate(metrics);
         if (after.slot !== slotName) issues.push(`slot switch to ${slotName} failed`);
         if (!after.markerCount) issues.push(`no markers in slot ${slotName}`);
       }
-      await page.evaluate(() => window.__sceneApp.setSlot('early'));
-      await page.waitForTimeout(200);
+      if (slotsInSheet) await page.getByTestId('sheet-toggle').click();
       for (const testid of ['toggle-zones', 'toggle-routes', 'toggle-sites']) {
         await page.getByTestId(testid).click();
         const off = await page.evaluate(() => window.__sceneApp.layerState());
@@ -83,14 +84,8 @@ for (const variant of ['a', 'b']) {
         const key = testid.replace('toggle-', '');
         if (off[key] !== false || on[key] !== true) issues.push(`${key} layer toggle failed`);
       }
-      const siteIds = await page.evaluate(() =>
-        [...document.querySelectorAll('[data-testid^="site-"]')].map(b => b.dataset.testid));
-      if (!siteIds.length) issues.push('no site rows rendered');
-      if (mobile) {
-    await page.getByTestId('sheet-toggle').click();
-    await page.waitForTimeout(250);
-  }
-  await page.getByTestId(siteIds[0]).click();
+      if (mobile) await page.getByTestId('sheet-toggle').click();
+      await page.getByTestId('site-list').getByRole('button').first().click();
       await page.locator('.leaflet-popup-close-button').first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => issues.push('popup did not open'));
       await page.waitForTimeout(250);
       const selected = await page.evaluate(metrics);
@@ -123,6 +118,7 @@ for (const variant of ['a', 'b']) {
     }
   }
 }
+await browser.close();
 report.passed = report.variants.every(state => state.issues.length === 0);
 await writeFile(resolve(output, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Report: ${resolve(output, 'report.json')}`);

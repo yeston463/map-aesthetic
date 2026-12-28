@@ -6,7 +6,7 @@
 
 ## 打开和复核
 
-在项目根目录运行 `node cases/serve.mjs`，打开 <http://127.0.0.1:4174/demo/street-atlas-refined/>。
+首次在项目根目录执行 `npm ci` 安装依赖，再运行 `node cases/serve.mjs`，打开 <http://127.0.0.1:4174/demo/street-atlas-refined/>。
 底图和 Leaflet 资源均为本地文件，预览不请求在线瓦片或模型 API。
 
 - 自动检查：`node demo/street-atlas-refined/verify.mjs`

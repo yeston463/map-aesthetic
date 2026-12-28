@@ -6,7 +6,14 @@
 //
 // The mobile popup geometry is the logic the case already proved: the application owns the
 // sheet-aware pan, because Leaflet's auto-pan only knows the map viewport.
+import { districtClass } from './styles/district-key.js';
+import { createDistrictComparison } from './districts.js';
+import { createAnnotations, placeAnnotations } from './annotations.js';
+
 const params = new URLSearchParams(location.search);
+const mobile = matchMedia('(max-width: 760px)');
+let comparing = params.get('view') === 'districts';
+let resumePopup = false;
 
 const STYLE_LOADERS = {
   'light-operations': () => import('./styles/light-operations.js'),
@@ -40,8 +47,15 @@ const data = Object.fromEntries(await Promise.all(LAYER_FILES.map(async name => 
   return [name, JSON.parse(text)];
 })));
 
-const map = L.map('map', { attributionControl: true, minZoom: 13, maxZoom: 17 })
-  .fitBounds(BOUNDS, { padding: [24, 24] });
+const map = L.map('map', { attributionControl: true, minZoom: 13, maxZoom: 17,
+  zoomSnap: .125, zoomDelta: .5, fadeAnimation: false });
+function overview() {
+  const { x, y } = map.getSize();
+  const inset = x > 800 && !hud.isCollapsed() ? 254 : 12;
+  map.fitBounds(BOUNDS, { paddingTopLeft: [inset, y < 420 ? 24 : 38],
+    paddingBottomRight: [12, y < 420 ? 22 : 42], animate: false });
+}
+map.fitBounds(BOUNDS);
 
 // The tile layer is kept as a reference raster, so the vector basemap below can be compared
 // against the pixels it replaces. It is off by default: the raster cannot be recoloured per
@@ -62,7 +76,7 @@ map.attributionControl.setPosition('topright');
 // nothing else.
 const attribution = L.control.attribution({ position: 'bottomright', prefix: false })
   .addTo(map);
-attribution.addAttribution('合成数据 · 非真实地点 · 底图取自 cases/leaflet-raster/data');
+attribution.addAttribution('合成数据 · 非真实地点');
 
 const { createVectorBasemap, applyVectorBasemap } = await import('./vector-basemap.js');
 const vectorBasemap = createVectorBasemap(map, data.context, data.labels);
@@ -85,15 +99,7 @@ const values = data.districts.features.map(feature => feature.properties.value).
 const mean = values.reduce((total, value) => total + value, 0) / values.length;
 // Class breaks are fixed per direction and stated in the legend, so a restyle cannot move a
 // district between classes. They are not recomputed from the data at runtime.
-const classOf = value => (value === null ? -1
-  : value < style.districts.breaks[0] ? 0
-  : value < style.districts.breaks[1] ? 1
-  : value < style.districts.breaks[2] ? 2 : 3);
-const deviationClassOf = value => {
-  if (value === null) return -1;
-  const difference = (value - mean) / mean;
-  return difference < -0.4 ? 0 : difference < -0.05 ? 1 : difference <= 0.05 ? 2 : difference <= 0.4 ? 3 : 4;
-};
+const classOf = value => districtClass(value, measure, mean, style.districts.breaks);
 
 let measure = 'absolute';
 let selectedId = null;
@@ -124,6 +130,7 @@ const districtBoundaries = data.districts.features.map(feature => {
 // presentation attributes, which CSS cannot transition. 140ms in / 200ms out are
 // the motion tokens from references/interaction.md.
 function setDistrictHover(index, active) {
+  if (comparing) return;
   const fill = districtLayers[index].getElement();
   const line = districtBoundaries[index].getElement();
   const duration = active ? '140ms' : '200ms';
@@ -161,13 +168,10 @@ const halo = L.circleMarker([0, 0], { pane: paneOf('selection'), interactive: fa
 //
 // The panes are created before the annotations, because a Leaflet marker binds to its pane
 // when it is created; a marker created before its pane exists falls back to another one.
-const { createAnnotations, applyAnnotationPolicy, placeAnnotations, attachMap } =
-  await import('./annotations.js');
 const { createHud } = await import('./hud.js');
 const hud = createHud();
-ensurePanes();
-const annotationEngine = attachMap(
-  createAnnotations(map, data, stationRank), map);
+const comparison = createDistrictComparison(map, districtLayers, mean, mobile, () => setSheet(false));
+const annotationEngine = createAnnotations(map, data, stationRank);
 let lastAnnotationOutcome = { placed: [], dropped: [] };
 
 const siteLayers = data.sites.features.map(feature => {
@@ -183,7 +187,9 @@ const siteLayers = data.sites.features.map(feature => {
   });
   tally.popupsBound += 1;
   marker.on('click', () => selectSite(properties.site_id));
-  marker.on('mouseover', () => { if (selectedId !== properties.site_id && style.site.hover) marker.setStyle(style.site.hover); });
+  marker.on('mouseover', () => {
+    if (!style.site.strokeBy && properties.status !== 'alert' && selectedId !== properties.site_id) marker.setStyle(style.site.hover);
+  });
   marker.on('mouseout', () => paintSite(marker));
   tally.listenersBound += 3;
   return marker.addTo(map);
@@ -228,10 +234,10 @@ function applyPanes() {
 function applyBasemap() {
   // The raster reference is off unless the reader asks for it; the vector basemap carries the
   // design. Both can be shown at once, which is how the difference between them is inspected.
-  const showRaster = style.basemap.rasterReference === true;
+  const showRaster = query('raster-toggle').checked || style.basemap.rasterReference === true;
   if (showRaster) {
     if (!map.hasLayer(basemapLayer)) basemapLayer.addTo(map);
-    basemapLayer.setOpacity(style.basemap.rasterOpacity ?? 1);
+    basemapLayer.setOpacity(style.basemap.rasterOpacity ?? .55);
     const container = basemapLayer.getContainer();
     container.style.filter = style.basemap.rasterFilter || '';
   } else {
@@ -261,18 +267,21 @@ function applyRoute() {
 
 function applyDistricts() {
   const ramp = measure === 'deviation' ? style.districts.deviation.ramp : style.districts.ramp;
-  const pick = measure === 'deviation' ? deviationClassOf : classOf;
   const boundary = style.districts.boundary ?? {};
   districtLayers.forEach((layer, index) => {
-    const classIndex = pick(layer.feature.value);
+    const classIndex = classOf(layer.feature.value);
     const missing = classIndex === -1;
     const fill = missing ? style.districts.missing.fillColor
       : ramp[Math.min(classIndex, ramp.length - 1)];
     layer.setStyle({
       fillColor: fill,
-      fillOpacity: missing ? style.districts.missing.fillOpacity : style.districts.fillOpacity,
+      fillOpacity: comparing ? .9 : missing ? style.districts.missing.fillOpacity : style.districts.fillOpacity,
       stroke: false, weight: 0,
     });
+    layer.getElement()?.style.removeProperty('fill-opacity');
+    const line = districtBoundaries[index].getElement();
+    line?.style.removeProperty('stroke');
+    line?.style.removeProperty('stroke-width');
     if (missing) applyMissingPattern(layer);
     // The outline is a separate line layer above the fill. The theme supplies a
     // tuned boundary colour; where it is absent, the fill is lightened 25%.
@@ -283,6 +292,7 @@ function applyDistricts() {
       dashArray: boundary.dashArray || null,
     });
   });
+  comparison.update(comparing, style, measure);
   tally.restyles += 1;
 }
 
@@ -300,17 +310,18 @@ function lighten(hex, amount) {
 }
 
 // The missing value carries a texture, so "no data" cannot be mistaken for the lowest class.
-let patternSerial = 0;
 function applyMissingPattern(layer) {
   const path = layer.getElement();
   if (!path) return;
   const patternKind = style.districts.missing.pattern;
-  if (!patternKind || patternKind === 'none') { path.removeAttribute('fill'); return; }
+  if (!patternKind || patternKind === 'none') return;
   const svg = path.ownerSVGElement;
   const namespace = 'http://www.w3.org/2000/svg';
   let defs = svg.querySelector('defs');
   if (!defs) { defs = document.createElementNS(namespace, 'defs'); svg.prepend(defs); }
-  const id = `missing-hatch-${style.variant}-${patternSerial += 1}`;
+  const id = `missing-hatch-${style.variant}`;
+  path.setAttribute('fill', `url(#${id})`);
+  if (defs.querySelector(`#${id}`)) return;
   const pattern = document.createElementNS(namespace, 'pattern');
   pattern.id = id;
   pattern.setAttribute('patternUnits', 'userSpaceOnUse');
@@ -324,8 +335,8 @@ function applyMissingPattern(layer) {
   hatch.setAttribute('stroke', style.districts.missing.hatchColor
     || style.annotations?.classes?.street?.color || '#888');
   hatch.setAttribute('stroke-width', '1');
+  hatch.setAttribute('stroke-opacity', '.55');
   pattern.append(background, hatch); defs.append(pattern);
-  path.setAttribute('fill', `url(#${id})`);
 }
 
 function paintSite(marker) {
@@ -336,14 +347,12 @@ function paintSite(marker) {
   const ring = style.site.statusRing;
   // A direction may own the outline itself, which is how the guide direction keeps the class
   // in the ring and gives the alert state to the fill.
-  const stroke = isSelected ? style.site.selected.strokeColor
-    : style.site.strokeBy ? style.site.strokeBy({ properties })
+  const stroke = style.site.strokeBy ? style.site.strokeBy({ properties })
       : alert && ring ? ring.alert : style.site.strokeColor ?? classColor;
-  const weight = isSelected ? style.site.selected.strokeWidth
-    : style.site.strokeBy ? (style.site.strokeWeightBy ? style.site.strokeWeightBy({ properties })
+  const weight = style.site.strokeBy ? (style.site.strokeWeightBy ? style.site.strokeWeightBy({ properties })
       : style.site.strokeWidth || 2)
       : alert && ring ? ring.alertWeight : style.site.strokeWidth || 0;
-  const radius = marker.baseRadius + (isSelected ? style.site.selected.radiusStep || 0 : 0);
+  const radius = marker.baseRadius;
   marker.setStyle({
     fillColor: isSelected && style.site.selected.fillColor ? style.site.selected.fillColor : classColor,
     fillOpacity: style.site.fillOpacity ?? 0.95,
@@ -353,19 +362,19 @@ function paintSite(marker) {
   // larger (10-16px). It never changes the value the core encodes.
   const glow = siteGlows.find(item => item.feature.site_id === properties.site_id);
   if (glow) glow.setStyle({
-    fillColor: classColor,
-    fillOpacity: style.site.glowOpacity ?? 0.2,
+    fillColor: alert && ring ? ring.alert : classColor,
+    fillOpacity: alert ? .32 : style.site.glowOpacity ?? 0.2,
     radius: Math.max(10, Math.min(16, radius + 7)),
   });
-  if (isSelected && style.site.selected.haloWidth) {
-    halo.setLatLng(marker.getLatLng()).setRadius(radius + style.site.selected.haloWidth + 2)
-      .setStyle({ color: style.site.selected.haloColor, weight: style.site.selected.haloWidth, fill: false }).addTo(map);
+  if (isSelected && !comparing && layerState.sites) {
+    halo.setLatLng(marker.getLatLng()).setRadius(radius + 6)
+      .setStyle({ color: style.site.selected.strokeColor, weight: style.site.selected.strokeWidth, fill: false }).addTo(map);
   }
 }
 
 function paintSites() {
   siteLayers.forEach(paintSite);
-  if (!selectedId) halo.remove();
+  if (!selectedId || comparing || !layerState.sites) halo.remove();
 }
 
 function metersPerPixel() {
@@ -375,29 +384,21 @@ function metersPerPixel() {
 // The annotation engine owns every label on the map: the basemap names and the station names
 // are one ordered set, not two layers that compete for the same space.
 function paintLabels() {
+  if (comparing) {
+    annotationEngine.annotations.forEach(marker => marker.remove());
+    const placed = comparison.place();
+    readout('label-readout', placed.size);
+    lastAnnotationOutcome = { placed: [...placed.keys()].map(el => ({ text: el.textContent, cls: 'district' })), dropped: [] };
+    return;
+  }
   const resolution = metersPerPixel();
   const narrow = map.getContainer().getBoundingClientRect().width < 560;
-  // The markers are obstacles for the labels: a place name must not land on top of a site.
-  //
-  // The obstacle is the marker's visual circle, not its DOM box. A Leaflet circleMarker
-  // element is a square that is much larger than the dot it draws, so using the box would
-  // push every place name away from stations that are nowhere near it.
-  const markerBoxes = siteLayers.map(marker => {
-    const rect = marker.getElement()?.getBoundingClientRect();
-    if (!rect) return null;
-    const centreX = (rect.left + rect.right) / 2;
-    const centreY = (rect.top + rect.bottom) / 2;
-    // The circle is drawn in SVG pixels; the DOM box may be scaled by the device pixel ratio,
-    // so the radius is taken from the element's own width rather than from the drawn radius.
-    const radius = Math.max(6, rect.width * 0.22);
-    return { left: centreX - radius, right: centreX + radius,
-      top: centreY - radius, bottom: centreY + radius,
-      centreX, centreY, radius, siteId: marker.feature.site_id };
-  }).filter(Boolean);
-  const context = { metersPerPixel: resolution, narrow, selectedId, siteRank: stationRank,
-    markerBoxes };
-
-  applyAnnotationPolicy(annotationEngine, style.annotations, context);
+  const gaps = new Map(siteLayers.map(marker => [marker.feature.site_id,
+    marker.getRadius() + (marker.feature.site_id === selectedId ? 11 : 6)]));
+  const paths = layerState.route ? [{ width: style.route.casingWeight,
+    points: routePoints.map(p => map.latLngToContainerPoint(p)) }] : [];
+  const context = { metersPerPixel: resolution, narrow, selectedId, gaps, paths,
+    monitoring: activeId === 'dark-monitoring', layers: layerState };
   const outcome = placeAnnotations(annotationEngine, style.annotations, context);
 
   const visible = annotationEngine.annotations.filter(annotation => map.hasLayer(annotation));
@@ -415,19 +416,23 @@ function paintLabels() {
 // leave it describing the previous map. It also receives how many districts fall in each class,
 // because "how many" is part of what an operations reader checks.
 function legendContext() {
-  const classCounts = [0, 0, 0, 0];
+  const classCounts = Array(measure === 'deviation' ? style.districts.deviation.ramp.length : style.districts.ramp.length).fill(0);
   let missingCount = 0;
   data.districts.features.forEach(feature => {
     const value = feature.properties.value;
     if (value === null) { missingCount += 1; return; }
     classCounts[classOf(value)] += 1;
   });
-  return { classCounts, missingCount, classCount: classCounts.length };
+  return { classCounts, missingCount, classCount: classCounts.length, mean, comparing };
 }
 
 function renderLegend() {
   const context = legendContext();
-  hud.update(style, style.legend.entries(measure, context), context, measure);
+  const entries = style.legend.entries(measure, context).filter(entry => {
+    if (entry.kind === 'missing' || entry.kind === 'area') return comparing || layerState.districts;
+    return !comparing && (entry.kind === 'line' ? layerState.route : layerState.sites);
+  });
+  hud.update(style, entries, context, measure);
 }
 
 // The layer switcher follows webgis-history's layer panel: each group is named for what it
@@ -473,18 +478,6 @@ function setBasemapGroupVisible(id, visible) {
   }
 }
 
-// The annotation classes are switched on the engine. A class that is switched off is removed
-// from the map, and switching it back on re-runs the whole placement, because the order in
-// which the labels compete for space depends on which classes are present.
-function setAnnotationClassVisible(cls, visible) {
-  annotationEngine.annotations
-    .filter(annotation => annotation.annotation.cls === cls)
-    .forEach(annotation => {
-      if (visible) annotation.addTo(map);
-      else annotation.remove();
-    });
-}
-
 function setBusinessGroupVisible(id, visible) {
   if (id === 'districts') {
     districtLayers.forEach(layer => (visible ? layer.addTo(map) : layer.remove()));
@@ -503,14 +496,16 @@ function setBusinessGroupVisible(id, visible) {
 }
 
 function applyLayerState() {
+  // Comparison is a temporary view. Do not overwrite the user's layer switches.
   LAYER_GROUPS.forEach(group => {
     const visible = layerState[group.id];
     if (group.kind === 'basemap') setBasemapGroupVisible(group.id, visible);
-    else if (group.kind === 'annotation') setAnnotationClassVisible(group.cls, visible);
-    else setBusinessGroupVisible(group.id, visible);
+    if (group.kind === 'business') setBusinessGroupVisible(group.id, comparing ? group.id === 'districts' : visible);
   });
-  // The placement is recomputed after the switches, because removing one class frees space
-  // that another class may now take.
+  // Leaflet recreates SVG paths on add. Restore hatching after visibility changes.
+  applyDistricts();
+  paintSites();
+  renderLegend();
   paintLabels();
 }
 
@@ -534,6 +529,7 @@ function renderLayerList() {
     button.addEventListener('click', () => {
       layerState[group.id] = !layerState[group.id];
       button.setAttribute('aria-pressed', String(layerState[group.id]));
+      if (group.id === 'sites' && !layerState.sites) selectSite(null);
       applyLayerState();
     });
     item.append(button);
@@ -542,17 +538,26 @@ function renderLayerList() {
 }
 
 function renderSites() {
+  const features = data.sites.features.slice();
+  if (activeId === 'dark-monitoring') {
+    features.sort((a, b) => Number(b.properties.status === 'alert') - Number(a.properties.status === 'alert'));
+  }
+  const alerts = features.filter(f => f.properties.status === 'alert').length;
+  const heading = activeId === 'dark-monitoring' ? `站点 · ${alerts} 处异常` : '站点';
+  query('site-heading').textContent = heading;
+  query('sheet-toggle').textContent = comparing ? '片区明细' : heading;
   const lists = [[query('site-list'), 'site-'], [query('site-list-sheet'), 'site-sheet-']];
   lists.forEach(([list, prefix]) => {
     // The list is rebuilt as a whole, so the old buttons and their listeners go with it.
     list.replaceChildren();
     tally.listRebuilds += 1;
-    data.sites.features.forEach(feature => {
+    features.forEach(feature => {
       const properties = feature.properties;
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.site = properties.site_id;
+      button.dataset.status = properties.status;
       button.dataset.testid = `${prefix}${properties.site_id}`;
       button.setAttribute('aria-pressed', String(properties.site_id === selectedId));
       const dot = document.createElement('span');
@@ -632,6 +637,13 @@ function revealAboveSheet(marker) {
 }
 
 function selectSite(id) {
+  if (comparing) return;
+  if (id && !layerState.sites) {
+    layerState.sites = true;
+    query('layer-sites').setAttribute('aria-pressed', 'true');
+    applyLayerState();
+  }
+  if (id && mobile.matches) setSheet(false);
   selectedId = id;
   paintSites();
   siteLayers.forEach(marker => {
@@ -682,7 +694,10 @@ window.addEventListener('resize', () => { if (hudYielded) syncHudWithPopup(); })
 function applyStyle(id) {
   style = loaded[id];
   activeId = id;
-  document.body.className = `theme-${id}`;
+  for (const key of STYLE_ORDER) document.body.classList.toggle(`theme-${key}`, key === id);
+  document.body.classList.toggle('comparing', comparing);
+  query('district-toggle').setAttribute('aria-pressed', String(comparing));
+  query('map').setAttribute('aria-label', comparing ? '江岸片区业务量对比，可平移缩放并选择片区' : '江岸片区配送地图，可平移缩放并选择站点');
   document.title = `江岸片区配送地图 · ${style.label}`;
   query('variant-label').textContent = style.label;
   query('intent-text').textContent = style.intent;
@@ -705,16 +720,16 @@ function applyStyle(id) {
     popup.options.className = style.popup.className || '';
     if (popup.isOpen()) popup.setContent(style.popup.render(marker.feature));
   });
-  applyDistricts();
-  paintSites();
-  paintLabels();
-  renderLegend();
   renderSites();
   renderLayerList();
+  map.invalidateSize({ animate: false });
   applyLayerState();
+  if (!comparing) readout('selection-readout', selectedId ?? '无');
   readout('attribution-readout', map.attributionControl.getContainer().textContent.trim().slice(0, 48));
   const url = new URL(location.href);
   url.searchParams.set('style', id);
+  if (comparing) url.searchParams.set('view', 'districts');
+  else url.searchParams.delete('view');
   history.replaceState(null, '', url);
 }
 
@@ -722,10 +737,21 @@ document.querySelectorAll('.switcher button').forEach(button => {
   button.addEventListener('click', () => applyStyle(button.dataset.style));
 });
 
+query('district-toggle').addEventListener('click', () => {
+  if (!comparing) {
+    resumePopup = siteLayers.some(marker => marker.isPopupOpen());
+    map.closePopup();
+  }
+  comparing = !comparing;
+  setSheet(false);
+  applyStyle(activeId);
+  if (!comparing && resumePopup) selectSite(selectedId);
+});
 query('measure-select').addEventListener('change', event => {
   measure = event.target.value;
-  paintDistricts();
+  applyDistricts();
   renderLegend();
+  paintLabels();
 });
 // A camera tour is a transition, not a jump. Leaflet's flyTo takes seconds,
 // Mapbox/MapLibre take milliseconds — the unit belongs to the SDK. `essential`
@@ -738,7 +764,7 @@ function cameraSeconds() {
 function flyToZoom(zoom) {
   map.flyTo(map.getCenter(), zoom, { duration: cameraSeconds() });
 }
-query('zoom-overview').addEventListener('click', () => flyToZoom(14));
+query('zoom-overview').addEventListener('click', overview);
 query('zoom-street').addEventListener('click', () => flyToZoom(16));
 query('raster-toggle').addEventListener('change', event => {
   // The raster reference is a comparison aid, not part of any direction's design. Turning it
@@ -752,18 +778,30 @@ query('raster-toggle').addEventListener('change', event => {
     basemapLayer.remove();
   }
 });
+function setSheet(expanded) {
+  document.body.classList.toggle('sheet-collapsed', !expanded);
+  query('sheet-toggle').setAttribute('aria-expanded', String(expanded));
+  map.invalidateSize({ animate: false });
+}
 query('sheet-toggle').addEventListener('click', () => {
-  document.body.classList.toggle('sheet-collapsed');
-  query('sheet-toggle').setAttribute('aria-expanded', String(!document.body.classList.contains('sheet-collapsed')));
-  const marker = siteLayers.find(item => item.feature.site_id === selectedId);
-  if (marker?.getPopup()?.isOpen()) { marker.closePopup(); openSitePopup(marker); }
-  revealAboveSheet(marker);
+  const expand = document.body.classList.contains('sheet-collapsed');
+  if (expand) map.closePopup();
+  setSheet(expand);
   paintLabels();
 });
-map.on('zoomend moveend', () => { paintLabels(); readout('zoom-readout', map.getZoom()); });
+mobile.addEventListener('change', () => {
+  hud.setCollapsed(hud.defaultCollapsed());
+  setSheet(false);
+  overview();
+});
+new ResizeObserver(paintLabels).observe(document.querySelector('.hud-legend'));
+map.on('popupclose', () => requestAnimationFrame(paintLabels));
+map.on('moveend', () => { paintLabels(); readout('zoom-readout', map.getZoom()); });
 tally.listenersBound += 5;
 
 applyStyle(activeId);
+overview();
+document.fonts.ready.then(paintLabels);
 readout('zoom-readout', map.getZoom());
 
 // The verification surface. It exposes geometry, not opinions.

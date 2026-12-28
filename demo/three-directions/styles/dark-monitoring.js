@@ -11,7 +11,7 @@
 
 export const variant = 'dark-monitoring';
 export const label = '深色监控';
-export const intent = '值班大屏：近黑底色、明确的数据层级、克制的强调色。路线与选中用同一支青色，异常只用一支琥珀色。';
+export const intent = '琥珀色外圈标记异常，点心保留站点类型。白色外圈表示当前选中。';
 
 // The boundary line sits just above the fill; the glow sits just below the core.
 export const panes = { districts: 410, boundary: 411, casing: 412, route: 420,
@@ -42,12 +42,12 @@ export const districts = {
   ramp: ['#12283f', '#194a6e', '#21749e', '#33a6cb'],
   deviation: { ramp: ['#8a3b3b', '#c07a6a', '#2b3644', '#3f8f9c', '#5ad0c9'], midpoint: 'mean' },
   fillOpacity: 0.44,
-  boundary: { color: '#4fd0e8', weight: 0.7 },
-  missing: { fillColor: '#1c242f', fillOpacity: 0.88, pattern: 'cross-hatch', hatchColor: '#7b8c9d', label: '无数据' },
+  boundary: { color: '#53839d', weight: 0.9 },
+  missing: { fillColor: '#1c242f', fillOpacity: 0.62, pattern: 'diagonal-hatch', hatchColor: '#536575', label: '无数据' },
 };
 
 export const route = {
-  color: '#35c9e8', weight: 4, casingColor: '#04121a', casingWeight: 9, opacity: 1,
+  color: '#35c9e8', weight: 3, casingColor: '#04121a', casingWeight: 6, opacity: .83,
 };
 
 const CLASS_COLORS = {
@@ -60,6 +60,7 @@ export const site = {
   radiusBy: throughput => (throughput >= 1200 ? 9 : throughput >= 600 ? 7 : 5),
   fillBy: feature => CLASS_COLORS[feature.properties.class_name] ?? '#8b9aad',
   fillOpacity: 1,
+  glowOpacity: .09,
   // A dark outline keeps a luminous dot from bleeding into the dark ground.
   strokeColor: '#0b1118',
   strokeWidth: 1.5,
@@ -129,10 +130,10 @@ export const annotations = {
       haloWidthPx: 2.5,
       haloColor: 'rgba(4, 8, 14, 0.95)',
     },
-    // The assets: named by how big they are.
+    // An exception can be small. Show it ahead of the busiest healthy hub.
     site: {
       visible: (properties, context) => {
-        if (properties.siteId === context.selectedId) return true;
+        if (properties.siteId === context.selectedId || properties.status === 'alert') return true;
         const rank = properties.rank ?? 99;
         if (context.narrow) return rank < 4;
         // On a wide screen the top four assets are always named; the next four only when
@@ -142,19 +143,19 @@ export const annotations = {
       },
       // The wall shows the asset's short name and its throughput, because the number is what
       // the supervisor is actually reading.
-      text: properties => {
-        const short = properties.fullText.replace(/（.*?）/, '').replace(/配送站|集散点|驿站/g, '');
-        return `${short} ${properties.throughput ?? ''}`.trim();
+      text: (properties, context) => {
+        const short = properties.siteId === 'S01' ? '江岸路·北区' : properties.fullText.replace(/(配送站|集散点|驿站)$/, '');
+        if (context.narrow && properties.status === 'alert') return `异常 · ${short}`;
+        return `${properties.status === 'alert' ? '异常 · ' : ''}${short} ${properties.throughput}`;
       },
       anchor: 'right',
-      sizePx: 11,
+      sizePx: 12,
       color: '#dce7f2',
       weight: 500,
       letterSpacing: '0.02em',
       haloWidthPx: 2.5,
       haloColor: 'rgba(4, 8, 14, 0.95)',
-      className: (properties, context) => (properties.siteId === context.selectedId
-        ? 'anno-selected' : 'anno-hub'),
+      className: (p, context) => `${p.status === 'alert' ? 'anno-alert' : 'anno-hub'}${p.siteId === context.selectedId ? ' anno-selected' : ''}`,
     },
   },
 };
@@ -190,27 +191,16 @@ export const popup = {
   },
 };
 
+import { districtKey } from './district-key.js';
+
 export const legend = {
   fromStyleObject: true,
   entries: (measure, context) => {
-    const ramp = measure === 'deviation' ? districts.deviation.ramp : districts.ramp;
-    const classCount = districts.breaks.length;
-    const rangeText = index => (measure === 'deviation'
-      ? ['低于均值 40% 以上', '低于均值 5%–40%', '均值 ±5%', '高于均值 5%–40%', '高于均值 40% 以上'][index]
-      : index === 0 ? `< ${districts.breaks[0]}`
-        : index === classCount ? `≥ ${districts.breaks[classCount - 1]}`
-          : `${districts.breaks[index - 1]} – ${districts.breaks[index]}`);
     return [
       { kind: 'line', color: route.color, casing: route.casingColor, text: '主配送线' },
       ...Object.entries(CLASS_COLORS).map(([name, color]) => ({ kind: 'dot', color, text: name })),
       { kind: 'ring', color: site.statusRing.alert, text: '异常状态（外圈）' },
-      ...(measure === 'deviation' ? ramp : ramp.slice(0, classCount + 1)).map((color, index) => ({
-        kind: 'area', color, text: rangeText(index),
-        value: measure === 'deviation' ? '' : `${context.classCounts[index] ?? 0} 个片区`,
-      })),
-      { kind: 'missing', color: districts.missing.fillColor,
-        hatchColor: districts.missing.hatchColor, text: districts.missing.label,
-        value: `${context.missingCount} 个片区` },
+      ...districtKey(districts, measure, context),
     ];
   },
 };

@@ -136,14 +136,11 @@ export const annotations = {
     // A station: named on demand, or when it is a hub and the map is wide enough.
     site: {
       visible: (properties, context) => {
-        if (properties.siteId === context.selectedId) return true;
+        if (properties.siteId === context.selectedId || properties.status === 'alert') return true;
         if (context.narrow) return false;
         return (properties.rank ?? 99) < 3;
       },
-      // The full name is long; the parenthesis is the part a console does not need, and the
-      // rule is documented here rather than hidden in a helper.
-      text: properties => (properties.fullText.length > 9
-        ? properties.fullText.replace(/（.*?）/, '').slice(0, 9) : properties.fullText),
+      text: p => p.siteId === 'S01' ? '江岸路配送中心·北区' : p.fullText,
       anchor: 'right',
       sizePx: 11.5,
       color: '#24303c',
@@ -172,27 +169,16 @@ export const popup = {
   },
 };
 
+import { districtKey } from './district-key.js';
+
 export const legend = {
   fromStyleObject: true,
   entries: (measure, context) => {
-    const ramp = measure === 'deviation' ? districts.deviation.ramp : districts.ramp;
-    const classCount = districts.breaks.length;
     return [
       { kind: 'line', color: route.color, casing: route.casingColor, text: '主配送线' },
       ...Object.entries(CLASS_COLORS).map(([name, color]) => ({ kind: 'dot', color, text: name })),
       { kind: 'ring', color: site.statusRing.alert, text: '异常状态（外圈）' },
-      ...(measure === 'deviation' ? ramp : ramp.slice(0, classCount + 1)).map((color, index) => ({
-        kind: 'area', color,
-        text: measure === 'deviation'
-          ? ['低于均值 40% 以上', '低于均值 5%–40%', '均值 ±5%', '高于均值 5%–40%', '高于均值 40% 以上'][index]
-          : index === 0 ? `< ${districts.breaks[0]}`
-            : index === classCount ? `≥ ${districts.breaks[classCount - 1]}`
-              : `${districts.breaks[index - 1]} – ${districts.breaks[index]}`,
-        value: measure === 'deviation' ? '' : `${context.classCounts[index] ?? 0} 个片区`,
-      })),
-      { kind: 'missing', color: districts.missing.fillColor,
-        hatchColor: districts.missing.hatchColor, text: districts.missing.label,
-        value: `${context.missingCount} 个片区` },
+      ...districtKey(districts, measure, context),
     ];
   },
 };

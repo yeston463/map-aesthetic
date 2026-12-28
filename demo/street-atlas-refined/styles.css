@@ -129,15 +129,16 @@ button:focus-visible, a:focus-visible, .map:focus-visible { outline: 2px solid v
 .leaflet-bottom.leaflet-right { right: 26px; bottom: 26px; align-items: flex-end; display: grid; gap: 6px; }
 
 .road-label span, .marker-label span { display: inline-block; white-space: nowrap; text-shadow: -1.4px 0 var(--label-halo), 1.4px 0 var(--label-halo), 0 -1.4px var(--label-halo), 0 1.4px var(--label-halo), 0 0 4px var(--label-halo); }
-.marker-label span { color: #6c6a5c; font: 600 10px/1.45 var(--sans); transform: translate(-50%, calc(-100% - 9px)); }
-.marker-label.is-route span { color: #48352b; font-size: 11px; }
+.marker-label span, .road-label span { position: absolute; left: 0; top: 0; }
+.marker-label span { color: #59594c; font: 600 11px/1.45 var(--sans); }
+.marker-label.is-route span { color: #48352b; font-size: 12px; }
 .marker-label.is-alert span::after { content: ""; display: inline-block; width: 4px; height: 4px; margin-left: 4px; border-radius: 50%; background: var(--alert); vertical-align: 2px; }
 .road-label span { color: #5d6a61; font: 500 10.5px/1.4 var(--sans); letter-spacing: .03em; transform: translate(-50%, -50%); }
 .road-label.is-major span { color: #445a4c; font-size: 11px; }
 
 .stop-badge { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--red-deep); font: 600 10px/1 var(--mono); font-variant-numeric: tabular-nums; cursor: pointer; border: 1.4px solid var(--red); box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(47, 54, 45, .2); }
 .stop-badge.alert { background: var(--alert); border-color: var(--alert); color: var(--surface); box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(47, 54, 45, .2); }
-.stop-badge.is-active { background: var(--red-deep); border-color: var(--red-deep); color: var(--surface); box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px rgba(124, 49, 33, .3), 0 1px 4px rgba(47, 54, 45, .2); }
+.stop-badge.is-active { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--red-deep); }
 
 /* popup */
 .leaflet-popup-content-wrapper { border: 1px solid #dcdad0; border-radius: 2px; background: var(--surface); box-shadow: 0 8px 26px rgba(45, 51, 42, .14); }
@@ -192,14 +193,14 @@ button:focus-visible, a:focus-visible, .map:focus-visible { outline: 2px solid v
   .bar-text small { display: none; }
   .bar-index { font-size: 10px; }
   .bar-actions button { padding: 0 12px; min-height: 46px; min-width: 52px; }
-  .map-legend { left: 14px; right: auto; bottom: 14px; max-width: 210px; padding: 8px 11px; }
+  .map-legend { left: 14px; right: auto; bottom: 44px; max-width: 210px; padding: 8px 11px; }
   .legend-keys { gap: 4px 10px; }
   .legend-head span { font-size: 10px; }
   .leaflet-container .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
-  .leaflet-bottom.leaflet-right { right: 14px; bottom: 14px; gap: 6px; }
+  .leaflet-bottom.leaflet-right { right: 14px; bottom: 14px; gap: 6px; justify-items: end; }
   .leaflet-container .leaflet-control-attribution { margin: 0 14px 14px 0; font-size: 9.5px; }
-  .marker-label span { font-size: 10px; }
-  .marker-label.is-route span { font-size: 10.5px; }
+  .marker-label span { font-size: 11px; }
+  .marker-label.is-route span { font-size: 11.5px; }
   .leaflet-container a.leaflet-popup-close-button { width: 44px; height: 44px; line-height: 44px; }
   .leaflet-popup-content { max-width: calc(100vw - 130px); margin-right: 40px; }
 }

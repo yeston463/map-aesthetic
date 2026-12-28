@@ -1,5 +1,7 @@
 // Street operations scene. One app.js serves both variants (scene-a / scene-b);
 // the variant only changes composition and styling, never data, extent or zoom.
+import { layoutMapLabels } from '../../skills/map-aesthetic/scripts/atlas-layout.mjs';
+
 const all = selector => [...document.querySelectorAll(selector)];
 const get = selector => document.querySelector(selector);
 const variant = document.body.dataset.variant === 'b' ? 'b' : 'a';
@@ -109,6 +111,7 @@ zoneLayer.eachLayer(layer => {
   });
   layer.on('mouseout', () => {
     layer.setStyle({ fillOpacity: variant === 'b' ? .42 : .3 });
+    if (props.zone_id === selectedZone) return;
     zoneStrokeLayer.getLayers().find(l => l.feature.properties.zone_id === props.zone_id)
       ?.setStyle({ opacity: .55, weight: variant === 'b' ? 2 : 1.4 });
   });
@@ -117,7 +120,7 @@ zoneLayer.eachLayer(layer => {
 map.createPane('zoneStroke');
 map.getPane('zoneStroke').style.zIndex = 335;
 map.getPane('zoneStroke').style.pointerEvents = 'none';
-zoneStrokeLayer.addTo(map);
+zoneStrokeLayer.addTo(zonesLayerGroup);
 
 const siteRenderer = L.svg({ pane: 'stops' });
 const siteRecords = new Map();
@@ -191,15 +194,6 @@ function makeLabel(latlng, text, className) {
   marker.addTo(labelsLayerGroup);
   return { marker, span, text };
 }
-const siteOffsets = {
-  n: 'translate(-50%, calc(-100% - 10px))',
-  s: 'translate(-50%, 10px)',
-  e: 'translate(12px, -50%)',
-  w: 'translate(calc(-100% - 12px), -50%)',
-  ne: 'translate(10px, calc(-100% - 6px))',
-  nw: 'translate(calc(-100% - 10px), calc(-100% - 6px))',
-};
-
 /* markers and labels per slot */
 function renderMarkers() {
   for (const [id, entry] of siteMarkers) {
@@ -224,12 +218,12 @@ function renderMarkers() {
       title: `${record.name}（${badge.route} · ${ROUTE_NAMES[badge.route]} 第 ${badge.order} 站）`,
     });
     marker.bindPopup(popupContent(record), {
-      autoPanPaddingTopLeft: [16, 86], autoPanPaddingBottomRight: [16, 26], maxWidth: 292, offset: [0, -2],
+      autoPanPaddingTopLeft: [16, 86], autoPanPaddingBottomRight: [16, 126], maxWidth: 292, offset: [0, -18],
     });
     marker.on('click', () => selectSite(record.id));
     siteLayers.addLayer(marker);
     siteMarkers.set(record.id, { marker, kind: 'badge' });
-    const label = makeLabel(record.latlng, record.name.replace(/（.*?）/, ''), 'marker-label site');
+    const label = makeLabel(record.latlng, record.id === 'S01' ? '江岸路配送中心·北区' : record.name, 'marker-label site');
     label.record = record;
     label.route = badge.route;
     siteLabels.set(record.id, label);
@@ -289,76 +283,28 @@ const updateMarkers = () => {
 
 const labelPriority = label => {
   if (label.record?.id === selectedSite) return 0;
-  if (label.route === selectedRoute) return 1;
-  if (label.route) return 2;
-  return 3;
+  if (siteStatus(label.record) === 'alert') return 1;
+  if (label.route === selectedRoute) return 2;
+  return siteStatus(label.record) === 'pending' ? 3 : 4;
 };
 
 const placeLabels = () => {
-  const container = map.getContainer().getBoundingClientRect();
-  const insets = !desktop() ? 6 : 15;
-  const bounds = { left: container.left + insets, right: container.right - insets,
-    top: container.top + insets, bottom: container.bottom - insets };
-  const inside = box => box.left >= bounds.left && box.right <= bounds.right
-    && box.top >= bounds.top && box.bottom <= bounds.bottom;
-  const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-  const uiBoxes = [];
-  for (const root of ['.map-bar', '.map-legend', '.leaflet-bottom.leaflet-right']) {
-    const box = document.querySelector(root);
-    if (box) uiBoxes.push(box.getBoundingClientRect());
+  if (map.getZoom() === undefined) return;
+  const overview = document.body.dataset.zoomBand === 'overview';
+  const names = [...siteLabels.values()].sort((a, b) => labelPriority(a) - labelPriority(b))
+    .map(label => ({ element: label.span, gap: label.record.id === selectedSite ? 21 : 16,
+      hidden: !map.hasLayer(siteLayers) || (overview && labelPriority(label) > 3) }));
+  for (const label of zoneLabels.values()) {
+    if (label) names.push({ element: label.span, hidden: !map.hasLayer(zonesLayerGroup) });
   }
-  const popup = document.querySelector('.leaflet-popup');
-  if (popup) uiBoxes.push(popup.getBoundingClientRect());
-  const occupied = [...uiBoxes];
-  const sitesVisible = map.hasLayer(siteLayers);
-  const markerBoxes = new Map();
-  if (sitesVisible) for (const [id, entry] of siteMarkers) {
-    const el = entry.marker.getElement();
-    if (el) markerBoxes.set(id, el.getBoundingClientRect());
-  }
-  const candidates = !desktop() ? ['n', 's', 'e', 'w'] : ['n', 's', 'e', 'w', 'ne', 'nw'];
-  const band = document.body.dataset.zoomBand ?? 'detail';
-  for (const label of [...siteLabels.values()].sort((a, b) => labelPriority(a) - labelPriority(b))) {
-    const anchor = markerBoxes.get(label.record?.id);
-    const visible = sitesVisible && band !== 'overview';
-    label.span.style.visibility = visible ? '' : 'hidden';
-    if (!visible || !anchor) continue;
-    let placed = false;
-    for (const key of candidates) {
-      label.span.style.transform = siteOffsets[key];
-      const box = label.span.getBoundingClientRect();
-      const overlapsMarkers = [...markerBoxes.entries()].some(([rid, rect]) => rid !== label.record?.id && overlap(box, rect));
-      const overlapsUi = occupied.some(rect => overlap(box, rect));
-      if (!inside(box) || overlapsMarkers || overlapsUi) continue;
-      occupied.push(box);
-      placed = true;
-      break;
-    }
-    if (!placed) {
-      label.span.style.transform = siteOffsets.s;
-      if (!inside(label.span.getBoundingClientRect())) label.span.style.visibility = 'hidden';
-      else occupied.push(label.span.getBoundingClientRect());
-    }
-  }
-  for (const [id, label] of zoneLabels) {
-    if (!label) continue;
-    const visible = map.hasLayer(zonesLayerGroup) && (band === 'detail' || band === 'mid');
-    label.span.style.visibility = visible ? '' : 'hidden';
-    if (!visible) continue;
-    label.span.style.transform = 'translate(-50%, -50%)';
-    const box = label.span.getBoundingClientRect();
-    if (!inside(box) || occupied.some(rect => overlap(box, rect))) { label.span.style.visibility = 'hidden'; continue; }
-    occupied.push(box);
-  }
-  for (const label of roadLabels.values()) {
-    const visible = band !== 'overview';
-    label.span.style.visibility = visible ? '' : 'hidden';
-    if (!visible) continue;
-    label.span.style.transform = 'translate(-50%, -50%)';
-    const box = label.span.getBoundingClientRect();
-    if (!inside(box) || occupied.some(rect => overlap(box, rect))) { label.span.style.visibility = 'hidden'; continue; }
-    occupied.push(box);
-  }
+  for (const label of roadLabels.values()) names.push({ element: label.span, hidden: overview });
+  const paths = map.hasLayer(routesLayerGroup) ? slotRoutes().map(id => {
+    const { casing } = routeRecords.get(id);
+    return { width: casing.options.weight, points: casing.getLatLngs().map(p => map.latLngToContainerPoint(p)) };
+  }) : [];
+  layoutMapLabels(map.getContainer(), names, { paths,
+    obstacles: all('.map-bar, .map-legend, .leaflet-control, .leaflet-popup, .stop-badge'),
+  });
 };
 
 const detail = value => (value instanceof Error ? value.stack : value);
@@ -475,20 +421,25 @@ const setSheet = expanded => {
   }));
 };
 
+const setSelectedSite = id => {
+  selectedSite = id;
+  updateMarkers();
+  for (const row of all('button[data-testid^="site-"]')) {
+    const on = row.dataset.testid === `site-${id}`;
+    row.classList.toggle('is-active', on);
+    row.setAttribute('aria-pressed', String(on));
+  }
+};
+
 const selectSite = id => {
   const entry = siteMarkers.get(id);
   if (!entry) return;
   if (!map.hasLayer(siteLayers)) {
     map.addLayer(siteLayers);
     get('[data-testid="toggle-sites"]')?.setAttribute('aria-pressed', 'true');
+    renderLegend();
   }
-  selectedSite = id;
-  updateMarkers();
-  for (const row of all('[data-testid^="site-"]')) {
-    const on = row.dataset.testid === `site-${id}`;
-    row.classList.toggle('is-active', on);
-    row.setAttribute('aria-pressed', String(on));
-  }
+  setSelectedSite(id);
   if (!desktop()) setSheet(false);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     map.invalidateSize({ pan: false });
@@ -499,6 +450,11 @@ const selectSite = id => {
 
 const selectZone = zoneId => {
   selectedZone = zoneId;
+  zoneStrokeLayer.eachLayer(layer => {
+    const active = layer.feature.properties.zone_id === zoneId;
+    layer.setStyle({ weight: active ? 3 : variant === 'b' ? 2 : 1.4, opacity: active ? 1 : .55 });
+    if (active && map.hasLayer(layer)) layer.bringToFront();
+  });
   for (const row of all('.zone-row')) {
     const on = row.dataset.zoneId === zoneId;
     row.classList.toggle('is-active', on);
@@ -506,17 +462,25 @@ const selectZone = zoneId => {
   }
 };
 
-const toggleRouteSelection = id => {
-  selectedRoute = selectedRoute === id ? null : id;
+const updateRouteStyles = () => {
   for (const row of all('.route-row')) {
     const on = row.dataset.routeId === selectedRoute && selectedRoute !== null;
     row.classList.toggle('is-selected', on);
     row.querySelector('button')?.setAttribute('aria-pressed', String(on));
   }
-  for (const [rid, record] of routeRecords) {
-    record.core.setStyle({ opacity: selectedRoute ? (selectedRoute === rid ? .99 : .3) : .98 });
-    record.casing.setStyle({ opacity: selectedRoute ? (selectedRoute === rid ? .96 : .28) : .96 });
+  for (const id of slotRoutes()) {
+    const { core, casing } = routeRecords.get(id);
+    const muted = selectedRoute && selectedRoute !== id;
+    core.setStyle({ opacity: muted ? .3 : selectedRoute ? .99 : .98,
+      weight: id === selectedRoute ? 5 : variant === 'b' ? 3.8 : 3.6 });
+    if (id === selectedRoute && map.hasLayer(core)) core.bringToFront();
+    casing.setStyle({ color: casingColor(routeStatus(id)), opacity: muted ? .28 : .96 });
   }
+};
+
+const toggleRouteSelection = id => {
+  selectedRoute = selectedRoute === id ? null : id;
+  updateRouteStyles();
   placeLabels();
 };
 
@@ -531,14 +495,16 @@ const renderLegend = () => {
   const keys = document.createElement('ul'); keys.className = 'legend-keys';
   // Legend reflects what is currently on the map, not a fixed dictionary.
   const keysData = [];
-  for (const id of slots[slot].routes) {
+  for (const id of map.hasLayer(routesLayerGroup) ? slotRoutes() : []) {
     const record = routeRecords.get(id);
     if (!record) continue;
     keysData.push([`${id} 线`, ROUTE_COLORS[id] ?? '#a9432f']);
   }
-  keysData.push(['片区', '#8ea395']);
-  if (all('.site-status-chip.is-alert').length) keysData.push(['告警', 'var(--alert)']);
-  if (all('.site-status-chip.is-pending').length) keysData.push(['待处理', 'var(--pending)']);
+  if (map.hasLayer(zonesLayerGroup)) keysData.push(['片区', '#8ea395']);
+  if (map.hasLayer(siteLayers)) {
+    if (get('.site-status-chip.is-alert')) keysData.push(['告警', 'var(--alert)']);
+    if (get('.site-status-chip.is-pending')) keysData.push(['待处理', 'var(--pending)']);
+  }
   for (const [name, color] of keysData) {
     const li = document.createElement('li');
     const dot = document.createElement('i');
@@ -562,6 +528,14 @@ const applySlot = next => {
   const stopsTotal = slotRoutes().reduce((sum, id) => sum + (routeRecords.get(id)?.stops.length ?? 0), 0);
   for (const node of all('[data-route-stop-count]')) node.textContent = stopsTotal;
   renderRouteRows();
+  // Update the contents of the group even when the user has hidden it.
+  routesLayerGroup.clearLayers();
+  updateRouteStyles();
+  for (const id of slotRoutes()) {
+    const { casing, core } = routeRecords.get(id);
+    routesLayerGroup.addLayer(casing).addLayer(core);
+  }
+  if (selectedRoute && map.hasLayer(routesLayerGroup)) routeRecords.get(selectedRoute).core.bringToFront();
   renderZoneRows();
   renderSiteRows();
   renderLegend();
@@ -570,17 +544,25 @@ const applySlot = next => {
   placeLabels();
 };
 
-const toggleFor = (testid, layer, after) => {
+for (const button of all('.slot-group button[data-slot]')) {
+  button.addEventListener('click', () => applySlot(button.dataset.slot));
+}
+
+const toggleFor = (testid, layer) => {
   const button = get(`[data-testid="${testid}"]`);
   button?.addEventListener('click', () => {
     const show = !map.hasLayer(layer);
     if (show) map.addLayer(layer); else map.removeLayer(layer);
     button.setAttribute('aria-pressed', String(show));
-    if (!show && layer === siteLayers) map.closePopup();
-    if (!show && layer === siteLayers && selectedSite) selectedSite = null;
-    if (!show && layer === zonesLayerGroup) hideZonesLabels();
-    else if (!show && layer === zonesLayerGroup && selectedZone) selectedZone = null;
-    after?.();
+    if (!show && layer === siteLayers) {
+      map.closePopup();
+      setSelectedSite(null);
+    }
+    if (!show && layer === zonesLayerGroup) {
+      hideZonesLabels();
+      selectZone(null);
+    }
+    renderLegend();
     requestAnimationFrame(() => requestAnimationFrame(placeLabels));
   });
 };
@@ -598,8 +580,9 @@ const hideZonesLabels = () => { for (const label of zoneLabels.values()) label?.
 
 map.getContainer().addEventListener('pointerdown', () => { userMoved = true; }, { passive: true });
 map.getContainer().addEventListener('wheel', () => { userMoved = true; }, { passive: true });
-map.on('moveend', placeLabels);
-map.on('zoomend', () => { placeLabels(); updateZoomBand(); });
+map.on('moveend popupopen popupclose resize', placeLabels);
+map.on('zoomend', () => { updateZoomBand(); placeLabels(); });
+document.fonts.ready.then(placeLabels);
 map.on('resize', () => { if (!userMoved && !selectedSite) fit(); });
 
 const ZOOM_BAND_GROUP = z => z < 14.8 ? 'overview' : z < 15.8 ? 'mid' : 'detail';

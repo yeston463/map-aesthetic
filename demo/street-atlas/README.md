@@ -4,7 +4,7 @@
 
 ## 打开和复核
 
-在项目根目录运行 `node cases/serve.mjs`，打开 <http://127.0.0.1:4174/demo/street-atlas/>。项目的 4174 端口已运行服务时可直接打开。底图和 Leaflet 资源均为本地文件，预览不请求在线瓦片或模型 API。
+首次在项目根目录执行 `npm ci` 安装依赖，再运行 `node cases/serve.mjs`，打开 <http://127.0.0.1:4174/demo/street-atlas/>。项目的 4174 端口已运行服务时可直接打开。底图和 Leaflet 资源均为本地文件，预览不请求在线瓦片或模型 API。
 
 服务器运行后，执行 `node demo/street-atlas/verify.mjs`。脚本在桌面、平板及 320、390、412 像素手机宽度检查站点 S01、弹窗、目录、标注和图层开关；截图和报告写入 `output/playwright/street-atlas/`。覆盖范围限于测试的站点、视口和状态，不构成完整可访问性或导航验证。
 

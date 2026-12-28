@@ -6,7 +6,7 @@
 ## 启动
 
 ```bash
-cd C:\Users\赵航\Desktop\map_skill
+npm ci  # 首次在仓库根目录安装依赖
 node cases/serve.mjs
 ```
 
@@ -16,7 +16,7 @@ node cases/serve.mjs
 - `?style=…&site=S01` 会在加载时选中一个站点并打开弹窗，供自动校验器检查弹窗几何
   （否则 `popup-covers-feature` 规则在初始页面永远是 SKIP）。
 - 端口用 `CASE_PORT=5000 node cases/serve.mjs` 改。
-- 演示不需要构建步骤、不联网、不需要任何密钥；`vendor/leaflet` 与 `data/`、`tiles/` 都在本目录内。
+- 安装依赖后可离线预览，无需构建或密钥。Leaflet 来自仓库根目录的 `node_modules/`，`data/` 与 `tiles/` 在本目录内。
 - 顶栏「栅格对照」开关可以叠回原始栅格瓦片，用来和矢量底图对照。
 
 ## 生成样图
@@ -55,7 +55,7 @@ styles/
   dark-monitoring.js    深色监控
 data/                   案例数据，与 cases/leaflet-raster/data/ 逐字节一致
 tiles/                  案例栅格瓦片（仅作对照），与 cases/leaflet-raster/tiles/ 逐字节一致
-vendor/leaflet/         Leaflet 1.9.4
+vendor/leaflet/         Leaflet 1.9.4 许可声明
 sources.json            数据源清单：每个输入文件的 SHA-256、CRS、权利声明
 build_sources.py        清单重建与复验（--check 只用标准库）
 capture.mjs / compare.mjs  检查与出图脚本

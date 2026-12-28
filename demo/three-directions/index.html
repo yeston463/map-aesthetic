@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>江岸片区配送地图 · 三套视觉方向样图</title>
-<link rel="stylesheet" href="./vendor/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="/node_modules/leaflet/dist/leaflet.css">
 <link rel="stylesheet" href="./ui.css">
 </head>
-<body class="theme-light-operations">
+<body class="theme-light-operations sheet-collapsed">
 <div class="shell">
   <header class="bar">
     <div class="ident">
@@ -26,10 +26,11 @@
     </div>
 
     <div class="bar-actions">
-      <label class="field">着色口径
-        <select data-testid="measure-select">
-          <option value="absolute">业务量（顺序色带）</option>
-          <option value="deviation">相对均值偏差（发散色带）</option>
+      <button type="button" data-testid="district-toggle" aria-pressed="false">片区对比</button>
+      <label class="field">
+        <select data-testid="measure-select" aria-label="片区着色口径">
+          <option value="absolute">业务量</option>
+          <option value="deviation">均值偏差</option>
         </select>
       </label>
       <label class="check" title="同时显示原始栅格瓦片，用于对照矢量底图">
@@ -44,10 +45,7 @@
     <div id="map" class="map" data-testid="map" role="region"
          aria-label="江岸片区配送地图，可平移缩放并选择站点">
 
-    <!-- The legend and the north indicator are instruments on the canvas, not a
-         page beside it. They live INSIDE the map container so Leaflet's popup
-         pane (z 700) paints above the HUD (z 680): a popup is never clipped by
-         the legend. Each direction restyles both; see hud.js and ui.css. -->
+    <!-- The HUD yields to a popup in the transformed Leaflet stacking context. -->
     <div class="map-hud" data-testid="map-hud">
       <div class="hud-compass" data-testid="compass" aria-hidden="true">
         <div class="compass-disc"></div>
@@ -74,6 +72,11 @@
     </div>
 
     <aside class="panel" data-testid="panel">
+      <section class="district-panel" hidden>
+        <h2>片区对比</h2>
+        <p data-testid="district-summary"></p>
+        <ul class="district-list" data-testid="district-list"></ul>
+      </section>
       <section class="intent">
         <h2>设计意图</h2>
         <p data-testid="intent-text">—</p>
@@ -84,7 +87,7 @@
         <p class="note">每个方向都能单独开关底图各层与业务层。</p>
       </section>
       <section>
-        <h2>站点</h2>
+        <h2 data-testid="site-heading">站点</h2>
         <ul class="sites" data-testid="site-list"></ul>
       </section>
       <p class="note" data-testid="provenance">
@@ -95,8 +98,8 @@
     </aside>
 
     <div class="sheet" data-testid="sheet">
-      <button type="button" class="sheet-handle" data-testid="sheet-toggle" aria-expanded="true">站点面板</button>
-      <div class="sheet-body" data-testid="sheet-body">
+      <button type="button" class="sheet-handle" data-testid="sheet-toggle" aria-expanded="false" aria-controls="sheet-content">站点</button>
+      <div class="sheet-body" data-testid="sheet-body" id="sheet-content">
         <ul class="sites sites-compact" data-testid="site-list-sheet"></ul>
       </div>
     </div>
@@ -110,7 +113,7 @@
     <span>底图署名 <output data-testid="attribution-readout">—</output></span>
   </footer>
 </div>
-<script src="./vendor/leaflet/dist/leaflet.js"></script>
+<script src="/node_modules/leaflet/dist/leaflet.js"></script>
 <script type="module" src="./app.js"></script>
 </body>
 </html>

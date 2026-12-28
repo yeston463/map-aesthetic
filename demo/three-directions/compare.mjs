@@ -6,14 +6,14 @@
 // Usage: node compare.mjs [--shots DIR] [--out DIR]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const valueOf = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const SHOTS = resolve(HERE, valueOf('--shots') ?? 'shots');
 const OUT = resolve(HERE, valueOf('--out') ?? 'shots');
-const PLAYWRIGHT = 'C:/Users/赵航/Desktop/studio/_review_map_aesthetic/node_modules/playwright/index.mjs';
 
 const COLUMNS = [
   { style: 'light-operations', name: '浅色运营', note: '监控视角' },
@@ -28,7 +28,6 @@ const VIEWPORTS = [
 mkdirSync(OUT, { recursive: true });
 const dataUri = path => `data:image/png;base64,${readFileSync(path).toString('base64')}`;
 
-const { chromium } = await import(pathToFileURL(PLAYWRIGHT).href);
 const browser = await chromium.launch({ headless: true });
 
 for (const viewport of VIEWPORTS) {

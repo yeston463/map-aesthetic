@@ -45,6 +45,8 @@ button:focus-visible, select:focus-visible, a:focus-visible, .map:focus-visible 
 .field { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .check { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
 .check input { accent-color: var(--accent); }
+.bar-actions button, .bar-actions select { cursor: pointer; }
+.bar-actions button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .bar-actions button, .bar-actions select { font-size: 12px; padding: 6px 10px;
   min-height: 32px;
   border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2);
@@ -54,6 +56,7 @@ button:focus-visible, select:focus-visible, a:focus-visible, .map:focus-visible 
 .switcher { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 2px); background: var(--surface-2); }
 .switcher button { display: flex; flex-direction: column; gap: 1px; align-items: flex-start;
+  justify-content: center; min-height: 32px;
   padding: 5px 11px; border: 0; border-radius: var(--radius-sm); background: transparent;
   color: var(--muted); cursor: pointer; }
 .switcher button b { font-size: 12px; font-weight: 600; letter-spacing: .02em; }
@@ -79,9 +82,11 @@ button:focus-visible, select:focus-visible, a:focus-visible, .map:focus-visible 
 .legend i.swatch-area { border-radius: 2px; width: 18px; }
 .legend i.swatch-line { border-radius: 2px; width: 20px; height: 4px; }
 .legend i.swatch-ring { background: transparent !important; }
-.legend i.missing-swatch { border-radius: 2px; width: 18px;
-  background: repeating-linear-gradient(45deg,
-    var(--swatch-ground, #e9e9e9) 0 3px, var(--swatch-hatch, #9aa3ac) 3px 6px); }
+.legend i.missing-swatch { border-radius: 2px; width: 18px; background-color: var(--swatch-ground); }
+.missing-swatch { --hatch: repeating-linear-gradient(45deg, transparent 0 5px, var(--swatch-hatch) 5px 6px);
+  background-image: var(--hatch); }
+.missing-swatch.cross-hatch { background-image: var(--hatch), repeating-linear-gradient(-45deg, transparent 0 5px, var(--swatch-hatch) 5px 6px); }
+.legend-value { margin-left: auto; color: var(--muted); white-space: nowrap; }
 .legend .legend-note { font-size: 11px; color: var(--muted); }
 
 /* =======================================================================
@@ -98,7 +103,7 @@ button:focus-visible, select:focus-visible, a:focus-visible, .map:focus-visible 
 .map-hud { position: absolute; inset: 0; z-index: 680; pointer-events: none; }
 .map-hud > * { pointer-events: auto; }
 
-.hud-legend { position: absolute; left: 14px; bottom: 14px; width: 234px;
+.hud-legend { position: absolute; left: 14px; bottom: 14px; width: 234px; max-height: calc(100% - 126px); overflow: auto;
   padding: 10px 12px 11px; color: var(--ink);
   background: var(--hud-ground); -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -187,7 +192,8 @@ body.theme-dark-monitoring .compass-cross { opacity: .6; }
   box-shadow: inset 3px 0 0 var(--accent); padding-left: 12px; }
 .sites .name { font-weight: 600; }
 .sites .kind { display: block; margin-top: 3px; font-size: 10px; color: var(--muted); }
-.sites .throughput { margin-left: auto; font-family: var(--font-num); font-size: 11px; color: var(--muted); }
+.sites .throughput { margin-left: auto; font-family: var(--font-num); font-size: 11px; color: var(--muted);
+  white-space: nowrap; flex: none; }
 .sites .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; }
 
 /* ---------- layer switcher ---------- */
@@ -220,7 +226,7 @@ body.theme-dark-monitoring .compass-cross { opacity: .6; }
 /* The engine draws every label into the same pane, so the classes here are about the
    treatment of a label class, not about which layer it belongs to. */
 .anno-icon { pointer-events: none; }
-.anno { display: inline-block; white-space: nowrap; line-height: 1.15; }
+.anno { position: absolute; top: 0; left: 0; white-space: nowrap; line-height: 1.15; }
 /* The area name is set apart from everything else on the map. */
 .anno-area { font-variant: small-caps; }
 /* A station that has been asked about gets an underline rather than a colour change, so the
@@ -233,6 +239,27 @@ body.theme-dark-monitoring .compass-cross { opacity: .6; }
 /* The monitoring wall marks its assets with a small tick, so a name reads as an asset. */
 .anno-hub::before { content: ''; display: inline-block; width: 3px; height: 3px;
   border-radius: 50%; background: var(--accent); margin-right: 5px; vertical-align: middle; }
+.theme-dark-monitoring .anno-alert { color: var(--alert) !important; font-weight: 700 !important; }
+.theme-dark-monitoring .sites [data-status="alert"] .kind { color: var(--alert); }
+.theme-dark-monitoring:not(.comparing) .leaflet-districts-pane { opacity: .64; }
+.theme-dark-monitoring:not(.comparing) .leaflet-boundary-pane { opacity: .52; }
+
+/* District comparison: preserve fill and hatch on selection. The number and
+   its name share a small opaque ground over both ends of the colour ramp. */
+.comparing .panel > section:not(.district-panel), .comparing .sites-compact { display: none; }
+.district-name span { position: absolute; left: 0; top: 0; width: max-content; text-align: center;
+  background: var(--hud-ground); color: var(--ink); border-radius: var(--radius-sm); padding: 5px 9px;
+  font: 500 13px/1.4 var(--font-ui); white-space: nowrap; }
+.district-name strong { display: block; font: 700 17px/1.3 var(--font-num); margin-top: 2px; }
+.district-name span.chosen { box-shadow: 0 0 0 2px var(--ink); }
+.district-panel p { color: var(--muted); margin: 0 0 15px; font-size: 12px; line-height: 1.65; }
+.district-list { list-style: none; padding: 0; margin: 0; }
+.district-list button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px;
+  background: transparent; color: var(--ink); cursor: pointer; font-size: 13px;
+  border: 0; border-bottom: 1px solid var(--line); padding: 6px; }
+.district-list button:hover, .district-list button[aria-pressed=true] { background: var(--surface-2); box-shadow: inset 3px 0 var(--accent); }
+.district-list i { width: 18px; height: 16px; border-radius: 2px; border: 1px solid var(--line); }
+.district-list b { margin-left: auto; font-variant-numeric: tabular-nums; }
 
 /* ---------- leaflet popup ---------- */
 .leaflet-popup-content-wrapper { border-radius: var(--radius); box-shadow: var(--shadow);
@@ -248,20 +275,24 @@ body.theme-dark-monitoring .compass-cross { opacity: .6; }
    4.48:1 depending on the theme's ground — under the 4.5:1 floor for small text. The
    link takes the theme's accent instead, so it is the same colour as every other
    link on the page and it passes on every ground. */
-.leaflet-control-attribution a { color: var(--accent); }
+.leaflet-container .leaflet-control-attribution a { color: var(--accent); }
 /* The attribution itself is engine chrome and sits on the map's own ground, which
    on a dark theme is nearly black. It needs its own colour rather than the panel's
    ink, or it is unreadable. */
-.leaflet-control-attribution { background: var(--surface); color: var(--muted); }
-/* The engine's zoom buttons are 30px. On a touch screen that is below the 44px
-   floor, so the hit area is enlarged without changing the drawn size. */
-.leaflet-touch .leaflet-control-zoom a,
-.leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+.leaflet-container .leaflet-control-attribution { background: var(--surface); color: var(--muted); }
+/* The engine's zoom buttons are 30px and fixed white/black. Style them with the
+   active theme tokens and enlarge the hit area to 44px for touch screens. */
+.leaflet-container .leaflet-control-zoom { border-color: var(--line); }
+.leaflet-container .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px;
+  background: var(--surface); color: var(--ink); border-bottom-color: var(--line); }
+.leaflet-container .leaflet-control-zoom a:hover,
+.leaflet-container .leaflet-control-zoom a:focus-visible { background: var(--surface-2); color: var(--ink); }
+.leaflet-container .leaflet-control-zoom a.leaflet-disabled { background: var(--surface); color: var(--muted); opacity: .6; }
 @media (pointer: coarse) {
-  .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
+  .leaflet-container .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
 }
-body.theme-dark-monitoring .leaflet-control-attribution { color: #9aa9bb; }
-body.theme-dark-monitoring .leaflet-control-attribution a { color: #4aa8d8; }
+body.theme-dark-monitoring .leaflet-container .leaflet-control-attribution { color: #9aa9bb; }
+body.theme-dark-monitoring .leaflet-container .leaflet-control-attribution a { color: #4aa8d8; }
 .site-popup-body strong { display: block; font-size: 13px; padding-right: 30px; }
 .site-popup-body p { margin: 4px 0 2px; }
 .site-popup-body small { color: var(--muted); }
@@ -322,12 +353,29 @@ body.theme-dark-monitoring .sheet-handle { letter-spacing: .1em; font-size: 12px
 /* =======================================================================
    Mobile
    ======================================================================= */
+@media (max-width: 1100px) {
+  .bar, body.theme-warm-city-guide .bar { gap: 6px; padding: 7px 10px; }
+  .ident span, .switcher button i { display: none; }
+  .bar-actions { gap: 4px; }
+  .ident, .switcher, .bar-actions { white-space: nowrap; }
+  .switcher button, body.theme-warm-city-guide .switcher button { padding: 6px; }
+  .bar-actions button, .bar-actions select { padding: 5px; }
+}
+@media (max-width: 900px) {
+  .bar { flex-wrap: wrap; }
+  .bar-actions { justify-content: center; width: 100%; }
+  .hud-compass { display: none; }
+}
 @media (max-width: 760px) {
-  .stage { grid-template-columns: minmax(0, 1fr); }
-  .bar { align-items: flex-start; flex-direction: column; gap: 8px; }
-  .ident { flex-wrap: wrap; }
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .bar { position: relative; flex-direction: column; align-items: stretch; }
+  .check { position: absolute; right: 12px; top: 0; min-height: 34px; }
+  .ident { min-height: 22px; }
   .ident span { min-height: 14px; }
-  .bar-actions { width: 100%; flex-wrap: wrap; }
+  .bar-actions { justify-content: space-between; }
+  .bar-actions button, .bar-actions .field { flex: auto; }
+  .bar-actions select { width: 100%; }
+  .bar-actions button { min-width: 44px; }
   .switcher { width: 100%; }
   /* On a phone every control is touched, so the switcher's buttons and the
      measure select get a 44px hit area. The caption line is dropped to make room. */
@@ -341,17 +389,25 @@ body.theme-dark-monitoring .sheet-handle { letter-spacing: .1em; font-size: 12px
   .map { min-height: 0; }
   /* The HUD moves above the sheet and below the engine's zoom/attribution
      controls. The legend starts collapsed here; its toggle stays 44x44. */
-  .hud-compass { top: 40px; right: 14px; }
-  .hud-legend { left: 14px; right: auto; top: 112px; bottom: auto; width: 202px;
-    max-height: calc(100% - 124px - var(--sheet-height)); overflow: auto; }
-  .hud-collapsed .hud-legend { width: auto; overflow: visible; }
-  .sheet { display: block; position: absolute; z-index: 10; left: 0; right: 0; bottom: 0;
-    background: var(--surface); border-top: 1px solid var(--line); padding: 8px 12px 12px;
-    max-height: var(--sheet-height); overflow: auto; }
-  .sheet-handle { display: block; position: sticky; z-index: 1; top: 0; width: 100%;
+  .hud-legend { left: auto; right: 10px; top: 26px; bottom: auto; max-height: calc(100% - 52px); }
+  .hud-collapsed .hud-legend { width: auto; padding: 0; overflow: visible; }
+  .hud-collapsed .hud-titles { display: none; }
+  .hud-toggle { font-size: 12px; padding: 0 6px; }
+  .sheet { display: flex; flex-direction: column; min-height: 0; background: var(--surface);
+    border-top: 1px solid var(--line); padding: 0 12px; max-height: var(--sheet-height); }
+  .sheet-body { flex: 1; min-height: 0; overflow: auto; padding: 0 2px 10px; }
+  .sheet-handle { display: block; flex: none; width: 100%;
     min-height: 44px;
     text-align: left; font-size: 12px; padding: 6px 0; border: 0; background: var(--surface);
     color: var(--muted); cursor: pointer; }
   .sites-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   body.sheet-collapsed .sheet-body { display: none; }
+  .sheet-handle::after { content: '收起 −'; float: right; }
+  .sheet-collapsed .sheet-handle::after { content: '展开 +'; }
+  .status { padding: 5px 10px; justify-content: space-between; gap: 3px; }
+  .status span:last-child, .status span:nth-child(2) { display: none; }
+  .district-panel h2 { display: none; }
+  .district-panel p { margin: 4px 0; }
+  .district-name span { font-size: 12px; padding: 3px; }
+  .district-name strong { font-size: 13px; }
 }

@@ -1,8 +1,10 @@
 // Verify actual browser interaction for the refined street-atlas and capture screenshots.
-// Start the server with `node cases/serve.mjs`, then run this file from the project root.
+// Starts its own local server unless CASE_BASE is set.
+// Run: node demo/street-atlas-refined/verify.mjs   (from the project root)
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
+import { startCaseServer } from '../../cases/serve.mjs';
 
 const output = resolve('output/playwright/street-atlas-refined');
 await mkdir(output, { recursive: true });
@@ -64,6 +66,8 @@ async function settle(page) {
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
 }
 
+const owned = process.env.CASE_BASE ? null : await startCaseServer(0);
+const base = `${(process.env.CASE_BASE || owned.url).replace(/\/$/, '')}/demo/street-atlas-refined/`;
 try {
   for (const viewport of viewports) {
     const mobile = viewport.width <= 820;
@@ -75,7 +79,7 @@ try {
     const state = { viewport: viewport.name, issues };
     report.states.push(state);
     try {
-      await page.goto('http://127.0.0.1:4174/demo/street-atlas-refined/', { waitUntil: 'load', timeout: 30000 });
+      await page.goto(base, { waitUntil: 'load', timeout: 30000 });
       await page.waitForFunction(() => document.querySelector('[data-testid="ready"]')?.dataset.state === 'ready', null, { timeout: 30000 });
       await page.evaluate(() => document.fonts.ready);
       const initial = await page.evaluate(metrics);
@@ -153,6 +157,10 @@ try {
   }
 } finally {
   await browser.close();
+  if (owned) {
+    owned.server.closeAllConnections();
+    await new Promise(done => owned.server.close(done));
+  }
 }
 report.passed = report.states.every(state => state.issues.length === 0);
 await writeFile(resolve(output, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);

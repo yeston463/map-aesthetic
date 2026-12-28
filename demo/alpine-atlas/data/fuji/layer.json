@@ -1,0 +1,18 @@
+{
+  "bounds": [
+    138.515625,
+    35.10193405724606,
+    138.955078125,
+    35.746512259918504
+  ],
+  "size": [
+    2560,
+    4608
+  ],
+  "projection": "EPSG:3857",
+  "centreMetresPerPixel": 15.5717,
+  "contourMetres": 100,
+  "credit": "出典：国土地理院（基盤地図情報の数値標高モデルを加工） via Mapterhorn · © OpenStreetMap contributors via OpenFreeMap",
+  "relief": "relief.webp",
+  "plain": "plain.webp"
+}

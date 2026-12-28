@@ -9,6 +9,8 @@
 // Basemap data is the same real OSM snapshot as street-atlas; facilities are fictional
 // (see data/facilities-provenance.json).
 
+import { layoutMapLabels } from '../../skills/map-aesthetic/scripts/atlas-layout.mjs';
+
 const get = selector => document.querySelector(selector);
 const dataFor = async name => {
   const response = await fetch(`./data/${name}.geojson`);
@@ -21,7 +23,8 @@ let selected = null;
 let userMoved = false;
 const activeCategories = new Set(facilities.features.map(f => f.properties.category));
 
-const radiusFor = visits => 6 + Math.sqrt(visits / 10000) * 0.55;
+// Area encodes visits. Use the same scale for every category and the legend.
+const radiusFor = visits => 12 * Math.sqrt(visits / 500000);
 
 const map = L.map('map', { zoomControl: false, preferCanvas: true, zoomSnap: .25, zoomDelta: .5, maxZoom: 18 });
 L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -52,13 +55,15 @@ function nameMarker(coordinates, text, className) {
   const marker = L.marker([coordinates[1], coordinates[0]], { pane: 'names', interactive: false, keyboard: false,
     icon: L.divIcon({ className, html: span, iconSize: [1, 1], iconAnchor: [0, 0] }) });
   marker.addTo(map);
-  return marker;
+  return { marker, element: span };
 }
 const roadNames = labels.features.map(item => nameMarker(item.geometry.coordinates, item.properties.name, 'road-label'));
 const siteNames = [];
 const markers = new Map();
 const siteLayers = L.layerGroup().addTo(map);
 const siteRenderer = L.svg({ pane: 'sites' });
+const selection = L.circleMarker([0, 0], { pane: 'sites', renderer: siteRenderer,
+  fill: false, color: '#203f3b', weight: 2, interactive: false });
 const buttons = new Map();
 
 function popupContent(p) {
@@ -74,42 +79,32 @@ function popupContent(p) {
 }
 
 function updateMarkers() {
+  selection.remove();
   markers.forEach((marker, id) => {
     const p = marker.feature.properties;
     const active = id === selected;
     const visible = activeCategories.has(p.category);
-    marker.setStyle({
-      radius: radiusFor(p.annual_visits) + (active ? 2.5 : 0),
-      color: active ? '#2b2f33' : '#fbfaf4', weight: active ? 3 : 2,
-      fillColor: p.color, fillOpacity: 1,
-    });
-    if (!visible) marker.remove();
+    if (!visible) siteLayers.removeLayer(marker);
     else if (!map.hasLayer(marker)) marker.addTo(siteLayers);
     buttons.get(id)?.setAttribute('aria-pressed', String(active));
   });
+  const target = markers.get(selected);
+  if (target && map.hasLayer(target)) {
+    target.bringToFront();
+    selection.setLatLng(target.getLatLng()).setRadius(target.getRadius() + 4).addTo(map);
+  }
+  const count = siteLayers.getLayers().length;
+  get('[data-testid="visible-count"]').textContent = count ? `显示 ${count} / ${markers.size} 处` : '未选类别';
+  for (const row of key.querySelectorAll('[data-key]')) row.classList.toggle('filtered', !activeCategories.has(row.dataset.key));
 }
 
 function preventOverlap() {
-  const mapBox = map.getContainer().getBoundingClientRect();
-  const occupied = [];
-  const candidates = [
-    ...siteNames.slice().sort((a, b) => Number(b.id === selected) - Number(a.id === selected)
-      || b.visits - a.visits),
-    ...roadNames.map(marker => ({ marker })),
-  ];
-  for (const item of candidates) {
-    const span = item.marker.getElement()?.querySelector('span');
-    if (!span) continue;
-    span.style.visibility = '';
-    const rect = span.getBoundingClientRect();
-    const outside = rect.left < mapBox.left + 6 || rect.right > mapBox.right - 6
-      || rect.top < mapBox.top + 6 || rect.bottom > mapBox.bottom - 6;
-    const collision = occupied.some(box => rect.left < box.right + 6 && rect.right + 6 > box.left
-      && rect.top < box.bottom + 6 && rect.bottom + 6 > box.top);
-    const hidden = (item.id && !activeCategories.has(item.category)) || outside || collision;
-    span.style.visibility = hidden ? 'hidden' : '';
-    if (!hidden) occupied.push(rect);
-  }
+  const names = siteNames.slice().sort((a, b) => Number(b.id === selected) - Number(a.id === selected)
+    || b.visits - a.visits).map(item => ({ element: item.element, hidden: !activeCategories.has(item.category),
+      gap: Math.ceil(radiusFor(item.visits)) + (item.id === selected ? 9 : 5) }));
+  layoutMapLabels(map.getContainer(), [...names, ...roadNames], {
+    obstacles: document.querySelectorAll('.leaflet-sites-pane path, .map-heading, .map-key, .map-actions, .leaflet-control, .leaflet-popup'),
+  });
 }
 
 const sheetToggle = get('[data-testid="sheet-toggle"]');
@@ -128,13 +123,18 @@ function setSheet(expanded) {
 function selectSite(id) {
   const marker = markers.get(id);
   if (!marker) return;
-  if (!map.hasLayer(siteLayers)) map.addLayer(siteLayers);
+  const category = marker.feature.properties.category;
+  activeCategories.add(category);
+  filters.get(category).checked = true;
   selected = id;
   updateMarkers();
   if (mobile.matches) setSheet(false);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     map.invalidateSize({ pan: false });
+    marker.getPopup().options.autoPanPaddingTopLeft = [12, get('.map-heading').offsetHeight + (mobile.matches ? 20 : 32)];
+    marker.getPopup().options.autoPanPaddingBottomRight = [12, key.offsetHeight + (mobile.matches ? 28 : 40)];
     marker.openPopup();
+    marker.getPopup().update();
     preventOverlap();
   }));
 }
@@ -147,32 +147,43 @@ const cats = {};
 facilities.features.forEach(f => { cats[f.properties.category] = f.properties.color; });
 const sizeNote = document.createElement('span');
 sizeNote.className = 'key-row';
-sizeNote.innerHTML = '<i class="size-note"></i>圈越大，年访问量越高';
+sizeNote.textContent = '年访问量';
+for (const value of [10, 30, 50]) {
+  const dot = document.createElement('i');
+  dot.className = 'size-note';
+  dot.style.width = dot.style.height = `${2 * radiusFor(value * 10000)}px`;
+  sizeNote.append(dot, `${value}万`);
+}
 key.append(sizeNote);
 const colorWrap = document.createElement('span');
 colorWrap.className = 'key-colors';
 for (const [cat, color] of Object.entries(cats)) {
   const row = document.createElement('span');
   row.className = 'key-cat';
-  row.innerHTML = `<i class="cat-swatch" style="background:${color}"></i>${cat}`;
+  row.dataset.key = cat;
+  const swatch = document.createElement('i'); swatch.className = 'cat-swatch'; swatch.style.background = color;
+  row.append(swatch, cat);
   colorWrap.append(row);
 }
 key.append(colorWrap);
 
 // Side panel: category filter + facility list.
 const catFilter = get('[data-testid="cat-filter"]');
+const filters = new Map();
 const catCounts = {};
 facilities.features.forEach(f => { catCounts[f.properties.category] = (catCounts[f.properties.category] || 0) + 1; });
-for (const [cat, color] of Object.entries(catCounts)) {
+for (const [cat, color] of Object.entries(cats)) {
   const li = document.createElement('li');
   const label = document.createElement('label');
   const box = document.createElement('input'); box.type = 'checkbox'; box.checked = true;
   box.dataset.category = cat; box.setAttribute('data-testid', `cat-${cat}`);
+  filters.set(cat, box);
   const swatch = document.createElement('i'); swatch.className = 'cat-swatch'; swatch.style.background = color;
   const text = document.createElement('span'); text.textContent = `${cat} · ${catCounts[cat]}`;
   label.append(box, swatch, text); li.append(label); catFilter.append(li);
   box.addEventListener('change', () => {
     if (box.checked) activeCategories.add(cat); else activeCategories.delete(cat);
+    if (!box.checked && markers.get(selected)?.feature.properties.category === cat) selected = null;
     updateMarkers(); preventOverlap();
   });
 }
@@ -183,12 +194,13 @@ for (const item of facilities.features) {
   const marker = L.circleMarker([item.geometry.coordinates[1], item.geometry.coordinates[0]], {
     pane: 'sites', renderer: siteRenderer, radius: radiusFor(p.annual_visits),
     color: '#fbfaf4', weight: 2, fillColor: p.color, fillOpacity: 1,
-  }).bindPopup(popupContent(p), { autoPanPadding: [16, 16], maxWidth: 300, className: 'facility-popup' });
+  }).bindPopup(popupContent(p), { offset: [0, -Math.ceil(radiusFor(p.annual_visits)) - 7],
+    autoPanPadding: [16, 16], maxWidth: 300, className: 'facility-popup' });
   marker.feature = item;
   marker.on('click', () => selectSite(p.facility_id));
   siteLayers.addLayer(marker);
   markers.set(p.facility_id, marker);
-  siteNames.push({ marker: nameMarker(item.geometry.coordinates, p.name, 'site-label'),
+  siteNames.push({ ...nameMarker(item.geometry.coordinates, p.name, 'site-label'),
     id: p.facility_id, category: p.category, visits: p.annual_visits });
 
   const li = document.createElement('li');
@@ -216,7 +228,7 @@ let labelsOn = true;
 labelToggle.addEventListener('click', () => {
   labelsOn = !labelsOn;
   labelToggle.setAttribute('aria-pressed', String(labelsOn));
-  roadNames.forEach(m => { const el = m.getElement(); if (el) el.style.display = labelsOn ? '' : 'none'; });
+  roadNames.forEach(({ marker }) => { marker.getElement().style.display = labelsOn ? '' : 'none'; });
   preventOverlap();
 });
 
@@ -224,7 +236,8 @@ const bounds = L.latLngBounds(facilities.features.map(item => [item.geometry.coo
 const fit = () => map.fitBounds(bounds, { padding: mobile.matches ? [32, 72] : [70, 70], animate: false });
 map.getContainer().addEventListener('pointerdown', () => { userMoved = true; }, { passive: true });
 map.getContainer().addEventListener('wheel', () => { userMoved = true; }, { passive: true });
-map.on('moveend zoomend', preventOverlap);
+map.on('moveend zoomend popupopen popupclose resize', preventOverlap);
+document.fonts.ready.then(preventOverlap);
 map.on('resize', () => { if (!userMoved && !selected) fit(); });
 mobile.addEventListener('change', () => setSheet(!mobile.matches));
 fit();

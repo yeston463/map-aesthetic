@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>街区配送 · 运营总览</title>
-  <link rel="stylesheet" href="../vendor/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="/node_modules/leaflet/dist/leaflet.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body data-variant="b" class="sheet-collapsed" data-slot="early" data-zoom-band="detail">
@@ -44,7 +44,7 @@
         <div class="side-body" id="side-body">
           <section class="slot-block">
             <header class="section-heading"><h2>当前时段</h2><span data-slot-window>07:00–11:00</span></header>
-            <p class="slot-summary">早班 07:00–11:00 · 主力线路 <span data-slot-label>早班</span></p>
+            <p class="slot-summary"><span data-slot-label>早班</span> · <span data-route-count>2</span> 条活跃线路</p>
           </section>
           <section class="routes-block">
             <header class="section-heading"><h2>线路</h2><span><span data-route-count>2</span> 条活跃</span></header>
@@ -63,7 +63,7 @@
       </aside>
     </main>
   </div>
-  <script src="../vendor/leaflet/dist/leaflet.js"></script>
+  <script src="/node_modules/leaflet/dist/leaflet.js"></script>
   <script type="module" src="../app.js"></script>
 </body>
 </html>

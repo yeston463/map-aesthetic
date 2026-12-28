@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>城市文化设施 · 地图示意</title>
-  <link rel="stylesheet" href="../three-directions/vendor/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="/node_modules/leaflet/dist/leaflet.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body class="sheet-collapsed">
@@ -44,16 +44,16 @@
       </aside>
       <section class="map-stage" aria-label="文化设施地图">
         <div id="map" class="map" role="region" aria-label="城市文化设施示意地图" data-testid="map"></div>
-        <div class="map-heading"><span class="map-heading-index">地图 / 01</span><strong>路网与设施</strong><small>背景为真实路网，设施为示意</small></div>
+        <div class="map-heading"><span class="map-heading-index">文化场所</span><strong data-testid="visible-count" aria-live="polite"></strong><small>背景为真实路网，设施为示意</small></div>
         <div class="map-actions" aria-label="地图图层">
           <button type="button" aria-pressed="true" data-testid="toggle-labels"><span class="label-icon"></span>路名</button>
         </div>
-        <div class="map-key" aria-hidden="true"></div>
+        <div class="map-key" role="group" aria-label="类别与年访问量图例"></div>
         <div class="map-status" data-testid="ready" data-state="loading" aria-live="polite">地图加载中</div>
       </section>
     </main>
   </div>
-  <script src="../three-directions/vendor/leaflet/dist/leaflet.js"></script>
+  <script src="/node_modules/leaflet/dist/leaflet.js"></script>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

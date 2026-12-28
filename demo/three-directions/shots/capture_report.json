@@ -1,6 +1,6 @@
 {
   "kind": "three_directions_capture",
-  "base": "http://127.0.0.1:4174/demo/three-directions",
+  "base": "http://127.0.0.1:57544/demo/three-directions",
   "site": "S01",
   "states": [
     {
@@ -27,38 +27,38 @@
         },
         "sheetVisible": false,
         "frame": {
-          "left": 55,
-          "right": 322,
-          "top": 475.828125,
-          "bottom": 569,
-          "width": 267,
+          "left": 186,
+          "right": 483,
+          "top": 462.828125,
+          "bottom": 556,
+          "width": 297,
           "height": 93.171875
         },
         "close": {
-          "left": 298,
-          "right": 322,
-          "top": 475.828125,
-          "bottom": 499.828125,
-          "width": 24,
-          "height": 24
+          "left": 439,
+          "right": 483,
+          "top": 462.828125,
+          "bottom": 506.828125,
+          "width": 44,
+          "height": 44
         },
         "tip": {
-          "left": 168.5,
-          "right": 208.5,
-          "top": 568,
-          "bottom": 588,
+          "left": 314.5,
+          "right": 354.5,
+          "top": 555,
+          "bottom": 575,
           "width": 40,
           "height": 20
         },
         "marker": {
-          "x": 178,
-          "y": 586,
-          "width": 22,
-          "height": 22,
-          "top": 586,
-          "right": 200,
-          "bottom": 608,
-          "left": 178
+          "x": 325.951171875,
+          "y": 575.2286376953125,
+          "width": 18,
+          "height": 18,
+          "top": 575.2286376953125,
+          "right": 343.951171875,
+          "bottom": 593.2286376953125,
+          "left": 325.951171875
         },
         "frameInsideMap": true,
         "closeInsideMap": true,
@@ -66,8 +66,8 @@
         "frameOverSheet": 0,
         "closeOverSheet": 0,
         "markerOverSheet": 0,
-        "tipOffsetPx": 0.5,
-        "legendEntries": 10,
+        "tipOffsetPx": 0.45,
+        "legendEntries": 13,
         "renderedDigest": "1357:8d8540c8",
         "basemapDigest": "3149:fe81a20c",
         "basemapCounts": {
@@ -82,6 +82,10 @@
             "text": "江岸片区"
           },
           {
+            "cls": "water",
+            "text": "新港河"
+          },
+          {
             "cls": "street",
             "text": "江淮大道"
           },
@@ -98,16 +102,24 @@
             "text": "三多里"
           },
           {
-            "cls": "water",
-            "text": "新港河"
+            "cls": "site",
+            "text": "江岸路配送中心·北区"
           },
           {
             "cls": "site",
-            "text": "江岸路综合配送中心"
+            "text": "旧仓里驿站"
           },
           {
             "cls": "site",
             "text": "江淮大道配送站"
+          },
+          {
+            "cls": "site",
+            "text": "东圩里集散点"
+          },
+          {
+            "cls": "site",
+            "text": "小学路口驿站"
           },
           {
             "cls": "site",
@@ -116,7 +128,7 @@
         ],
         "basemapColors": {
           "ground": "rgb(242, 244, 246)",
-          "block": "#e7eaed",
+          "block": "#d9dcdf",
           "water": "#d4e4ef",
           "arterialCasing": "#c9cfd6",
           "arterialCore": "#ffffff",
@@ -124,94 +136,152 @@
         },
         "annotationBoxes": [
           {
-            "left": 332.9140625,
-            "right": 389.0859375,
-            "top": 246,
-            "bottom": 260.9375,
+            "left": 464.9140625,
+            "right": 521.0859375,
+            "top": 246.53125,
+            "bottom": 261.46875,
             "cls": "area",
             "siteId": null,
             "text": "江岸片区"
           },
           {
-            "left": 497.15625,
-            "right": 540.84375,
-            "top": 594,
-            "bottom": 606.0625,
-            "cls": "street",
-            "siteId": null,
-            "text": "江淮大道"
-          },
-          {
-            "left": 387.6171875,
-            "right": 420.3828125,
-            "top": 427,
-            "bottom": 439.0625,
-            "cls": "street",
-            "siteId": null,
-            "text": "临江路"
-          },
-          {
-            "left": 258.6171875,
-            "right": 291.3828125,
-            "top": 286,
-            "bottom": 298.0625,
-            "cls": "street",
-            "siteId": null,
-            "text": "旧仓里"
-          },
-          {
-            "left": 602.6171875,
-            "right": 635.3828125,
-            "top": 260,
-            "bottom": 272.0625,
-            "cls": "street",
-            "siteId": null,
-            "text": "三多里"
-          },
-          {
-            "left": 469.859375,
-            "right": 508.140625,
-            "top": 449.359375,
-            "bottom": 462,
+            "left": 789.859375,
+            "right": 828.140625,
+            "top": 636.6796875,
+            "bottom": 649.3203125,
             "cls": "water",
             "siteId": null,
             "text": "新港河"
           },
           {
-            "left": 200,
-            "right": 304.546875,
-            "top": 593.390625,
-            "bottom": 606.609375,
-            "cls": "site",
-            "siteId": "S01",
-            "text": "江岸路综合配送中心"
+            "left": 616.15625,
+            "right": 659.84375,
+            "top": 565.96875,
+            "bottom": 578.03125,
+            "cls": "street",
+            "siteId": null,
+            "text": "江淮大道"
           },
           {
-            "left": 601,
-            "right": 682.3125,
-            "top": 593.390625,
-            "bottom": 606.609375,
+            "left": 516.6171875,
+            "right": 549.3828125,
+            "top": 412.96875,
+            "bottom": 425.03125,
+            "cls": "street",
+            "siteId": null,
+            "text": "临江路"
+          },
+          {
+            "left": 397.6171875,
+            "right": 430.3828125,
+            "top": 282.96875,
+            "bottom": 295.03125,
+            "cls": "street",
+            "siteId": null,
+            "text": "旧仓里"
+          },
+          {
+            "left": 713.6171875,
+            "right": 746.3828125,
+            "top": 259.96875,
+            "bottom": 272.03125,
+            "cls": "street",
+            "siteId": null,
+            "text": "三多里"
+          },
+          {
+            "left": 355,
+            "right": 463.484375,
+            "top": 577.390625,
+            "bottom": 590.609375,
+            "cls": "site",
+            "siteId": "S01",
+            "text": "江岸路配送中心·北区"
+          },
+          {
+            "left": 638,
+            "right": 696.078125,
+            "top": 451.78125,
+            "bottom": 465,
+            "cls": "site",
+            "siteId": "S03",
+            "text": "旧仓里驿站"
+          },
+          {
+            "left": 663.34375,
+            "right": 744.65625,
+            "top": 599,
+            "bottom": 612.21875,
             "cls": "site",
             "siteId": "S04",
             "text": "江淮大道配送站"
           },
           {
-            "left": 731,
-            "right": 800.703125,
-            "top": 220.390625,
-            "bottom": 233.609375,
+            "left": 888,
+            "right": 957.703125,
+            "top": 330.390625,
+            "bottom": 343.609375,
+            "cls": "site",
+            "siteId": "S05",
+            "text": "东圩里集散点"
+          },
+          {
+            "left": 688,
+            "right": 757.703125,
+            "top": 719.390625,
+            "bottom": 732.609375,
+            "cls": "site",
+            "siteId": "S11",
+            "text": "小学路口驿站"
+          },
+          {
+            "left": 837,
+            "right": 906.703125,
+            "top": 235.390625,
+            "bottom": 248.609375,
             "cls": "site",
             "siteId": "S12",
             "text": "新港河配送站"
           }
         ],
-        "annotationDropped": [],
+        "annotationDropped": [
+          {
+            "text": "纺织新村",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "南苑",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "兴仁里",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "小学路",
+            "cls": "street",
+            "reason": "ALIAS"
+          },
+          {
+            "text": "东圩里",
+            "cls": "street",
+            "reason": "ALIAS"
+          },
+          {
+            "text": "沿河路",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          }
+        ],
         "dataSha": {
           "context.geojson": "9703e7eeec4e448b6ff111993b4a1e46dcaace9bc616d510a2261be7ce84de99",
           "sites.geojson": "ea42a59383c48fac5c36b0db6e07ed0983b54a7e6186aabe9e4694621ff635b4",
-          "route.geojson": "492f5fba98767c85f15ebbf3b888d8d3fd71c8e98038c5e97e97d8c374a2e15e",
           "districts.geojson": "60b5ce75dd315d88d4ad50243d09fff412be381831ea08cd5e26226c3b507717",
-          "labels.geojson": "06810f588e07d32b76f437b96076696c86ef0771c780aa3ef2125a0a03073c5b"
+          "labels.geojson": "06810f588e07d32b76f437b96076696c86ef0771c780aa3ef2125a0a03073c5b",
+          "route.geojson": "492f5fba98767c85f15ebbf3b888d8d3fd71c8e98038c5e97e97d8c374a2e15e"
         },
         "selected": "S01"
       }
@@ -240,38 +310,38 @@
         },
         "sheetVisible": false,
         "frame": {
-          "left": 34,
-          "right": 343,
-          "top": 464.65625,
-          "bottom": 573,
-          "width": 309,
+          "left": 165,
+          "right": 504,
+          "top": 447.65625,
+          "bottom": 556,
+          "width": 339,
           "height": 108.34375
         },
         "close": {
-          "left": 319,
-          "right": 343,
-          "top": 464.65625,
-          "bottom": 488.65625,
-          "width": 24,
-          "height": 24
+          "left": 460,
+          "right": 504,
+          "top": 447.65625,
+          "bottom": 491.65625,
+          "width": 44,
+          "height": 44
         },
         "tip": {
-          "left": 168.5,
-          "right": 208.5,
-          "top": 572,
-          "bottom": 592,
+          "left": 314.5,
+          "right": 354.5,
+          "top": 555,
+          "bottom": 575,
           "width": 40,
           "height": 20
         },
         "marker": {
-          "x": 177,
-          "y": 593,
-          "width": 24,
-          "height": 24,
-          "top": 593,
-          "right": 201,
-          "bottom": 617,
-          "left": 177
+          "x": 324.951171875,
+          "y": 578.0286254882812,
+          "width": 20,
+          "height": 20,
+          "top": 578.0286254882812,
+          "right": 344.951171875,
+          "bottom": 598.0286254882812,
+          "left": 324.951171875
         },
         "frameInsideMap": true,
         "closeInsideMap": true,
@@ -279,8 +349,8 @@
         "frameOverSheet": 0,
         "closeOverSheet": 0,
         "markerOverSheet": 0,
-        "tipOffsetPx": 0.5,
-        "legendEntries": 10,
+        "tipOffsetPx": 0.45,
+        "legendEntries": 13,
         "renderedDigest": "1357:8d8540c8",
         "basemapDigest": "3149:fe81a20c",
         "basemapCounts": {
@@ -295,6 +365,10 @@
             "text": "江岸片区"
           },
           {
+            "cls": "water",
+            "text": "新港河"
+          },
+          {
             "cls": "street",
             "text": "江淮大道"
           },
@@ -311,12 +385,8 @@
             "text": "三多里"
           },
           {
-            "cls": "water",
-            "text": "新港河"
-          },
-          {
             "cls": "site",
-            "text": "江岸路综合配送中心"
+            "text": "江岸路配送中心·北区"
           },
           {
             "cls": "site",
@@ -349,10 +419,6 @@
           {
             "cls": "site",
             "text": "三多里配送站"
-          },
-          {
-            "cls": "site",
-            "text": "兴仁里集散点"
           },
           {
             "cls": "site",
@@ -365,7 +431,7 @@
         ],
         "basemapColors": {
           "ground": "rgb(246, 239, 225)",
-          "block": "#eee2cb",
+          "block": "#e9ddc6",
           "water": "#bcd6cd",
           "arterialCasing": "#c9b28c",
           "arterialCore": "#fdf7ec",
@@ -373,173 +439,200 @@
         },
         "annotationBoxes": [
           {
-            "left": 323.796875,
-            "right": 398.203125,
-            "top": 252,
-            "bottom": 269.25,
+            "left": 455.796875,
+            "right": 530.203125,
+            "top": 249.375,
+            "bottom": 266.625,
             "cls": "area",
             "siteId": null,
             "text": "江岸片区"
           },
           {
-            "left": 493.9140625,
-            "right": 544.0859375,
-            "top": 602,
-            "bottom": 614.640625,
-            "cls": "street",
-            "siteId": null,
-            "text": "江淮大道"
-          },
-          {
-            "left": 385.1875,
-            "right": 422.8125,
-            "top": 435,
-            "bottom": 447.640625,
-            "cls": "street",
-            "siteId": null,
-            "text": "临江路"
-          },
-          {
-            "left": 256.1875,
-            "right": 293.8125,
-            "top": 294,
-            "bottom": 306.640625,
-            "cls": "street",
-            "siteId": null,
-            "text": "旧仓里"
-          },
-          {
-            "left": 600.1875,
-            "right": 637.8125,
-            "top": 268,
-            "bottom": 280.640625,
-            "cls": "street",
-            "siteId": null,
-            "text": "三多里"
-          },
-          {
-            "left": 469.1953125,
-            "right": 508.8046875,
-            "top": 457.359375,
-            "bottom": 470,
+            "left": 789.1953125,
+            "right": 828.8046875,
+            "top": 640.6796875,
+            "bottom": 653.3203125,
             "cls": "water",
             "siteId": null,
             "text": "新港河"
           },
           {
-            "left": 200,
-            "right": 318.96875,
-            "top": 597.6796875,
-            "bottom": 614.3203125,
-            "cls": "site",
-            "siteId": "S01",
-            "text": "江岸路综合配送中心"
+            "left": 612.9140625,
+            "right": 663.0859375,
+            "top": 569.6796875,
+            "bottom": 582.3203125,
+            "cls": "street",
+            "siteId": null,
+            "text": "江淮大道"
           },
           {
-            "left": 400,
-            "right": 484.640625,
-            "top": 327.6796875,
-            "bottom": 344.3203125,
+            "left": 514.1875,
+            "right": 551.8125,
+            "top": 416.6796875,
+            "bottom": 429.3203125,
+            "cls": "street",
+            "siteId": null,
+            "text": "临江路"
+          },
+          {
+            "left": 395.1875,
+            "right": 432.8125,
+            "top": 286.6796875,
+            "bottom": 299.3203125,
+            "cls": "street",
+            "siteId": null,
+            "text": "旧仓里"
+          },
+          {
+            "left": 711.1875,
+            "right": 748.8125,
+            "top": 263.6796875,
+            "bottom": 276.3203125,
+            "cls": "street",
+            "siteId": null,
+            "text": "三多里"
+          },
+          {
+            "left": 356,
+            "right": 479.078125,
+            "top": 579.6796875,
+            "bottom": 596.3203125,
+            "cls": "site",
+            "siteId": "S01",
+            "text": "江岸路配送中心·北区"
+          },
+          {
+            "left": 476.6796875,
+            "right": 561.3203125,
+            "top": 310.359375,
+            "bottom": 327,
             "cls": "site",
             "siteId": "S02",
             "text": "临江路集散点"
           },
           {
-            "left": 515,
-            "right": 588.203125,
-            "top": 481.6796875,
-            "bottom": 498.3203125,
+            "left": 639,
+            "right": 712.203125,
+            "top": 451.359375,
+            "bottom": 468,
             "cls": "site",
             "siteId": "S03",
             "text": "旧仓里驿站"
           },
           {
-            "left": 601,
-            "right": 697.09375,
-            "top": 597.6796875,
-            "bottom": 614.3203125,
+            "left": 655.953125,
+            "right": 752.046875,
+            "top": 604,
+            "bottom": 620.640625,
             "cls": "site",
             "siteId": "S04",
             "text": "江淮大道配送站"
           },
           {
-            "left": 788,
-            "right": 872.640625,
-            "top": 327.6796875,
-            "bottom": 344.3203125,
+            "left": 889,
+            "right": 973.640625,
+            "top": 332.6796875,
+            "bottom": 349.3203125,
             "cls": "site",
             "siteId": "S05",
             "text": "东圩里集散点"
           },
           {
-            "left": 314,
-            "right": 398.640625,
-            "top": 713.6796875,
-            "bottom": 730.3203125,
+            "left": 452,
+            "right": 536.640625,
+            "top": 685.6796875,
+            "bottom": 702.3203125,
             "cls": "site",
             "siteId": "S06",
             "text": "纺织新村驿站"
           },
           {
-            "left": 487,
-            "right": 571.640625,
-            "top": 224.6796875,
-            "bottom": 241.3203125,
+            "left": 612,
+            "right": 696.640625,
+            "top": 237.6796875,
+            "bottom": 254.3203125,
             "cls": "site",
             "siteId": "S07",
             "text": "沿河路配送站"
           },
           {
-            "left": 659,
-            "right": 720.765625,
-            "top": 713.6796875,
-            "bottom": 730.3203125,
+            "left": 768,
+            "right": 829.765625,
+            "top": 685.6796875,
+            "bottom": 702.3203125,
             "cls": "site",
             "siteId": "S08",
             "text": "南苑驿站"
           },
           {
-            "left": 831,
-            "right": 915.640625,
-            "top": 481.6796875,
-            "bottom": 498.3203125,
+            "left": 871.6796875,
+            "right": 956.3203125,
+            "top": 496,
+            "bottom": 512.640625,
             "cls": "site",
             "siteId": "S09",
             "text": "三多里配送站"
           },
           {
-            "left": 257,
-            "right": 341.640625,
-            "top": 468.6796875,
-            "bottom": 485.3203125,
-            "cls": "site",
-            "siteId": "S10",
-            "text": "兴仁里集散点"
-          },
-          {
-            "left": 573,
-            "right": 657.640625,
-            "top": 751.6796875,
-            "bottom": 768.3203125,
+            "left": 689,
+            "right": 773.640625,
+            "top": 721.6796875,
+            "bottom": 738.3203125,
             "cls": "site",
             "siteId": "S11",
             "text": "小学路口驿站"
           },
           {
-            "left": 731,
-            "right": 815.640625,
-            "top": 224.6796875,
-            "bottom": 241.3203125,
+            "left": 838,
+            "right": 922.640625,
+            "top": 237.6796875,
+            "bottom": 254.3203125,
             "cls": "site",
             "siteId": "S12",
             "text": "新港河配送站"
           }
         ],
-        "annotationDropped": [],
+        "annotationDropped": [
+          {
+            "text": "纺织新村",
+            "cls": "street",
+            "reason": "ALIAS"
+          },
+          {
+            "text": "南苑",
+            "cls": "street",
+            "reason": "ALIAS"
+          },
+          {
+            "text": "兴仁里",
+            "cls": "street",
+            "reason": "ALIAS"
+          },
+          {
+            "text": "小学路",
+            "cls": "street",
+            "reason": "ALIAS"
+          },
+          {
+            "text": "东圩里",
+            "cls": "street",
+            "reason": "ALIAS"
+          },
+          {
+            "text": "沿河路",
+            "cls": "street",
+            "reason": "ALIAS"
+          },
+          {
+            "text": "兴仁里集散点",
+            "cls": "site",
+            "reason": "NO_CLEAR_POSITION"
+          }
+        ],
         "dataSha": {
-          "context.geojson": "9703e7eeec4e448b6ff111993b4a1e46dcaace9bc616d510a2261be7ce84de99",
-          "sites.geojson": "ea42a59383c48fac5c36b0db6e07ed0983b54a7e6186aabe9e4694621ff635b4",
           "route.geojson": "492f5fba98767c85f15ebbf3b888d8d3fd71c8e98038c5e97e97d8c374a2e15e",
+          "sites.geojson": "ea42a59383c48fac5c36b0db6e07ed0983b54a7e6186aabe9e4694621ff635b4",
+          "context.geojson": "9703e7eeec4e448b6ff111993b4a1e46dcaace9bc616d510a2261be7ce84de99",
           "districts.geojson": "60b5ce75dd315d88d4ad50243d09fff412be381831ea08cd5e26226c3b507717",
           "labels.geojson": "06810f588e07d32b76f437b96076696c86ef0771c780aa3ef2125a0a03073c5b"
         },
@@ -570,38 +663,38 @@
         },
         "sheetVisible": false,
         "frame": {
-          "left": 54,
-          "right": 323,
-          "top": 426.421875,
-          "bottom": 569,
-          "width": 269,
+          "left": 185,
+          "right": 484,
+          "top": 413.421875,
+          "bottom": 556,
+          "width": 299,
           "height": 142.578125
         },
         "close": {
-          "left": 299,
-          "right": 323,
-          "top": 426.421875,
-          "bottom": 450.421875,
-          "width": 24,
-          "height": 24
+          "left": 440,
+          "right": 484,
+          "top": 413.421875,
+          "bottom": 457.421875,
+          "width": 44,
+          "height": 44
         },
         "tip": {
-          "left": 168.5,
-          "right": 208.5,
-          "top": 568,
-          "bottom": 588,
+          "left": 314.5,
+          "right": 354.5,
+          "top": 555,
+          "bottom": 575,
           "width": 40,
           "height": 20
         },
         "marker": {
-          "x": 178,
-          "y": 586,
-          "width": 22,
-          "height": 22,
-          "top": 586,
-          "right": 200,
-          "bottom": 608,
-          "left": 178
+          "x": 325.951171875,
+          "y": 575.2286376953125,
+          "width": 18,
+          "height": 18,
+          "top": 575.2286376953125,
+          "right": 343.951171875,
+          "bottom": 593.2286376953125,
+          "left": 325.951171875
         },
         "frameInsideMap": true,
         "closeInsideMap": true,
@@ -609,8 +702,8 @@
         "frameOverSheet": 0,
         "closeOverSheet": 0,
         "markerOverSheet": 0,
-        "tipOffsetPx": 0.5,
-        "legendEntries": 10,
+        "tipOffsetPx": 0.45,
+        "legendEntries": 13,
         "renderedDigest": "1357:8d8540c8",
         "basemapDigest": "3149:fe81a20c",
         "basemapCounts": {
@@ -625,6 +718,10 @@
             "text": "江岸片区"
           },
           {
+            "cls": "water",
+            "text": "新港河"
+          },
+          {
             "cls": "street",
             "text": "江淮大道"
           },
@@ -641,12 +738,8 @@
             "text": "三多里"
           },
           {
-            "cls": "water",
-            "text": "新港河"
-          },
-          {
             "cls": "site",
-            "text": "江岸路综合配送中心 1840"
+            "text": "江岸路·北区 1840"
           },
           {
             "cls": "site",
@@ -654,7 +747,7 @@
           },
           {
             "cls": "site",
-            "text": "旧仓里 610"
+            "text": "异常 · 旧仓里 610"
           },
           {
             "cls": "site",
@@ -662,7 +755,7 @@
           },
           {
             "cls": "site",
-            "text": "东圩里 730"
+            "text": "异常 · 东圩里 730"
           },
           {
             "cls": "site",
@@ -671,6 +764,10 @@
           {
             "cls": "site",
             "text": "三多里 1010"
+          },
+          {
+            "cls": "site",
+            "text": "异常 · 小学路口 420"
           },
           {
             "cls": "site",
@@ -679,7 +776,7 @@
         ],
         "basemapColors": {
           "ground": "rgb(8, 12, 18)",
-          "block": "#101820",
+          "block": "#151d25",
           "water": "#123243",
           "arterialCasing": "#26313d",
           "arterialCore": "#4a5a6b",
@@ -687,127 +784,136 @@
         },
         "annotationBoxes": [
           {
-            "left": 335.0390625,
-            "right": 386.9609375,
-            "top": 247,
-            "bottom": 259.640625,
+            "left": 467.0390625,
+            "right": 518.9609375,
+            "top": 247.6796875,
+            "bottom": 260.3203125,
             "cls": "area",
             "siteId": null,
             "text": "江岸片区"
           },
           {
-            "left": 497.796875,
-            "right": 540.203125,
-            "top": 595,
-            "bottom": 606.5,
-            "cls": "street",
-            "siteId": null,
-            "text": "江淮大道"
-          },
-          {
-            "left": 388.09375,
-            "right": 419.90625,
-            "top": 428,
-            "bottom": 439.5,
-            "cls": "street",
-            "siteId": null,
-            "text": "临江路"
-          },
-          {
-            "left": 259.09375,
-            "right": 290.90625,
-            "top": 287,
-            "bottom": 298.5,
-            "cls": "street",
-            "siteId": null,
-            "text": "旧仓里"
-          },
-          {
-            "left": 603.09375,
-            "right": 634.90625,
-            "top": 261,
-            "bottom": 272.5,
-            "cls": "street",
-            "siteId": null,
-            "text": "三多里"
-          },
-          {
-            "left": 470.09375,
-            "right": 507.90625,
-            "top": 449.9375,
-            "bottom": 462,
+            "left": 790.09375,
+            "right": 827.90625,
+            "top": 636.96875,
+            "bottom": 649.03125,
             "cls": "water",
             "siteId": null,
             "text": "新港河"
           },
           {
-            "left": 200,
-            "right": 329.609375,
-            "top": 593.6796875,
-            "bottom": 606.3203125,
-            "cls": "site",
-            "siteId": "S01",
-            "text": "江岸路综合配送中心 1840"
+            "left": 616.796875,
+            "right": 659.203125,
+            "top": 566.25,
+            "bottom": 577.75,
+            "cls": "street",
+            "siteId": null,
+            "text": "江淮大道"
           },
           {
-            "left": 400,
-            "right": 463.953125,
-            "top": 323.6796875,
-            "bottom": 336.3203125,
+            "left": 517.09375,
+            "right": 548.90625,
+            "top": 413.25,
+            "bottom": 424.75,
+            "cls": "street",
+            "siteId": null,
+            "text": "临江路"
+          },
+          {
+            "left": 398.09375,
+            "right": 429.90625,
+            "top": 283.25,
+            "bottom": 294.75,
+            "cls": "street",
+            "siteId": null,
+            "text": "旧仓里"
+          },
+          {
+            "left": 714.09375,
+            "right": 745.90625,
+            "top": 260.25,
+            "bottom": 271.75,
+            "cls": "street",
+            "siteId": null,
+            "text": "三多里"
+          },
+          {
+            "left": 355,
+            "right": 459.671875,
+            "top": 577.1015625,
+            "bottom": 590.8984375,
+            "cls": "site",
+            "siteId": "S01",
+            "text": "江岸路·北区 1840"
+          },
+          {
+            "left": 484.4765625,
+            "right": 553.5234375,
+            "top": 310.203125,
+            "bottom": 324,
             "cls": "site",
             "siteId": "S02",
             "text": "临江路 920"
           },
           {
-            "left": 515,
-            "right": 578.953125,
-            "top": 477.6796875,
-            "bottom": 490.3203125,
+            "left": 638,
+            "right": 734.90625,
+            "top": 451.203125,
+            "bottom": 465,
             "cls": "site",
             "siteId": "S03",
-            "text": "旧仓里 610"
+            "text": "异常 · 旧仓里 610"
           },
           {
-            "left": 601,
-            "right": 682.515625,
-            "top": 593.6796875,
-            "bottom": 606.3203125,
+            "left": 719,
+            "right": 807.203125,
+            "top": 577.1015625,
+            "bottom": 590.8984375,
             "cls": "site",
             "siteId": "S04",
             "text": "江淮大道 1520"
           },
           {
-            "left": 788,
-            "right": 851.953125,
-            "top": 323.6796875,
-            "bottom": 336.3203125,
+            "left": 888,
+            "right": 984.90625,
+            "top": 330.1015625,
+            "bottom": 343.8984375,
             "cls": "site",
             "siteId": "S05",
-            "text": "东圩里 730"
+            "text": "异常 · 东圩里 730"
           },
           {
-            "left": 487,
-            "right": 556.484375,
-            "top": 220.6796875,
-            "bottom": 233.3203125,
+            "left": 611,
+            "right": 686.953125,
+            "top": 235.1015625,
+            "bottom": 248.8984375,
             "cls": "site",
             "siteId": "S07",
             "text": "沿河路 1130"
           },
           {
-            "left": 831,
-            "right": 901.296875,
-            "top": 477.6796875,
-            "bottom": 490.3203125,
+            "left": 927,
+            "right": 1002.953125,
+            "top": 471.1015625,
+            "bottom": 484.8984375,
             "cls": "site",
             "siteId": "S09",
             "text": "三多里 1010"
           },
           {
-            "left": 731,
-            "right": 801.296875,
-            "top": 220.6796875,
-            "bottom": 233.3203125,
+            "left": 688,
+            "right": 797.140625,
+            "top": 719.1015625,
+            "bottom": 732.8984375,
+            "cls": "site",
+            "siteId": "S11",
+            "text": "异常 · 小学路口 420"
+          },
+          {
+            "left": 837,
+            "right": 912.953125,
+            "top": 235.1015625,
+            "bottom": 248.8984375,
             "cls": "site",
             "siteId": "S12",
             "text": "新港河 1260"
@@ -815,8 +921,8 @@
         ],
         "annotationDropped": [],
         "dataSha": {
-          "context.geojson": "9703e7eeec4e448b6ff111993b4a1e46dcaace9bc616d510a2261be7ce84de99",
           "sites.geojson": "ea42a59383c48fac5c36b0db6e07ed0983b54a7e6186aabe9e4694621ff635b4",
+          "context.geojson": "9703e7eeec4e448b6ff111993b4a1e46dcaace9bc616d510a2261be7ce84de99",
           "route.geojson": "492f5fba98767c85f15ebbf3b888d8d3fd71c8e98038c5e97e97d8c374a2e15e",
           "districts.geojson": "60b5ce75dd315d88d4ad50243d09fff412be381831ea08cd5e26226c3b507717",
           "labels.geojson": "06810f588e07d32b76f437b96076696c86ef0771c780aa3ef2125a0a03073c5b"
@@ -833,53 +939,53 @@
         "map": {
           "left": 0,
           "right": 390,
-          "top": 203,
-          "bottom": 768,
+          "top": 145,
+          "bottom": 773,
           "width": 390,
-          "height": 565
+          "height": 628
         },
         "sheet": {
           "left": 0,
           "right": 390,
-          "top": 413.53125,
-          "bottom": 768,
+          "top": 773,
+          "bottom": 818,
           "width": 390,
-          "height": 354.46875
+          "height": 45
         },
         "sheetVisible": true,
         "frame": {
           "left": 8,
-          "right": 275,
-          "top": 272.828125,
-          "bottom": 366,
-          "width": 267,
+          "right": 305,
+          "top": 394.828125,
+          "bottom": 488,
+          "width": 297,
           "height": 93.171875
         },
         "close": {
-          "left": 251,
-          "right": 275,
-          "top": 272.828125,
-          "bottom": 296.828125,
-          "width": 24,
-          "height": 24
+          "left": 261,
+          "right": 305,
+          "top": 394.828125,
+          "bottom": 438.828125,
+          "width": 44,
+          "height": 44
         },
         "tip": {
-          "left": 121.5,
-          "right": 161.5,
-          "top": 365,
-          "bottom": 385,
+          "left": 136.5,
+          "right": 176.5,
+          "top": 487,
+          "bottom": 507,
           "width": 40,
           "height": 20
         },
         "marker": {
-          "x": 131,
-          "y": 383,
-          "width": 22,
-          "height": 22,
-          "top": 383,
-          "right": 153,
-          "bottom": 405,
-          "left": 131
+          "x": 148,
+          "y": 507,
+          "width": 18,
+          "height": 18,
+          "top": 507,
+          "right": 166,
+          "bottom": 525,
+          "left": 148
         },
         "frameInsideMap": true,
         "closeInsideMap": true,
@@ -888,7 +994,7 @@
         "closeOverSheet": 0,
         "markerOverSheet": 0,
         "tipOffsetPx": 0.5,
-        "legendEntries": 10,
+        "legendEntries": 13,
         "renderedDigest": "1357:8d8540c8",
         "basemapDigest": "3149:fe81a20c",
         "basemapCounts": {
@@ -899,13 +1005,29 @@
         },
         "visibleAnnotations": [
           {
-            "cls": "water",
-            "text": "新港河"
+            "cls": "area",
+            "text": "江岸片区"
+          },
+          {
+            "cls": "street",
+            "text": "三多里"
+          },
+          {
+            "cls": "site",
+            "text": "江岸路配送中心·北区"
+          },
+          {
+            "cls": "site",
+            "text": "旧仓里驿站"
+          },
+          {
+            "cls": "site",
+            "text": "小学路口驿站"
           }
         ],
         "basemapColors": {
           "ground": "rgb(242, 244, 246)",
-          "block": "#e7eaed",
+          "block": "#d9dcdf",
           "water": "#d4e4ef",
           "arterialCasing": "#c9cfd6",
           "arterialCore": "#ffffff",
@@ -913,32 +1035,83 @@
         },
         "annotationBoxes": [
           {
-            "left": 197.859375,
-            "right": 236.140625,
-            "top": 344.359375,
-            "bottom": 357,
-            "cls": "water",
+            "left": 207.9140625,
+            "right": 264.0859375,
+            "top": 342.53125,
+            "bottom": 357.46875,
+            "cls": "area",
             "siteId": null,
-            "text": "新港河"
+            "text": "江岸片区"
+          },
+          {
+            "left": 337.6171875,
+            "right": 370.3828125,
+            "top": 349.96875,
+            "bottom": 362.03125,
+            "cls": "street",
+            "siteId": null,
+            "text": "三多里"
+          },
+          {
+            "left": 177,
+            "right": 285.484375,
+            "top": 509.390625,
+            "bottom": 522.609375,
+            "cls": "site",
+            "siteId": "S01",
+            "text": "江岸路配送中心·北区"
+          },
+          {
+            "left": 314,
+            "right": 372.078125,
+            "top": 436.78125,
+            "bottom": 450,
+            "cls": "site",
+            "siteId": "S03",
+            "text": "旧仓里驿站"
+          },
+          {
+            "left": 293.1484375,
+            "right": 362.8515625,
+            "top": 597,
+            "bottom": 610.21875,
+            "cls": "site",
+            "siteId": "S11",
+            "text": "小学路口驿站"
           }
         ],
         "annotationDropped": [
           {
-            "text": "江岸路综合配送中心",
-            "cls": "site",
-            "reason": "COVERS_A_SITE_MARKER"
+            "text": "新港河",
+            "cls": "water",
+            "reason": "NO_CLEAR_POSITION"
           },
           {
-            "text": "江岸片区",
-            "cls": "area",
-            "reason": "COVERS_A_SITE_MARKER"
+            "text": "江淮大道",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "临江路",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "旧仓里",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "东圩里集散点",
+            "cls": "site",
+            "reason": "NO_CLEAR_POSITION"
           }
         ],
         "dataSha": {
           "context.geojson": "9703e7eeec4e448b6ff111993b4a1e46dcaace9bc616d510a2261be7ce84de99",
-          "districts.geojson": "60b5ce75dd315d88d4ad50243d09fff412be381831ea08cd5e26226c3b507717",
           "sites.geojson": "ea42a59383c48fac5c36b0db6e07ed0983b54a7e6186aabe9e4694621ff635b4",
           "route.geojson": "492f5fba98767c85f15ebbf3b888d8d3fd71c8e98038c5e97e97d8c374a2e15e",
+          "districts.geojson": "60b5ce75dd315d88d4ad50243d09fff412be381831ea08cd5e26226c3b507717",
           "labels.geojson": "06810f588e07d32b76f437b96076696c86ef0771c780aa3ef2125a0a03073c5b"
         },
         "selected": "S01"
@@ -953,53 +1126,53 @@
         "map": {
           "left": 0,
           "right": 390,
-          "top": 211,
-          "bottom": 768,
+          "top": 145,
+          "bottom": 773,
           "width": 390,
-          "height": 557
+          "height": 628
         },
         "sheet": {
           "left": 0,
           "right": 390,
-          "top": 396.640625,
-          "bottom": 768,
+          "top": 773,
+          "bottom": 818,
           "width": 390,
-          "height": 371.359375
+          "height": 45
         },
         "sheetVisible": true,
         "frame": {
           "left": 8,
-          "right": 317,
-          "top": 235.65625,
-          "bottom": 344,
-          "width": 309,
+          "right": 347,
+          "top": 375.65625,
+          "bottom": 484,
+          "width": 339,
           "height": 108.34375
         },
         "close": {
-          "left": 293,
-          "right": 317,
-          "top": 235.65625,
-          "bottom": 259.65625,
-          "width": 24,
-          "height": 24
+          "left": 303,
+          "right": 347,
+          "top": 375.65625,
+          "bottom": 419.65625,
+          "width": 44,
+          "height": 44
         },
         "tip": {
-          "left": 142.5,
-          "right": 182.5,
-          "top": 343,
-          "bottom": 363,
+          "left": 157.5,
+          "right": 197.5,
+          "top": 483,
+          "bottom": 503,
           "width": 40,
           "height": 20
         },
         "marker": {
-          "x": 151,
-          "y": 364,
-          "width": 24,
-          "height": 24,
-          "top": 364,
-          "right": 175,
-          "bottom": 388,
-          "left": 151
+          "x": 168,
+          "y": 506,
+          "width": 20,
+          "height": 20,
+          "top": 506,
+          "right": 188,
+          "bottom": 526,
+          "left": 168
         },
         "frameInsideMap": true,
         "closeInsideMap": true,
@@ -1008,7 +1181,7 @@
         "closeOverSheet": 0,
         "markerOverSheet": 0,
         "tipOffsetPx": 0.5,
-        "legendEntries": 10,
+        "legendEntries": 13,
         "renderedDigest": "1357:8d8540c8",
         "basemapDigest": "3149:fe81a20c",
         "basemapCounts": {
@@ -1019,33 +1192,25 @@
         },
         "visibleAnnotations": [
           {
-            "cls": "street",
-            "text": "江淮大道"
+            "cls": "area",
+            "text": "江岸片区"
           },
           {
-            "cls": "street",
-            "text": "临江路"
-          },
-          {
-            "cls": "street",
-            "text": "旧仓里"
-          },
-          {
-            "cls": "street",
-            "text": "三多里"
-          },
-          {
-            "cls": "water",
-            "text": "新港河"
+            "cls": "site",
+            "text": "江岸路配送中心·北区"
           },
           {
             "cls": "site",
             "text": "江淮大道配送站"
+          },
+          {
+            "cls": "site",
+            "text": "沿河路配送站"
           }
         ],
         "basemapColors": {
           "ground": "rgb(246, 239, 225)",
-          "block": "#eee2cb",
+          "block": "#e9ddc6",
           "water": "#bcd6cd",
           "arterialCasing": "#c9b28c",
           "arterialCore": "#fdf7ec",
@@ -1053,85 +1218,107 @@
         },
         "annotationBoxes": [
           {
-            "left": 220.9140625,
-            "right": 271.0859375,
-            "top": 355.359375,
-            "bottom": 368,
-            "cls": "street",
+            "left": 219.796875,
+            "right": 294.203125,
+            "top": 341.375,
+            "bottom": 358.625,
+            "cls": "area",
             "siteId": null,
-            "text": "江淮大道"
+            "text": "江岸片区"
           },
           {
-            "left": 198.1875,
-            "right": 235.8125,
-            "top": 314.359375,
-            "bottom": 327,
-            "cls": "street",
-            "siteId": null,
-            "text": "临江路"
+            "left": 199,
+            "right": 322.078125,
+            "top": 507.6796875,
+            "bottom": 524.3203125,
+            "cls": "site",
+            "siteId": "S01",
+            "text": "江岸路配送中心·北区"
           },
           {
-            "left": 166.1875,
-            "right": 203.8125,
-            "top": 278.359375,
-            "bottom": 291,
-            "cls": "street",
-            "siteId": null,
-            "text": "旧仓里"
-          },
-          {
-            "left": 252.1875,
-            "right": 289.8125,
-            "top": 272.359375,
-            "bottom": 285,
-            "cls": "street",
-            "siteId": null,
-            "text": "三多里"
-          },
-          {
-            "left": 218.1953125,
-            "right": 257.8046875,
-            "top": 326.359375,
-            "bottom": 339,
-            "cls": "water",
-            "siteId": null,
-            "text": "新港河"
-          },
-          {
-            "left": 275,
-            "right": 371.09375,
-            "top": 368.6796875,
-            "bottom": 385.3203125,
+            "left": 249.90625,
+            "right": 346,
+            "top": 532,
+            "bottom": 548.640625,
             "cls": "site",
             "siteId": "S04",
             "text": "江淮大道配送站"
+          },
+          {
+            "left": 266.6796875,
+            "right": 351.3203125,
+            "top": 314.359375,
+            "bottom": 331,
+            "cls": "site",
+            "siteId": "S07",
+            "text": "沿河路配送站"
           }
         ],
         "annotationDropped": [
           {
-            "text": "江岸路综合配送中心",
-            "cls": "site",
-            "reason": "COVERS_A_SITE_MARKER"
+            "text": "新港河",
+            "cls": "water",
+            "reason": "NO_CLEAR_POSITION"
           },
           {
-            "text": "江岸片区",
-            "cls": "area",
-            "reason": "COVERS_A_SITE_MARKER"
+            "text": "江淮大道",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
           },
           {
-            "text": "三多里配送站",
-            "cls": "site",
-            "reason": "COVERS_A_SITE_MARKER"
+            "text": "临江路",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "旧仓里",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "三多里",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "纺织新村",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "南苑",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "兴仁里",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "小学路",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "东圩里",
+            "cls": "street",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "沿河路",
+            "cls": "street",
+            "reason": "ALIAS"
           },
           {
             "text": "新港河配送站",
             "cls": "site",
-            "reason": "COVERS_A_SITE_MARKER"
+            "reason": "NO_CLEAR_POSITION"
           },
           {
-            "text": "沿河路配送站",
+            "text": "三多里配送站",
             "cls": "site",
-            "reason": "COVERS_A_SITE_MARKER"
+            "reason": "NO_CLEAR_POSITION"
           }
         ],
         "dataSha": {
@@ -1153,53 +1340,53 @@
         "map": {
           "left": 0,
           "right": 390,
-          "top": 203,
-          "bottom": 768,
+          "top": 145,
+          "bottom": 773,
           "width": 390,
-          "height": 565
+          "height": 628
         },
         "sheet": {
           "left": 0,
           "right": 390,
-          "top": 430.40625,
-          "bottom": 768,
+          "top": 773,
+          "bottom": 818,
           "width": 390,
-          "height": 337.59375
+          "height": 45
         },
         "sheetVisible": true,
         "frame": {
           "left": 8,
-          "right": 277,
-          "top": 240.421875,
-          "bottom": 383,
-          "width": 269,
+          "right": 307,
+          "top": 345.421875,
+          "bottom": 488,
+          "width": 299,
           "height": 142.578125
         },
         "close": {
-          "left": 253,
-          "right": 277,
-          "top": 240.421875,
-          "bottom": 264.421875,
-          "width": 24,
-          "height": 24
+          "left": 263,
+          "right": 307,
+          "top": 345.421875,
+          "bottom": 389.421875,
+          "width": 44,
+          "height": 44
         },
         "tip": {
-          "left": 122.5,
-          "right": 162.5,
-          "top": 382,
-          "bottom": 402,
+          "left": 137.5,
+          "right": 177.5,
+          "top": 487,
+          "bottom": 507,
           "width": 40,
           "height": 20
         },
         "marker": {
-          "x": 132,
-          "y": 400,
-          "width": 22,
-          "height": 22,
-          "top": 400,
-          "right": 154,
-          "bottom": 422,
-          "left": 132
+          "x": 149,
+          "y": 507,
+          "width": 18,
+          "height": 18,
+          "top": 507,
+          "right": 167,
+          "bottom": 525,
+          "left": 149
         },
         "frameInsideMap": true,
         "closeInsideMap": true,
@@ -1208,7 +1395,7 @@
         "closeOverSheet": 0,
         "markerOverSheet": 0,
         "tipOffsetPx": 0.5,
-        "legendEntries": 10,
+        "legendEntries": 13,
         "renderedDigest": "1357:8d8540c8",
         "basemapDigest": "3149:fe81a20c",
         "basemapCounts": {
@@ -1219,8 +1406,12 @@
         },
         "visibleAnnotations": [
           {
-            "cls": "water",
-            "text": "新港河"
+            "cls": "area",
+            "text": "江岸片区"
+          },
+          {
+            "cls": "site",
+            "text": "江岸路·北区 1840"
           },
           {
             "cls": "site",
@@ -1228,12 +1419,16 @@
           },
           {
             "cls": "site",
-            "text": "新港河 1260"
+            "text": "沿河路 1130"
+          },
+          {
+            "cls": "site",
+            "text": "异常 · 小学路口"
           }
         ],
         "basemapColors": {
           "ground": "rgb(8, 12, 18)",
-          "block": "#101820",
+          "block": "#151d25",
           "water": "#123243",
           "arterialCasing": "#26313d",
           "arterialCore": "#4a5a6b",
@@ -1241,55 +1436,78 @@
         },
         "annotationBoxes": [
           {
-            "left": 199.09375,
-            "right": 236.90625,
-            "top": 361.9375,
-            "bottom": 374,
-            "cls": "water",
+            "left": 211.0390625,
+            "right": 262.9609375,
+            "top": 327.6796875,
+            "bottom": 340.3203125,
+            "cls": "area",
             "siteId": null,
-            "text": "新港河"
+            "text": "江岸片区"
           },
           {
-            "left": 255,
-            "right": 336.515625,
-            "top": 407.6796875,
-            "bottom": 420.3203125,
+            "left": 178,
+            "right": 282.671875,
+            "top": 509.1015625,
+            "bottom": 522.8984375,
+            "cls": "site",
+            "siteId": "S01",
+            "text": "江岸路·北区 1840"
+          },
+          {
+            "left": 297.8984375,
+            "right": 386.1015625,
+            "top": 531,
+            "bottom": 544.796875,
             "cls": "site",
             "siteId": "S04",
             "text": "江淮大道 1520"
           },
           {
-            "left": 287,
-            "right": 357.296875,
-            "top": 313.6796875,
-            "bottom": 326.3203125,
+            "left": 302,
+            "right": 377.953125,
+            "top": 318.203125,
+            "bottom": 332,
             "cls": "site",
-            "siteId": "S12",
-            "text": "新港河 1260"
+            "siteId": "S07",
+            "text": "沿河路 1130"
+          },
+          {
+            "left": 286.5859375,
+            "right": 371.4140625,
+            "top": 597,
+            "bottom": 610.796875,
+            "cls": "site",
+            "siteId": "S11",
+            "text": "异常 · 小学路口"
           }
         ],
         "annotationDropped": [
           {
-            "text": "江岸路综合配送中心 1840",
+            "text": "异常 · 旧仓里",
             "cls": "site",
-            "reason": "COVERS_A_SITE_MARKER"
+            "reason": "NO_CLEAR_POSITION"
           },
           {
-            "text": "江岸片区",
-            "cls": "area",
-            "reason": "COVERS_A_SITE_MARKER"
+            "text": "异常 · 东圩里",
+            "cls": "site",
+            "reason": "NO_CLEAR_POSITION"
           },
           {
-            "text": "沿河路 1130",
+            "text": "新港河",
+            "cls": "water",
+            "reason": "NO_CLEAR_POSITION"
+          },
+          {
+            "text": "新港河 1260",
             "cls": "site",
-            "reason": "COVERS_A_SITE_MARKER"
+            "reason": "NO_CLEAR_POSITION"
           }
         ],
         "dataSha": {
           "context.geojson": "9703e7eeec4e448b6ff111993b4a1e46dcaace9bc616d510a2261be7ce84de99",
-          "districts.geojson": "60b5ce75dd315d88d4ad50243d09fff412be381831ea08cd5e26226c3b507717",
           "sites.geojson": "ea42a59383c48fac5c36b0db6e07ed0983b54a7e6186aabe9e4694621ff635b4",
           "route.geojson": "492f5fba98767c85f15ebbf3b888d8d3fd71c8e98038c5e97e97d8c374a2e15e",
+          "districts.geojson": "60b5ce75dd315d88d4ad50243d09fff412be381831ea08cd5e26226c3b507717",
           "labels.geojson": "06810f588e07d32b76f437b96076696c86ef0771c780aa3ef2125a0a03073c5b"
         },
         "selected": "S01"
@@ -1300,43 +1518,44 @@
     "annotationsNeverOverlap": true,
     "annotationsStayInsideMap": true,
     "annotationCounts": {
-      "light-operations/desktop": 9,
-      "warm-city-guide/desktop": 18,
-      "dark-monitoring/desktop": 14,
-      "light-operations/mobile": 1,
-      "warm-city-guide/mobile": 6,
-      "dark-monitoring/mobile": 3
+      "light-operations/desktop": 12,
+      "warm-city-guide/desktop": 17,
+      "dark-monitoring/desktop": 15,
+      "light-operations/mobile": 5,
+      "warm-city-guide/mobile": 4,
+      "dark-monitoring/mobile": 5
     },
     "annotationClasses": {
       "light-operations/desktop": {
         "area": 1,
-        "street": 4,
         "water": 1,
-        "site": 3
+        "street": 4,
+        "site": 6
       },
       "warm-city-guide/desktop": {
         "area": 1,
-        "street": 4,
         "water": 1,
-        "site": 12
+        "street": 4,
+        "site": 11
       },
       "dark-monitoring/desktop": {
         "area": 1,
-        "street": 4,
         "water": 1,
-        "site": 8
+        "street": 4,
+        "site": 9
       },
       "light-operations/mobile": {
-        "water": 1
+        "area": 1,
+        "street": 1,
+        "site": 3
       },
       "warm-city-guide/mobile": {
-        "street": 4,
-        "water": 1,
-        "site": 1
+        "area": 1,
+        "site": 3
       },
       "dark-monitoring/mobile": {
-        "water": 1,
-        "site": 2
+        "area": 1,
+        "site": 4
       }
     },
     "distinctRenderedDigests": [

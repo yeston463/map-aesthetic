@@ -158,9 +158,7 @@ export const annotations = {
         if (context.narrow) return (properties.rank ?? 99) < 5;
         return true;
       },
-      // A guide keeps the whole name. The parenthetical is dropped because it is a note
-      // for the operator, not for the reader.
-      text: properties => properties.fullText.replace(/（.*?）/, ''),
+      text: p => p.siteId === 'S01' ? '江岸路配送中心·北区' : p.fullText,
       anchor: 'right',
       ...STATION_TAG,
       className: (properties, context) => (properties.siteId === context.selectedId
@@ -195,28 +193,17 @@ export const popup = {
   },
 };
 
+import { districtKey } from './district-key.js';
+
 export const legend = {
   fromStyleObject: true,
   entries: (measure, context) => {
-    const ramp = measure === 'deviation' ? districts.deviation.ramp : districts.ramp;
-    const classCount = districts.breaks.length;
     return [
       { kind: 'line', color: route.color, casing: route.casingColor, text: '主配送线' },
       ...Object.entries(CLASS_COLORS).map(([name, color]) => ({
         kind: 'ring', color, text: `${name}（外圈）` })),
       { kind: 'dot', color: '#b4442c', text: '异常站点（实心）' },
-      ...(measure === 'deviation' ? ramp : ramp.slice(0, classCount + 1)).map((color, index) => ({
-        kind: 'area', color,
-        text: measure === 'deviation'
-          ? ['低于均值 40% 以上', '低于均值 5%–40%', '均值 ±5%', '高于均值 5%–40%', '高于均值 40% 以上'][index]
-          : index === 0 ? `< ${districts.breaks[0]}`
-            : index === classCount ? `≥ ${districts.breaks[classCount - 1]}`
-              : `${districts.breaks[index - 1]} – ${districts.breaks[index]}`,
-        value: measure === 'deviation' ? '' : `${context.classCounts[index] ?? 0} 个片区`,
-      })),
-      { kind: 'missing', color: districts.missing.fillColor,
-        hatchColor: districts.missing.hatchColor, text: districts.missing.label,
-        value: `${context.missingCount} 个片区` },
+      ...districtKey(districts, measure, context),
     ];
   },
 };

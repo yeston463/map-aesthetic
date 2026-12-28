@@ -15,7 +15,7 @@
 
 ## 打开和复核
 
-- `node cases/serve.mjs`，然后打开
+- 首次在仓库根目录执行 `npm ci` 安装依赖，再运行 `node cases/serve.mjs`，然后打开
   - <http://127.0.0.1:4174/demo/street-atlas-scene/scene-a/>
   - <http://127.0.0.1:4174/demo/street-atlas-scene/scene-b/>
 - 自动检查：`node demo/street-atlas-scene/verify.mjs`

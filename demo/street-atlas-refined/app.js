@@ -1,3 +1,5 @@
+import { layoutMapLabels } from '../../skills/map-aesthetic/scripts/atlas-layout.mjs';
+
 const get = selector => document.querySelector(selector);
 const dataFor = async name => {
   const response = await fetch(`./data/${name}.geojson`);
@@ -41,8 +43,6 @@ const routePolyline = L.layerGroup([
   L.polyline(routeCoordinates, { pane: 'route', color: '#fffdf7', opacity: 1, weight: 8, lineJoin: 'round', lineCap: 'round', interactive: false }),
   L.polyline(routeCoordinates, { pane: 'route', color: '#a9432f', opacity: .96, weight: 3.4, lineJoin: 'round', lineCap: 'round', interactive: false }),
 ]);
-const stopBadges = L.layerGroup();
-const badgeMarkers = [];
 const routeLayers = L.layerGroup([routePolyline]).addTo(map);
 
 const haversine = (a, b) => {
@@ -118,7 +118,7 @@ for (const item of sites.features) {
       color: entry.alert ? '#b34c33' : '#b0ae9e', weight: 1.6, fillColor: entry.alert ? '#b34c33' : '#fffdf7', fillOpacity: 1 });
     entry.setStyle = style => marker.setStyle(style);
   }
-  marker.bindPopup(popupContent(p), { autoPanPaddingTopLeft: [16, 84], autoPanPaddingBottomRight: [16, 24], maxWidth: 290, offset: [0, -2] });
+  marker.bindPopup(popupContent(p), { autoPanPaddingTopLeft: [16, 90], autoPanPaddingBottomRight: [16, 112], maxWidth: 290, offset: [0, -17] });
   marker.on('click', () => selectSite(p.site_id));
   siteLayers.addLayer(marker);
   markers.set(p.site_id, entry);
@@ -151,7 +151,7 @@ for (const item of sites.features) {
   const p = item.properties;
   const latlng = [item.geometry.coordinates[1], item.geometry.coordinates[0]];
   const onRoute = routeOrder[p.site_id] !== undefined;
-  const label = makeLabel(latlng, p.name.replace(/（.*?）/, ''),
+  const label = makeLabel(latlng, p.site_id === 'S01' ? '江岸路配送中心·北区' : p.name,
     `marker-label ${onRoute ? 'is-route' : 'is-other'}${p.status === 'alert' ? ' is-alert' : ''}`);
   label.id = p.site_id; label.order = routeOrder[p.site_id] ?? 9; label.alert = p.status === 'alert';
   label.throughput = p.throughput; label.kind = 'site';
@@ -166,78 +166,22 @@ const roadLabels = labels.features.map(item => {
   return label;
 });
 
-const siteOffsets = {
-  n: 'translate(-50%, calc(-100% - 10px))',
-  s: 'translate(-50%, 10px)',
-  e: 'translate(12px, -50%)',
-  w: 'translate(calc(-100% - 12px), -50%)',
-  ne: 'translate(10px, calc(-100% - 6px))',
-  nw: 'translate(calc(-100% - 10px), calc(-100% - 6px))',
-};
-
 function placeLabels() {
-  const mapBox = map.getContainer().getBoundingClientRect();
-  const insets = mobile.matches ? 6 : 14;
-  const bounds = { left: mapBox.left + insets, right: mapBox.right - insets, top: mapBox.top + insets, bottom: mapBox.bottom - insets };
-  const inside = box => box.left >= bounds.left && box.right <= bounds.right && box.top >= bounds.top && box.bottom <= bounds.bottom;
-  const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-  const obstructed = [];
-  for (const root of ['.map-bar', '.map-legend', '.leaflet-bottom.leaflet-right']) {
-    const el = document.querySelector(root);
-    if (el) obstructed.push(el.getBoundingClientRect());
-  }
-  const popup = document.querySelector('.leaflet-popup');
-  if (popup) obstructed.push(popup.getBoundingClientRect());
-  const markerBoxes = new Map();
-  if (map.hasLayer(siteLayers)) markers.forEach(entry => {
-    if (entry.marker.getElement()) markerBoxes.set(entry.id, entry.marker.getElement().getBoundingClientRect());
-  });
-  const occupied = [];
-  for (const box of obstructed) occupied.push(box);
-
-  const showSiteLabel = map.hasLayer(siteLayers);
-  const candidates = mobile.matches ? ['n', 's', 'e', 'w'] : ['n', 's', 'e', 'w', 'ne', 'nw'];
+  const endpoint = item => item.order === 1 || item.order === routeIds.length;
   const ordered = siteLabels.slice().sort((a, b) =>
     (Number(b.id === selected) - Number(a.id === selected))
-    || Number(a.alert) - Number(b.alert)
-    || b.throughput - a.throughput);
-  for (const item of ordered) {
-    item.span.style.visibility = showSiteLabel ? '' : 'hidden';
-    if (!showSiteLabel) continue;
-    const anchor = markerBoxes.get(item.id);
-    if (!anchor) { item.span.style.visibility = 'hidden'; continue; }
-    let placed = false;
-    for (const key of candidates) {
-      item.span.style.transform = siteOffsets[key];
-      const box = item.span.getBoundingClientRect();
-      const overlapsMarkers = [...markerBoxes.entries()].some(([id, rect]) => id !== item.id && overlap(box, rect));
-      const overlapsUi = occupied.some(rect => overlap(box, rect));
-      if (!inside(box) || overlapsMarkers || overlapsUi) continue;
-      occupied.push(box);
-      placed = true;
-      break;
-    }
-    if (!placed) {
-      item.span.style.transform = siteOffsets.s;
-      const box = item.span.getBoundingClientRect();
-      if (!inside(box)) { item.span.style.visibility = 'hidden'; placed = false; }
-      else occupied.push(box);
-    }
-  }
-
-  const roadOrder = roadLabels.slice().sort((a, b) => a.rank - b.rank);
-  for (const item of roadOrder) {
-    item.span.style.visibility = '';
-    item.span.style.transform = 'translate(-50%, -50%)';
-    const box = item.span.getBoundingClientRect();
-    const clashes = occupied.some(rect => overlap(box, rect));
-    if (!inside(box) || clashes) { item.span.style.visibility = 'hidden'; continue; }
-    occupied.push(box);
-  }
+    || Number(b.alert) - Number(a.alert) || Number(endpoint(b)) - Number(endpoint(a))
+    || a.order - b.order || b.throughput - a.throughput);
+  const names = ordered.map(item => ({ element: item.span, hidden: !map.hasLayer(siteLayers),
+    gap: item.id === selected ? 20 : routeOrder[item.id] ? 16 : 11 }));
+  const roads = roadLabels.slice().sort((a, b) => a.rank - b.rank).map(item => ({ element: item.span }));
+  layoutMapLabels(map.getContainer(), [...names, ...roads], {
+    obstacles: document.querySelectorAll('.map-bar, .map-legend, .leaflet-control, .leaflet-popup, .stop-badge, .leaflet-stops-pane path'),
+    paths: map.hasLayer(routeLayers) ? [{ points: routeCoordinates.map(p => map.latLngToContainerPoint(p)), width: 8 }] : [],
+  });
 }
 
 /* ---------- layer toggles ---------- */
-let sitesOn = true;
 for (const item of siteLabels) siteLayers.addLayer(item.marker);
 siteLayers.addTo(map);
 const toggleFor = (testid, layer, after) => {
@@ -246,16 +190,14 @@ const toggleFor = (testid, layer, after) => {
     const show = !map.hasLayer(layer);
     if (show) map.addLayer(layer); else map.removeLayer(layer);
     button.setAttribute('aria-pressed', String(show));
-    if (!show && layer === siteLayers) { map.closePopup(); sitesOn = false; }
-    else if (layer === siteLayers) sitesOn = true;
+    if (!show && layer === siteLayers) map.closePopup();
+    if (show && layer === siteLayers) updateMarkers();
     after?.();
-    requestAnimationFrame(() => requestAnimationFrame(preventOverlap));
+    placeLabels();
   });
 };
 toggleFor('toggle-route', routeLayers);
 toggleFor('toggle-sites', siteLayers);
-
-function preventOverlap() { placeLabels(); }
 
 /* ---------- sheet ---------- */
 const sheetToggle = get('[data-testid="sheet-toggle"]');
@@ -278,7 +220,7 @@ function selectSite(id) {
   const entry = markers.get(id);
   if (!entry) return;
   if (!map.hasLayer(siteLayers)) {
-    map.addLayer(siteLayers); sitesOn = true;
+    map.addLayer(siteLayers);
     get('[data-testid="toggle-sites"]').setAttribute('aria-pressed', 'true');
   }
   selected = id;
@@ -324,7 +266,8 @@ sheetToggle.addEventListener('click', () => setSheet(document.body.classList.con
 
 map.getContainer().addEventListener('pointerdown', () => { userMoved = true; }, { passive: true });
 map.getContainer().addEventListener('wheel', () => { userMoved = true; }, { passive: true });
-map.on('moveend zoomend', placeLabels);
+map.on('moveend zoomend popupopen popupclose resize', placeLabels);
+document.fonts.ready.then(placeLabels);
 map.on('resize', () => {
   if (!userMoved && !selected) fit();
 });

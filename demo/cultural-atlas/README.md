@@ -8,6 +8,7 @@
 ## 打开与复核
 
 ```bash
+npm ci                               # 首次在仓库根目录安装依赖
 node cases/serve.mjs                 # 根目录起服务，默认 4174 端口
 # 浏览器打开 http://127.0.0.1:4174/demo/cultural-atlas/
 node demo/cultural-atlas/verify.mjs  # 5 视口交互 + 几何 + 标注避让 + 截图
