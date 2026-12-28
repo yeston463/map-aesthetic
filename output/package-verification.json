@@ -10,12 +10,12 @@
     {
       "check": "manifest-present",
       "ok": true,
-      "detail": "map-aesthetic 0.4.0, 46 listed files"
+      "detail": "map-aesthetic 0.4.0, 47 listed files"
     },
     {
       "check": "manifest-file-set",
       "ok": true,
-      "detail": "listed 46, archive payload 46"
+      "detail": "listed 47, archive payload 47"
     },
     {
       "check": "manifest-hashes",

@@ -32,12 +32,14 @@ quiet**, and **action that will prove the change**. For example: “Follow the
 active route through the interchange; retain exit names, quiet secondary
 boundaries, then trace both turns with the directions panel open.”
 
-Start with zero or one guide below. For an isolated fix, go straight to that
+Start with zero or one guide below. Do not transfer one scenario's palette,
+serif type, or terrain to another. For an isolated fix, go straight to that
 problem. Add a section only for a concrete unanswered question. Stop reading
 when you can make and check the next edit. Skip project history and ledgers.
 
 | Need | Open only the matching guide |
 | --- | --- |
+| Choose aesthetic grammar for a map genre (ops, thematic, guide, relief, schematic, imagery) | [Scenario aesthetic profiles](references/scenario-profiles.md) |
 | Map Aesthetic homepage map, terrain, outdoor routes or atlas relief | [Visual reference, DEM renderer and live labels](references/scenarios/alpine-relief.md) |
 | Redesign, composition, reference or critique | [Design decisions and contrasting examples](references/design-direction.md) |
 | Data encoding, scale or layer ownership | [Cartography](references/cartographic-design.md) |

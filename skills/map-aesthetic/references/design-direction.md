@@ -20,7 +20,9 @@ relationship before polishing cards or typography.
 | Inspect imagery | Original pixels at the feature boundary | Scale, source, confidence | Tint the image for brand coherence → frame the area with an outline and move notes outside it |
 
 For an ambiguous redesign, compare two possible **reading orders** against the
-same difficult state. Choose one and say why. No need to build two pages.
+same difficult state. Choose one and say why. No need to build two pages. To
+check which visual grammar fits the map's genre — and which moves must **not**
+be copied across genres — see [scenario aesthetic profiles](scenario-profiles.md).
 
 ## Place the interface using the geography
 
