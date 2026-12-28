@@ -193,6 +193,7 @@ dialog { width: min(94vw, 1260px, 134dvh); max-width: none; max-height: 96dvh; c
 dialog::backdrop { background: #0b201fc9; }
 .dialog-heading { padding: 9px 14px 9px 24px; }
 dialog p { color: var(--body); padding: 16px 24px; font-size: 14px; }
+dialog p a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .map-slot .compare { position: relative; inset: auto; aspect-ratio: 1.6; overflow: hidden; }
 .map-slot .map-art { width: 100%; left: 0; mask-image: none; }
 .map-slot .refined { clip-path: inset(0 0 0 var(--cut)); }

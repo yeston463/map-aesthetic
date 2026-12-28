@@ -1,4 +1,4 @@
-"""Assemble the public Pages site, four live maps and the verified skill ZIP."""
+"""Assemble the public Pages site, live maps and the verified skill ZIP."""
 
 import shutil
 import subprocess
@@ -31,17 +31,28 @@ def build():
     shutil.copyfile(ROOT / 'LICENSE', SITE / 'LICENSE.txt')
     copy_files(LEAFLET, SITE / 'vendor/leaflet', 'LICENSE', 'dist/leaflet.js',
                'dist/leaflet.css', 'dist/images/*.png')
-    for demo in ('street-atlas-refined', 'cultural-atlas', 'street-atlas-scene', 'three-directions'):
+    for demo in ('alpine-atlas', 'street-atlas-refined', 'cultural-atlas', 'street-atlas-scene', 'three-directions'):
         source, dest = ROOT / 'demo' / demo, SITE / 'demo' / demo
         copy_files(source, dest, '*.js', '*.css', 'styles/*.js', 'data/*.geojson',
                    'data/slots.json', 'tiles/**/*.png', 'scene-a/*.css')
         entry = 'scene-a/index.html' if demo == 'street-atlas-scene' else 'index.html'
         html = (source / entry).read_text(encoding='utf-8')
-        # The local case server aliases these paths. Pages has no rewrite rules.
-        prefix = {'cultural-atlas': '../three-directions/', 'street-atlas-scene': '../'}.get(demo, './')
+        # The local case server serves node_modules; Pages has a vendored copy.
         relative = '../../../' if entry.startswith('scene-a/') else '../../'
-        html = html.replace(prefix + 'vendor/leaflet/', relative + 'vendor/leaflet/')
+        html = html.replace('/node_modules/leaflet/', relative + 'vendor/leaflet/')
+        # Serve the shared ES module as .js even on hosts without an .mjs MIME type.
+        layout = 'skills/map-aesthetic/scripts/atlas-layout.mjs'
+        for script in dest.glob('*.js'):
+            js = script.read_text(encoding='utf-8')
+            if '../../' + layout in js:
+                script.write_text(js.replace('../../' + layout, '../atlas-layout.js'), encoding='utf-8')
+        if demo == 'alpine-atlas':
+            copy_files(source, dest, 'data/**/*.json', 'data/**/*.webp')
+            html = html.replace('../../website/assets/', '../../assets/')
+            css = (dest / 'style.css').read_text(encoding='utf-8')
+            (dest / 'style.css').write_text(css.replace('../../website/assets/', '../../assets/'), encoding='utf-8')
         (dest / entry).write_text(html, encoding='utf-8')
+    shutil.copyfile(ROOT / layout, SITE / 'demo/atlas-layout.js')
 
     archive = SITE / 'map-aesthetic.zip'
     subprocess.run([sys.executable, 'scripts/package_skill.py', '--output', archive], cwd=ROOT, check=True)

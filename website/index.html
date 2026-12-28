@@ -91,6 +91,11 @@
         </div>
       </div>
       <div class="gallery" id="gallery">
+        <a href="demo/alpine-atlas/" class="sample" target="_blank" rel="noopener">
+          <div class="print"><img width="800" height="484" src="assets/alpine.webp" alt=""></div>
+          <h3><span data-en="Alpine routes">山地路线图</span><svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></h3>
+          <p data-en="Switch between flat and shaded relief across Interlaken and Mt. Fuji.">切换平面与地形底图，浏览因特拉肯与富士山（富士五湖）示意路线。</p>
+        </a>
         <a href="demo/street-atlas-refined/" class="sample" target="_blank" rel="noopener">
           <div class="print"><img width="800" height="484" src="assets/delivery.webp" alt=""></div>
           <h3><span data-en="Street delivery">街区配送</span><svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></h3>
@@ -99,7 +104,7 @@
         <a href="demo/three-directions/?style=dark-monitoring" class="sample" target="_blank" rel="noopener">
           <div class="print"><img width="800" height="484" src="assets/night.webp" alt=""></div>
           <h3><span data-en="Night operations">夜间监控</span><svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></h3>
-          <p data-en="Compare three themes at the same zoom level.">切换三种主题，对比同一视野下的色阶与标注。</p>
+          <p data-en="Compare three themes and district choropleths at the same zoom level.">切换三种主题与片区对比口径，比较同一视野下的色阶与标注。</p>
         </a>
         <a href="demo/cultural-atlas/" class="sample" target="_blank" rel="noopener">
           <div class="print"><img width="800" height="484" src="assets/culture.webp" alt=""></div>
@@ -112,7 +117,7 @@
           <p data-en="Change shifts to see active routes and service areas.">切换班次，查看各时段的线路和覆盖片区。</p>
         </a>
       </div>
-      <small class="attribution"><span data-en="Illustrative data · Street maps">示例数据 · 街区底图</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></small>
+      <small class="attribution"><span data-en="Illustrative routes · Map data">示意路线 · 地图数据</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">Mapterhorn</a> · <a href="https://www.swisstopo.admin.ch/en/height-model-swissalti3d" target="_blank" rel="noopener">© swisstopo</a> · <a href="https://service.gsi.go.jp/kiban/app/" target="_blank" rel="noopener" data-en="GSI Japan">国土地理院</a></small>
     </section>
 
     <section id="guides" class="guides" aria-labelledby="guide-title">
@@ -130,6 +135,11 @@
         </div>
         <div class="scenarios">
           <details name="scenario" open>
+            <summary><svg aria-hidden="true"><use href="assets/icons.svg#stack"/></svg><span data-en="Trace a route across shaded relief">让山地路线穿过明暗坡面</span></summary>
+            <p data-en="Use elevation to shade the slopes, mask the lakes with shoreline data, and keep the route and labels on separate layers. Check that both endpoints remain visible on a phone.">用高程画出山脊和谷地，按岸线铺设湖面。路线和地名独立绘制，缩到手机宽度再看起终点是否清楚。</p>
+            <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/scenarios/alpine-relief.md" data-en="Read the shaded relief guide">阅读地形晕渲指南</a>
+          </details>
+          <details name="scenario">
             <summary><svg aria-hidden="true"><use href="assets/icons.svg#path"/></svg><span data-en="Separate routes from roads">让路线从路网中凸显</span></summary>
             <p data-en="Add a wider casing under the route so it stays visible where it crosses a road. Check a busy junction at several zoom levels.">在路线下方加一层稍宽的描边，让线路穿过道路时依然连贯。选一个繁忙路口，缩放地图检查效果。</p>
             <a href="https://github.com/yeston463/map-aesthetic/blob/main/skills/map-aesthetic/references/scenarios/route-road-confusion.md" data-en="Read the route guide">阅读路线指南</a>
@@ -189,7 +199,7 @@
   <dialog id="lightbox" aria-labelledby="map-title">
     <div class="dialog-heading"><strong id="map-title" data-en="Interlaken, Switzerland">瑞士 · 因特拉肯</strong><button class="icon-button" aria-label="关闭地图" data-label="Close map" type="button" autofocus><svg aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button></div>
     <div class="map-slot"></div>
-    <p data-en="Drag to compare the route, terrain and labels. This illustrative route is not for navigation.">拖动查看路线、地形和标注的变化。线路为设计示意，不用于导航。</p>
+    <p><span data-en="Drag to compare terrain and labels. Illustrative route, not for navigation.">拖动对比地形和标注。线路为设计示意，不用于导航。</span> <a href="demo/alpine-atlas/" target="_blank" rel="noopener" data-en="Explore the interactive map">打开交互地图</a></p>
   </dialog>
   <div class="notice" role="status"></div>
 </body>
