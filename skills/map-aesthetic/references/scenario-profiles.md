@@ -87,10 +87,12 @@ only presentation levers should flip — never coordinates, IDs, or class meanin
 
 ## 5. Cross-genre anti-transfer check
 
-Before finalizing an edit, check these five questions:
+Before finalizing an edit, check these seven questions:
 
 1. Did I carry an **alpine/editorial** look (serif lakes, strong hillshade, warm cream) into a monitoring wall, choropleth, or schematic?
 2. Did I carry a **dark console** look (neon accents, glows, mono jargon) into a daylight tourist or print-oriented map?
 3. Does the color encoding still match the **data type** (categorical ≠ sequential ≠ diverging, and `missing` stays outside the ramp)?
 4. Did I tint or blur **imagery or baked raster tiles** that carry ground truth or embedded labels?
-5. On a phone (`390×844`) and short landscape (`844×390`), does **this** scenario's main reading order still survive with controls and attribution clear?
+5. Do **all** competing DOM/SVG text labels (district/area captions, place names, road names, POI/site labels) enter **one** shared collision call (`layoutMapLabels` / `placeAtlasLabels`) instead of separate uncoordinated layers?
+6. On a phone (`390×844`) with a bottom sheet or card, is `.leaflet-control-scale` moved above the sheet/card or hidden so it cannot collide with the handle text?
+7. On a phone (`390×844`) and short landscape (`844×390`), does **this** scenario's main reading order still survive with controls and attribution clear?

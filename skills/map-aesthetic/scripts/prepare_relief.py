@@ -17,6 +17,7 @@ import json
 import math
 from pathlib import Path
 import sys
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 MAX_PIXELS = 12_000_000
@@ -114,8 +115,12 @@ def fetch_or_read(path: Path, url: str, fetch: bool) -> Path:
                 f'Missing cached tile {path.name}. Pass --fetch to download source tiles.'
             )
         path.parent.mkdir(parents=True, exist_ok=True)
-        with urlopen(Request(url, headers={'User-Agent': AGENT}), timeout=30) as res:
-            data = res.read()
+        try:
+            with urlopen(Request(url, headers={'User-Agent': AGENT}), timeout=30) as res:
+                data = res.read()
+        except (HTTPError, URLError) as exc:
+            hint = ' (try --zoom 12 or omit --zoom if Mapterhorn lacks this high zoom)' if '/13/' in url or '/14/' in url else ''
+            raise RuntimeError(f'Failed to fetch {url}: {exc}{hint}') from exc
         if data.startswith(b'\x1f\x8b'):
             data = gzip.decompress(data)
         path.write_bytes(data)
