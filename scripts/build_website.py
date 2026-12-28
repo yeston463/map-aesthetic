@@ -31,7 +31,7 @@ def build():
     shutil.copyfile(ROOT / 'LICENSE', SITE / 'LICENSE.txt')
     copy_files(LEAFLET, SITE / 'vendor/leaflet', 'LICENSE', 'dist/leaflet.js',
                'dist/leaflet.css', 'dist/images/*.png')
-    for demo in ('alpine-atlas', 'street-atlas-refined', 'cultural-atlas', 'street-atlas-scene', 'three-directions'):
+    for demo in ('alpine-atlas', 'street-atlas-refined', 'night-operations', 'cultural-atlas', 'street-atlas-scene', 'three-directions'):
         source, dest = ROOT / 'demo' / demo, SITE / 'demo' / demo
         copy_files(source, dest, '*.js', '*.css', 'styles/*.js', 'data/*.geojson',
                    'data/slots.json', 'tiles/**/*.png', 'scene-a/*.css')
@@ -51,6 +51,8 @@ def build():
             html = html.replace('../../website/assets/', '../../assets/')
             css = (dest / 'style.css').read_text(encoding='utf-8')
             (dest / 'style.css').write_text(css.replace('../../website/assets/', '../../assets/'), encoding='utf-8')
+        elif demo == 'night-operations':
+            copy_files(source, dest, 'data/*.json', 'data/*.webp')
         (dest / entry).write_text(html, encoding='utf-8')
     shutil.copyfile(ROOT / layout, SITE / 'demo/atlas-layout.js')
 
