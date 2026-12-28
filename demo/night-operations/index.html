@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>杭州 · 西湖与钱塘江夜间态势 | Map Aesthetic</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="sheet-collapsed">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">夜</span>
+        <span><strong>钱塘江 · 西湖</strong><small>NOCTURNAL TERRAIN &amp; CORRIDORS</small></span>
+      </div>
+      <div class="bar-switches" role="group" aria-label="底图模式">
+        <button type="button" data-base="relief" aria-pressed="true">夜间地形</button>
+        <button type="button" data-base="flat" aria-pressed="false">夜间平面</button>
+      </div>
+      <div class="bar-layers" role="group" aria-label="图层开关">
+        <button type="button" data-testid="toggle-corridors" aria-pressed="true">跨江通道</button>
+        <button type="button" data-testid="toggle-landmarks" aria-pressed="true">实测地标</button>
+        <button type="button" id="reset-view">全景</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="map-stage" aria-label="杭州西湖与钱塘江夜间地图">
+        <div id="map" class="map" role="region" aria-label="夜间地形与跨江通道地图" data-testid="map"></div>
+
+        <div class="compass" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1"/>
+            <polygon points="20,6 24,20 20,17 16,20" fill="#44d2eb"/>
+            <polygon points="20,34 24,20 20,23 16,20" fill="#5e7688"/>
+          </svg>
+          <span>000° · N</span>
+        </div>
+
+        <div class="map-legend" data-testid="legend" aria-label="图例">
+          <div class="legend-head"><b>夜间地形</b><span>40 m 等高线 · z12</span></div>
+          <ul>
+            <li><i class="swatch-corridor"></i>跨江通道（OSM 几何相交）</li>
+            <li><i class="swatch-shore"></i>水系主岸线（钱塘江 / 西湖）</li>
+            <li><i class="swatch-road"></i>主干路网（弱化背景）</li>
+          </ul>
+        </div>
+
+        <div class="map-status" data-testid="ready" data-state="loading" aria-live="polite">载入夜间底图…</div>
+      </section>
+
+      <aside class="side" aria-label="跨江通道与地标索引">
+        <button class="sheet-toggle" type="button" aria-expanded="false" aria-controls="side-body" data-testid="sheet-toggle">
+          <span class="sheet-grab" aria-hidden="true"></span>
+          <span><b>西湖 · 钱塘江</b><small><span data-count="corridors">3</span> 条通道 · <span data-count="landmarks">24</span> 地标</small></span>
+          <span class="toggle-label">展开 +</span>
+        </button>
+
+        <div class="side-body" id="side-body">
+          <section class="intro">
+            <div class="eyebrow"><span>REAL DATA</span><i></i>杭州 · EPSG:3857</div>
+            <h1>夜间地形与通道</h1>
+            <p>使用真实 Mapterhorn 高程与 OpenFreeMap / OSM 路网水系渲染。仅展示几何实测跨江跨度与地形高程，不含虚构桥名、交通流量或告警。</p>
+            <dl class="kpis">
+              <div><dt>跨江通道</dt><dd data-count="corridors">3</dd></div>
+              <div><dt>实测地标</dt><dd data-count="landmarks">24</dd></div>
+              <div><dt>底图精度</dt><dd>16.5<small>m/px</small></dd></div>
+            </dl>
+          </section>
+
+          <section class="block">
+            <header class="section-head"><h2>跨江通道</h2><span>road ∩ 钱塘江</span></header>
+            <ul class="corridor-list" id="corridor-list" data-testid="corridor-list"></ul>
+          </section>
+
+          <section class="block">
+            <header class="section-head"><h2>山峰与水体地标</h2><span>OSM / DEM 高程</span></header>
+            <ul class="landmark-list" id="landmark-list"></ul>
+          </section>
+
+          <footer class="side-foot">
+            Elevation via <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">Mapterhorn</a> ·
+            © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> via
+            <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>。仅供制图展示，不用于导航。
+          </footer>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/node_modules/leaflet/dist/leaflet.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

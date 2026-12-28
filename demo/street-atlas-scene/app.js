@@ -43,19 +43,19 @@ for (const [name, z] of Object.entries({
 const draw = (kind, pane, style) => L.geoJSON(context, {
   pane, interactive: false, filter: item => item.properties.kind === kind, style,
 }).addTo(map);
-draw('water', 'land', { fillColor: '#c6dbd5', fillOpacity: .94, color: '#b5ceca', weight: .5 });
-draw('park', 'land', { fillColor: '#dae3d4', fillOpacity: .9, color: '#c7d6c6', weight: .5 });
+draw('water', 'land', { fillColor: '#b0cdd6', fillOpacity: .96, color: '#8eb2be', weight: .7 });
+draw('park', 'land', { fillColor: '#cfe0c2', fillOpacity: .92, color: '#b7cea8', weight: .6 });
 draw('building', 'buildings', {
-  fillColor: '#e2e0d4', fillOpacity: variant === 'b' ? .86 : .8, color: '#d8d8cd', opacity: .62, weight: .5,
+  fillColor: '#e1dacb', fillOpacity: variant === 'b' ? .9 : .84, color: '#cdc5b3', opacity: .7, weight: .55,
 });
 draw('minor-road', 'roads', {
-  color: '#d3cec1', weight: variant === 'b' ? 3.6 : 3.3, opacity: .72, lineCap: 'round', lineJoin: 'round',
+  color: '#d0c7b4', weight: variant === 'b' ? 3.6 : 3.4, opacity: .82, lineCap: 'round', lineJoin: 'round',
 });
-draw('minor-road', 'roads', { color: '#fbfaf3', weight: variant === 'b' ? 2.2 : 2.15, opacity: 1, lineCap: 'round', lineJoin: 'round' });
+draw('minor-road', 'roads', { color: '#fffef9', weight: variant === 'b' ? 2.2 : 2.1, opacity: 1, lineCap: 'round', lineJoin: 'round' });
 draw('major-road', 'roads', {
-  color: '#cbb99b', weight: variant === 'b' ? 7.4 : 7.2, opacity: .93, lineCap: 'round', lineJoin: 'round',
+  color: '#bcae92', weight: variant === 'b' ? 7.8 : 7.4, opacity: .96, lineCap: 'round', lineJoin: 'round',
 });
-draw('major-road', 'roads', { color: '#fffdf5', weight: variant === 'b' ? 5.2 : 5.1, opacity: 1, lineCap: 'round', lineJoin: 'round' });
+draw('major-road', 'roads', { color: '#fffdf5', weight: variant === 'b' ? 5.4 : 5.2, opacity: 1, lineCap: 'round', lineJoin: 'round' });
 
 const haversineKm = (a, b) => {
   const dp = (b[0] - a[0]) * Math.PI / 180;
@@ -95,25 +95,25 @@ const siteLayers = L.layerGroup().addTo(map);
 const labelsLayerGroup = L.layerGroup().addTo(map);
 
 const zoneLayer = L.geoJSON(zones, { pane: 'zones', style: feature => ({
-  fillColor: feature.properties.accent, fillOpacity: variant === 'b' ? .42 : .3,
+  fillColor: feature.properties.accent, fillOpacity: variant === 'b' ? .2 : .14,
   color: 'none', opacity: 0, weight: 0,
 }) });
 const zoneStrokeLayer = L.geoJSON(zones, { pane: 'zoneStroke', interactive: false, style: feature => ({
-  color: feature.properties.accent, opacity: .55, weight: variant === 'b' ? 2 : 1.4, fill: false,
+  color: feature.properties.accent, opacity: .68, weight: variant === 'b' ? 1.8 : 1.5, dashArray: '5 4', fill: false,
 }) });
 zoneLayer.eachLayer(layer => {
   const props = layer.feature.properties;
   layer.on('click', () => selectZone(props.zone_id));
   layer.on('mouseover', () => {
-    layer.setStyle({ fillOpacity: .54 });
+    layer.setStyle({ fillOpacity: .28 });
     zoneStrokeLayer.getLayers().find(l => l.feature.properties.zone_id === props.zone_id)
-      ?.setStyle({ opacity: 1, weight: variant === 'b' ? 3 : 2.2 });
+      ?.setStyle({ opacity: 1, weight: variant === 'b' ? 2.6 : 2.2, dashArray: null });
   });
   layer.on('mouseout', () => {
-    layer.setStyle({ fillOpacity: variant === 'b' ? .42 : .3 });
+    layer.setStyle({ fillOpacity: variant === 'b' ? .2 : .14 });
     if (props.zone_id === selectedZone) return;
     zoneStrokeLayer.getLayers().find(l => l.feature.properties.zone_id === props.zone_id)
-      ?.setStyle({ opacity: .55, weight: variant === 'b' ? 2 : 1.4 });
+      ?.setStyle({ opacity: .68, weight: variant === 'b' ? 1.8 : 1.5, dashArray: '5 4' });
   });
   zonesLayerGroup.addLayer(layer);
 });
@@ -452,7 +452,7 @@ const selectZone = zoneId => {
   selectedZone = zoneId;
   zoneStrokeLayer.eachLayer(layer => {
     const active = layer.feature.properties.zone_id === zoneId;
-    layer.setStyle({ weight: active ? 3 : variant === 'b' ? 2 : 1.4, opacity: active ? 1 : .55 });
+    layer.setStyle({ weight: active ? 2.6 : variant === 'b' ? 1.8 : 1.5, opacity: active ? 1 : .68, dashArray: active ? null : '5 4' });
     if (active && map.hasLayer(layer)) layer.bringToFront();
   });
   for (const row of all('.zone-row')) {

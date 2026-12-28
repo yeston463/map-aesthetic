@@ -1,0 +1,20 @@
+{
+  "bounds": [
+    120.05859375,
+    30.145127183376115,
+    120.234375,
+    30.29701788337205
+  ],
+  "size": [
+    1024,
+    1024
+  ],
+  "projection": "EPSG:3857",
+  "zoom": 12,
+  "centreMetresPerPixel": 16.5121,
+  "contourMetres": 40,
+  "relief": "night-relief.webp",
+  "flat": "night-flat.webp",
+  "credit": "Elevation via Mapterhorn · © OpenStreetMap contributors via OpenFreeMap",
+  "note": "跨江通道由 OSM 道路与钱塘江水域几何相交提取；不含桥名、实时交通、流量或告警数据。"
+}

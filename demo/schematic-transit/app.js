@@ -1,47 +1,61 @@
-// Schematic / topological transit diagram built on Leaflet CRS.Simple.
-// Deliberately omits real street grids, DEMs and distance scale bars:
-// the reader's job is sequence and interchange clarity, not geography.
+// Editorial schematic / topological transit diagram on Leaflet CRS.Simple.
+// Inspired by Vignelli / Beck design grammar: strict 0/45/90° lines, subtle
+// ambient water & park shapes to anchor orientation, line terminus badges,
+// knockout crossings, and zero fake street grids or distance scale bars.
 
 const LINES = {
   L1: {
-    name: '1 号线 · 环湖线',
-    color: '#1e6091',
-    // Strict 0/45/90-degree schematic coordinates [y, x].
-    path: [[480, 120], [480, 260], [400, 340], [400, 560], [400, 740], [480, 820]],
+    badge: '1', name: '1 号线 · 环湖线', color: '#1d5c8c',
+    path: [[430, 100], [430, 270], [360, 340], [360, 620], [430, 690], [430, 880]],
+    terms: [[430, 68], [430, 912]],
   },
   L2: {
-    name: '2 号线 · 中轴线',
-    color: '#c44d34',
-    path: [[140, 260], [260, 260], [340, 340], [400, 340], [500, 340], [580, 420], [580, 700]],
+    badge: '2', name: '2 号线 · 中轴线', color: '#c44a32',
+    path: [[120, 340], [360, 340], [520, 340], [580, 400], [580, 808]],
+    terms: [[90, 340], [580, 840]],
   },
   L3: {
-    name: '3 号线 · 滨江线',
-    color: '#2d7d63',
-    path: [[180, 140], [180, 480], [260, 560], [400, 560], [520, 680], [600, 680]],
+    badge: '3', name: '3 号线 · 滨江线', color: '#1f7a63',
+    path: [[180, 150], [180, 440], [360, 620], [480, 740], [630, 740]],
+    terms: [[180, 118], [662, 740]],
+  },
+  L4: {
+    badge: '4', name: '4 号线 · 环城线', color: '#7c5295',
+    path: [[260, 200], [520, 200], [580, 260], [580, 400], [580, 600], [520, 660], [260, 660], [200, 600], [200, 260], [260, 200]],
+    terms: [],
   },
 };
 
 const STATIONS = [
-  { id: 'S1', name: '西苑', pos: [480, 120], lines: ['L1'], dx: 0, dy: -22, align: 'center', major: true },
-  { id: 'S2', name: '北门', pos: [480, 240], lines: ['L1'], dx: 0, dy: -22, align: 'center' },
-  { id: 'S3', name: '中心广场', pos: [400, 340], lines: ['L1', 'L2'], dx: -14, dy: 4, align: 'right', major: true },
-  { id: 'S4', name: '湖滨公园', pos: [400, 450], lines: ['L1'], dx: 0, dy: -22, align: 'center' },
-  { id: 'S5', name: '东枢纽', pos: [400, 560], lines: ['L1', 'L3'], dx: -12, dy: -22, align: 'right', major: true },
-  { id: 'S6', name: '空港城', pos: [480, 820], lines: ['L1'], dx: 0, dy: -22, align: 'center', major: true },
-
-  { id: 'S7', name: '南站', pos: [140, 260], lines: ['L2'], dx: 12, dy: 4, align: 'left', major: true },
-  { id: 'S8', name: '科技园', pos: [260, 260], lines: ['L2'], dx: -14, dy: 4, align: 'right' },
-  { id: 'S9', name: '大学城', pos: [500, 340], lines: ['L2'], dx: -14, dy: 4, align: 'right' },
-  { id: 'S10', name: '展览馆', pos: [580, 500], lines: ['L2'], dx: 0, dy: -22, align: 'center' },
-  { id: 'S11', name: '湿地北', pos: [580, 680], lines: ['L2', 'L3'], dx: 14, dy: -16, align: 'left', major: true },
-
-  { id: 'S12', name: '旧码头', pos: [180, 140], lines: ['L3'], dx: 0, dy: 16, align: 'center', major: true },
-  { id: 'S13', name: '书院路', pos: [180, 360], lines: ['L3'], dx: 0, dy: 16, align: 'center' },
-  { id: 'S14', name: '江湾', pos: [260, 560], lines: ['L3'], dx: 14, dy: 6, align: 'left' },
-  { id: 'S15', name: '新港东', pos: [520, 680], lines: ['L3'], dx: 14, dy: 4, align: 'left' },
+  // Line 1
+  { id: 'S1', name: '西苑', pos: [430, 100], lines: ['L1'], dx: 0, dy: 16, align: 'center', major: true },
+  { id: 'S2', name: '北门', pos: [430, 200], lines: ['L1', 'L4'], dx: -14, dy: -16, align: 'right', major: true },
+  { id: 'S3', name: '植物园', pos: [430, 270], lines: ['L1'], dx: 0, dy: -21, align: 'center' },
+  { id: 'S4', name: '中心广场', pos: [360, 340], lines: ['L1', 'L2'], dx: -14, dy: 4, align: 'right', major: true },
+  { id: 'S5', name: '湖滨公园', pos: [360, 480], lines: ['L1'], dx: 0, dy: -21, align: 'center' },
+  { id: 'S6', name: '东枢纽', pos: [360, 620], lines: ['L1', 'L3'], dx: -14, dy: -18, align: 'right', major: true },
+  { id: 'S7', name: '空港城', pos: [430, 880], lines: ['L1'], dx: 0, dy: -22, align: 'center', major: true },
+  // Line 2
+  { id: 'S8', name: '南站', pos: [120, 340], lines: ['L2'], dx: 14, dy: 4, align: 'left', major: true },
+  { id: 'S9', name: '科技园', pos: [200, 340], lines: ['L2', 'L4'], dx: -13, dy: -16, align: 'right', major: true },
+  { id: 'S10', name: '文化宫', pos: [280, 340], lines: ['L2'], dx: -14, dy: 4, align: 'right' },
+  { id: 'S11', name: '大学城', pos: [490, 340], lines: ['L2'], dx: -14, dy: 4, align: 'right' },
+  { id: 'S12', name: '展览馆', pos: [580, 400], lines: ['L2', 'L4'], dx: 0, dy: -24, align: 'center', major: true },
+  { id: 'S13', name: '大剧院', pos: [580, 560], lines: ['L2', 'L4'], dx: 0, dy: -23, align: 'center' },
+  { id: 'S14', name: '湿地北', pos: [580, 740], lines: ['L2', 'L3'], dx: -14, dy: -18, align: 'right', major: true },
+  // Line 3
+  { id: 'S15', name: '旧码头', pos: [180, 150], lines: ['L3'], dx: 0, dy: 16, align: 'center', major: true },
+  { id: 'S16', name: '书院路', pos: [180, 260], lines: ['L3'], dx: 0, dy: 16, align: 'center' },
+  { id: 'S17', name: '江湾', pos: [260, 520], lines: ['L3'], dx: 14, dy: 6, align: 'left' },
+  { id: 'S18', name: '金融城', pos: [260, 660], lines: ['L4'], dx: 14, dy: 4, align: 'left' },
+  { id: 'S19', name: '新港东', pos: [480, 740], lines: ['L3'], dx: 14, dy: 4, align: 'left' },
+  // Line 4 extras
+  { id: 'S20', name: '体育馆', pos: [520, 200], lines: ['L4'], dx: -14, dy: 4, align: 'right' },
+  { id: 'S21', name: '高新南', pos: [200, 600], lines: ['L4'], dx: 14, dy: 14, align: 'left' },
+  { id: 'S22', name: '会展东', pos: [440, 660], lines: ['L4'], dx: -14, dy: 4, align: 'right' },
 ];
 
-const BOUNDS = L.latLngBounds([60, 40], [660, 920]);
+const BOUNDS = L.latLngBounds([55, 28], [690, 945]);
 const map = L.map('map', {
   crs: L.CRS.Simple,
   minZoom: -1.5,
@@ -53,24 +67,49 @@ const map = L.map('map', {
 L.control.zoom({ position: 'topright', zoomInTitle: '放大', zoomOutTitle: '缩小' }).addTo(map);
 L.control.attribution({ prefix: '<a href="https://leafletjs.com/">Leaflet</a>' })
   .addTo(map)
-  .addAttribution('合成拓扑示意 · 非真实轨交数据 · 非按比例');
+  .addAttribution('示意拓扑 · 非按比例 · 合成线网示例');
 
+const bgPane = map.createPane('schematicBg');
+bgPane.style.zIndex = 350;
+bgPane.style.pointerEvents = 'none';
 const linePane = map.createPane('schematicLines');
 linePane.style.zIndex = 410;
 const labelPane = map.createPane('schematicLabels');
 labelPane.style.zIndex = 450;
 labelPane.style.pointerEvents = 'none';
 
+// Stylized river ribbon bleeding beyond the viewport + chamfered park polygons.
+L.polyline([[-140, 780], [220, 780], [340, 660], [340, 460], [450, 350], [920, 350]], {
+  pane: 'schematicBg', color: '#d4e5ea', weight: 48, lineCap: 'butt', lineJoin: 'round', interactive: false,
+}).addTo(map);
+for (const poly of [
+  [[473, 420], [527, 420], [545, 438], [545, 532], [527, 550], [473, 550], [455, 532], [455, 438]],
+  [[248, 120], [302, 120], [320, 138], [320, 192], [302, 210], [248, 210], [230, 192], [230, 138]],
+]) {
+  L.polygon(poly, { pane: 'schematicBg', fillColor: '#dfead9', fillOpacity: 0.92, stroke: false, interactive: false }).addTo(map);
+}
+const waterName = L.DomUtil.create('span', 'water-name', labelPane);
+waterName.textContent = '示意水系';
+
 const activeLines = new Set(Object.keys(LINES));
 const lineLayers = {};
-for (const [id, spec] of Object.entries(LINES)) {
+const termBadges = [];
+// Draw outer ring L4 first, then radial lines so primary routes cross cleanly with halos.
+for (const id of ['L4', 'L3', 'L2', 'L1']) {
+  const spec = LINES[id];
   const halo = L.polyline(spec.path, {
-    pane: 'schematicLines', color: '#f6f5f0', weight: 13, lineCap: 'round', lineJoin: 'round', interactive: false,
+    pane: 'schematicLines', color: '#f4f2ec', weight: 13.5, lineCap: 'round', lineJoin: 'round', interactive: false,
   }).addTo(map);
   const core = L.polyline(spec.path, {
     pane: 'schematicLines', color: spec.color, weight: 8, lineCap: 'round', lineJoin: 'round', interactive: false,
   }).addTo(map);
   lineLayers[id] = { halo, core };
+  for (const pos of spec.terms) {
+    const el = L.DomUtil.create('span', 'term-badge', labelPane);
+    el.textContent = spec.badge;
+    el.style.background = spec.color;
+    termBadges.push({ line: id, pos, el });
+  }
 }
 
 let selectedId = null;
@@ -78,20 +117,26 @@ const stationEls = new Map();
 
 function selectStation(station) {
   selectedId = station ? station.id : null;
-  for (const [id, rec] of stationEls) {
-    rec.btn.setAttribute('aria-pressed', String(id === selectedId));
-  }
+  for (const [id, rec] of stationEls) rec.btn.setAttribute('aria-pressed', String(id === selectedId));
+  const badges = document.getElementById('station-badges');
   const name = document.getElementById('station-name');
   const meta = document.getElementById('station-meta');
+  badges.replaceChildren();
   if (!station) {
-    name.textContent = '点击任意站点查看线路';
-    meta.textContent = '无真实街网与比例尺 · 仅表达连接与换乘顺序';
+    name.textContent = '点击任意站点查看线路与换乘';
+    meta.textContent = '采用 0°/45°/90° 拓扑折线与简化水系，不含比例尺。';
     positionLabels();
     return;
   }
-  const labels = station.lines.map(id => LINES[id].name).join(' / ');
+  for (const id of station.lines) {
+    const b = document.createElement('span');
+    b.className = 'pill';
+    b.style.setProperty('--c', LINES[id].color);
+    b.textContent = LINES[id].badge;
+    badges.append(b);
+  }
   name.textContent = `${station.name}${station.lines.length > 1 ? ' · 换乘站' : ''}`;
-  meta.textContent = `${labels} · 示意拓扑位置，不用于实际导航`;
+  meta.textContent = `${station.lines.map(id => LINES[id].name).join(' / ')} · 示意拓扑位置，不用于导航`;
   positionLabels();
 }
 
@@ -103,17 +148,13 @@ for (const station of STATIONS) {
   btn.setAttribute('aria-label', `${station.name}（${station.lines.join('/')}）`);
   btn.setAttribute('aria-pressed', 'false');
   btn.style.setProperty('--node-color', LINES[station.lines[0]].color);
-  btn.addEventListener('click', event => {
-    event.stopPropagation();
-    selectStation(station);
-  });
+  btn.addEventListener('click', event => { event.stopPropagation(); selectStation(station); });
   L.DomEvent.disableClickPropagation(btn);
 
   const marker = L.marker(station.pos, {
     keyboard: false,
-    icon: L.divIcon({ className: `station-node${hub ? ' hub' : ''}`, html: btn, iconSize: [24, 24] }),
+    icon: L.divIcon({ className: `station-node${hub ? ' hub' : ''}`, html: btn, iconSize: [26, 26] }),
   }).addTo(map);
-
   const label = L.DomUtil.create('span', `station-label${hub ? ' hub' : ''}`, labelPane);
   label.textContent = station.name;
   stationEls.set(station.id, { station, marker, btn, label });
@@ -121,6 +162,15 @@ for (const station of STATIONS) {
 
 function positionLabels() {
   const overview = map.getZoom() <= -0.75;
+  const wPt = map.latLngToLayerPoint([310, 505]);
+  waterName.style.left = `${wPt.x}px`;
+  waterName.style.top = `${wPt.y}px`;
+  waterName.style.visibility = overview ? 'hidden' : 'visible';
+  for (const { pos, el } of termBadges) {
+    const pt = map.latLngToLayerPoint(pos);
+    el.style.left = `${pt.x}px`;
+    el.style.top = `${pt.y}px`;
+  }
   for (const { station, label } of stationEls.values()) {
     const show = !overview || station.major || station.id === selectedId;
     label.style.visibility = show ? 'visible' : 'hidden';
@@ -138,6 +188,7 @@ function applyFilters() {
     halo.setStyle({ opacity: on ? 1 : 0.14 });
     core.setStyle({ opacity: on ? 1 : 0.14 });
   }
+  for (const { line, el } of termBadges) el.classList.toggle('dim', !activeLines.has(line));
   for (const { station, marker, label } of stationEls.values()) {
     const on = station.lines.some(id => activeLines.has(id));
     marker.getElement()?.classList.toggle('dim', !on);
@@ -162,10 +213,7 @@ function resetView() {
   positionLabels();
 }
 
-document.getElementById('reset').addEventListener('click', () => {
-  selectStation(null);
-  resetView();
-});
+document.getElementById('reset').addEventListener('click', () => { selectStation(null); resetView(); });
 map.on('click', () => selectStation(null));
 map.on('moveend zoomend resize', positionLabels);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') selectStation(null); });

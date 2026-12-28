@@ -38,16 +38,15 @@ for (const [name, z] of Object.entries({ land: 240, buildings: 260, roads: 280, 
 const draw = (kind, pane, style) => L.geoJSON(context, {
   pane, interactive: false, filter: item => item.properties.kind === kind, style,
 }).addTo(map);
-// Roads carry the geography but the facilities are the subject, so the basemap is kept
-// a touch lighter than the delivery sample — enough hierarchy to read, not so loud it
-// competes with the categorical fills.
-draw('water', 'land', { fillColor: '#d2e2de', fillOpacity: .9, color: '#c2d4d0', weight: .5 });
-draw('park', 'land', { fillColor: '#e0e8d6', fillOpacity: .8, color: '#cfd9c6', weight: .5 });
-draw('building', 'buildings', { fillColor: '#e7e6df', fillOpacity: .7, color: '#deded4', opacity: .6, weight: .4 });
-draw('minor-road', 'roads', { color: '#dcd8cd', weight: 3, opacity: .7, lineCap: 'round', lineJoin: 'round' });
-draw('minor-road', 'roads', { color: '#fbfaf4', weight: 2, opacity: .95, lineCap: 'round', lineJoin: 'round' });
-draw('major-road', 'roads', { color: '#cfc7b6', weight: 6.5, opacity: .9, lineCap: 'round', lineJoin: 'round' });
-draw('major-road', 'roads', { color: '#fdfcf6', weight: 4.6, opacity: 1, lineCap: 'round', lineJoin: 'round' });
+// Roads carry the geography while crisp water/park/building figure-ground frames
+// the proportional cultural symbols without competing with categorical fills.
+draw('water', 'land', { fillColor: '#b2d3d9', fillOpacity: .96, color: '#8eb6bd', weight: .7 });
+draw('park', 'land', { fillColor: '#c9dfc7', fillOpacity: .92, color: '#aec8ab', weight: .6 });
+draw('building', 'buildings', { fillColor: '#d9dfdc', fillOpacity: .88, color: '#c4ccc8', opacity: .72, weight: .5 });
+draw('minor-road', 'roads', { color: '#cad1ce', weight: 3.2, opacity: .85, lineCap: 'round', lineJoin: 'round' });
+draw('minor-road', 'roads', { color: '#fcfdfd', weight: 2, opacity: 1, lineCap: 'round', lineJoin: 'round' });
+draw('major-road', 'roads', { color: '#b3bfba', weight: 7.2, opacity: .96, lineCap: 'round', lineJoin: 'round' });
+draw('major-road', 'roads', { color: '#ffffff', weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round' });
 
 function nameMarker(coordinates, text, className) {
   const span = document.createElement('span');
@@ -101,7 +100,7 @@ function updateMarkers() {
 function preventOverlap() {
   const names = siteNames.slice().sort((a, b) => Number(b.id === selected) - Number(a.id === selected)
     || b.visits - a.visits).map(item => ({ element: item.element, hidden: !activeCategories.has(item.category),
-      gap: Math.ceil(radiusFor(item.visits)) + (item.id === selected ? 9 : 5) }));
+      gap: Math.ceil(radiusFor(item.visits)) + (item.id === selected ? 10 : 7) }));
   layoutMapLabels(map.getContainer(), [...names, ...roadNames], {
     obstacles: document.querySelectorAll('.leaflet-sites-pane path, .map-heading, .map-key, .map-actions, .leaflet-control, .leaflet-popup'),
   });
@@ -193,7 +192,7 @@ for (const item of facilities.features) {
   const p = item.properties;
   const marker = L.circleMarker([item.geometry.coordinates[1], item.geometry.coordinates[0]], {
     pane: 'sites', renderer: siteRenderer, radius: radiusFor(p.annual_visits),
-    color: '#fbfaf4', weight: 2, fillColor: p.color, fillOpacity: 1,
+    color: '#ffffff', weight: 2.2, fillColor: p.color, fillOpacity: 1,
   }).bindPopup(popupContent(p), { offset: [0, -Math.ceil(radiusFor(p.annual_visits)) - 7],
     autoPanPadding: [16, 16], maxWidth: 300, className: 'facility-popup' });
   marker.feature = item;

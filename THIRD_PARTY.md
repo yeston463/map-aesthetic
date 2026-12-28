@@ -14,6 +14,10 @@ The [alpine atlas example](demo/alpine-atlas/README.md), its preview and the ski
 (Mt. Fuji / Fuji Five Lakes, 出典：国土地理院（基盤地図情報の数値標高モデルを加工）),
 both via [Mapterhorn](https://mapterhorn.com/attribution/), and features © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 (ODbL 1.0) via [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/).
+The [imagery inspection example](demo/imagery-inspection/README.md) and the
+[night operations example](demo/night-operations/README.md) use Hangzhou West Lake /
+Qiantang River rasters and features rendered from the same Mapterhorn DEM and
+OpenFreeMap / OpenStreetMap sources.
 The illustrative routes are fictional or simplified for demonstration. See [website credits](website/README.md) for the fonts and icons.
 The optional renderer uses NumPy, SciPy and Pillow; rebuilding the example inputs additionally uses
 mapbox-vector-tile and Shapely. The skill archive does not bundle those libraries.

@@ -1,0 +1,99 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "C1",
+        "title": "跨江通道 1",
+        "span_m": 1422,
+        "carriageway_segments": 2,
+        "bearing_deg": 244,
+        "mid": [
+          120.12128,
+          30.16138
+        ],
+        "ele_start_m": 3.5,
+        "ele_end_m": 2.0,
+        "source": "OSM road ∩ 钱塘江水域几何提取（不含桥名/流量/告警）"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.127907,
+            30.164235
+          ],
+          [
+            120.122581,
+            30.161919
+          ],
+          [
+            120.11462,
+            30.158616
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "C2",
+        "title": "跨江通道 2",
+        "span_m": 966,
+        "carriageway_segments": 1,
+        "bearing_deg": 337,
+        "mid": [
+          120.13457,
+          30.1954
+        ],
+        "ele_start_m": 8.0,
+        "ele_end_m": 2.5,
+        "source": "OSM road ∩ 钱塘江水域几何提取（不含桥名/流量/告警）"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.136568,
+            30.191415
+          ],
+          [
+            120.132562,
+            30.199386
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "C3",
+        "title": "跨江通道 3",
+        "span_m": 1097,
+        "carriageway_segments": 5,
+        "bearing_deg": 331,
+        "mid": [
+          120.17501,
+          30.20986
+        ],
+        "ele_start_m": 7.5,
+        "ele_end_m": 1.5,
+        "source": "OSM road ∩ 钱塘江水域几何提取（不含桥名/流量/告警）"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.17777,
+            30.205542
+          ],
+          [
+            120.172243,
+            30.214177
+          ]
+        ]
+      }
+    }
+  ]
+}

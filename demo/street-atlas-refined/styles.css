@@ -1,7 +1,7 @@
 :root {
   --paper: #f4f1e8;
   --surface: #fffdf7;
-  --map-ground: #ecebdf;
+  --map-ground: #f1ede2;
   --ink: #222b27;
   --ink-soft: #5d665f;
   --ink-faint: #6a7067;
@@ -74,12 +74,12 @@ button:focus-visible, a:focus-visible, .map:focus-visible { outline: 2px solid v
 .site-mark.route { border-color: var(--red); background: var(--surface); color: var(--red-deep); }
 .site-mark.route.alert { background: var(--alert); border-color: var(--alert); color: var(--surface); }
 .site-mark.alert { border-color: var(--alert); background: var(--alert); color: var(--surface); }
-.site-copy { display: grid; gap: 3px; min-width: 0; }
+.site-copy { flex: 1; display: grid; gap: 3px; min-width: 0; }
 .site-copy b { font-size: 12px; line-height: 1.4; font-weight: 600; }
 .site-copy small { color: var(--ink-soft); font-size: 10px; }
-.site-value { margin-left: auto; display: grid; gap: 2px; text-align: right; white-space: nowrap; color: var(--ink-soft); }
+.site-value { flex: none; margin-left: auto; display: flex; align-items: baseline; gap: 2px; white-space: nowrap; color: var(--ink-soft); }
 .site-value b { color: #2c3630; font: 500 13px/1 var(--mono); font-variant-numeric: tabular-nums; }
-.site-value em { font-style: normal; font-size: 9px; }
+.site-value em { font-style: normal; font-size: 9.5px; }
 .side-foot { margin: 16px 25px 22px; padding-top: 12px; border-top: 1px solid var(--line-soft); color: var(--ink-soft); font-size: 10px; line-height: 1.7; }
 
 /* ---------- map plate ---------- */

@@ -1,8 +1,9 @@
-// Imagery / field inspection sample: original pixels stay strictly untinted
-// and unfilled inside every ROI. Annotations sit outside the inspected box.
+// Imagery / field inspection sample using a real Hangzhou West Lake raster
+// rendered from Mapterhorn DEM + OpenFreeMap/OSM vectors. Original pixels stay
+// strictly untinted and unfilled inside every ROI; callouts sit outside boxes.
 
-const W = 1024;
-const H = 768;
+const W = 896;
+const H = 640;
 // Leaflet CRS.Simple maps [y, x] with y increasing upward.
 const toLatLng = ([x, y]) => [H - y, x];
 const BOUNDS = L.latLngBounds([0, 0], [H, W]);
@@ -10,37 +11,37 @@ const BOUNDS = L.latLngBounds([0, 0], [H, W]);
 const ROIS = [
   {
     id: 'ROI-01',
-    name: '疑似河岸侵蚀',
+    name: '西湖 · 小瀛洲岛岸线',
     color: '#ff9f43',
-    status: '待复核',
-    confidence: '0.82',
-    box: [[445, 222], [515, 222], [515, 304], [445, 304]],
-    anchor: [480, 222],
-    callout: [480, 170],
-    note: '保持原像元不做伪彩渲染，便于核对岸线裸土与水面边界。',
+    status: '岸线核查',
+    tag: '岛体',
+    box: [[375, 266], [436, 266], [436, 326], [375, 326]],
+    anchor: [436, 286],
+    callout: [548, 250],
+    note: '保持小瀛洲（三潭印月）原像元无染色，核对环岛水体与内湖岸线是否完整。',
   },
   {
     id: 'ROI-02',
-    name: '园区围挡核查',
+    name: '北高峰—飞来峰山脊',
     color: '#5ec9e8',
-    status: '可见',
-    confidence: '0.94',
-    box: [[650, 280], [842, 280], [842, 422], [650, 422]],
-    anchor: [746, 280],
-    callout: [746, 228],
-    note: '矩形空心细线仅框出核查边界，内部屋顶与地面阴影完全保留。',
+    status: '高程核查',
+    tag: '山脊',
+    box: [[92, 212], [202, 212], [202, 344], [92, 344]],
+    anchor: [164, 212],
+    callout: [236, 166],
+    note: '空心细框框出北高峰（313 m）至飞来峰（170 m）山谷过渡，不叠加遮罩。',
   },
   {
     id: 'ROI-03',
-    name: '云层遮蔽区',
+    name: '钱塘江主桥跨段',
     color: '#e6ecf0',
-    status: '掩膜缺失',
-    confidence: '遮蔽',
+    status: '通道核查',
+    tag: '跨江',
     dashed: '6 5',
-    box: [[120, 240], [312, 240], [312, 372], [120, 372]],
-    anchor: [216, 240],
-    callout: [216, 186],
-    note: '缺失/遮蔽区域单独用虚线框标注，不与正常地物混淆。',
+    box: [[568, 426], [642, 426], [642, 530], [568, 530]],
+    anchor: [605, 426],
+    callout: [605, 382],
+    note: '虚线框标记主干跨江通道与两岸衔接处，便于核查道路连续性与江面边界。',
   },
 ];
 
@@ -55,9 +56,9 @@ const map = L.map('map', {
 L.control.zoom({ position: 'topright', zoomInTitle: '放大', zoomOutTitle: '缩小' }).addTo(map);
 L.control.attribution({ prefix: '<a href="https://leafletjs.com/">Leaflet</a>' })
   .addTo(map)
-  .addAttribution('合成示例影像（非真实地物） · 2.0 m/px · 原像素无染色');
+  .addAttribution('Elevation via Mapterhorn · © OpenStreetMap contributors via OpenFreeMap · 原像素无染色');
 
-const imageLayer = L.imageOverlay('./data/scene.png', BOUNDS, { interactive: false });
+const imageLayer = L.imageOverlay('./data/scene.webp', BOUNDS, { interactive: false });
 const overlayGroup = L.layerGroup().addTo(map);
 const calloutPane = map.createPane('roiCallouts');
 calloutPane.style.zIndex = 460;
@@ -85,15 +86,22 @@ function selectRoi(id, focus = true) {
     const active = roi.id === id;
     btn.setAttribute('aria-pressed', String(active));
     poly.setStyle({ weight: active ? 3 : 2, color: active ? '#f0c24b' : roi.color });
-    leader.setStyle({ opacity: active ? 1 : 0.8 });
+    leader.setStyle({ opacity: active ? 1 : 0.85 });
   }
   const rec = records.get(id);
   if (!rec) {
-    detailEl.textContent = '选择目标可将核查框居中放大。框内不填充底色，标注引出框外，避免遮盖原始像素。';
+    detailEl.textContent = '点击任意目标将核查框居中放大。框内严格不填充底色，标注引出框外，避免遮挡原始像素。';
   } else {
     detailEl.textContent = `${rec.roi.id} · ${rec.roi.name}（${rec.roi.status}）：${rec.roi.note}`;
     if (focus) {
-      map.fitBounds(rec.poly.getBounds(), { padding: [90, 90], maxZoom: window.innerWidth <= 760 ? 0.5 : 1.5, animate: false });
+      const targetBounds = L.latLngBounds(rec.roi.box.map(toLatLng)).extend(toLatLng(rec.roi.callout));
+      const narrow = window.innerWidth <= 760;
+      map.fitBounds(targetBounds, {
+        paddingTopLeft: [narrow ? 56 : 90, narrow ? 50 : 72],
+        paddingBottomRight: [narrow ? 88 : 175, narrow ? 50 : 72],
+        maxZoom: narrow ? 0.5 : 1.5,
+        animate: false,
+      });
     }
   }
   renderCallouts();
@@ -124,7 +132,7 @@ for (const roi of ROIS) {
   btn.type = 'button';
   btn.dataset.roi = roi.id;
   btn.setAttribute('aria-pressed', 'false');
-  btn.innerHTML = `<i style="--c:${roi.color}"></i><span>${roi.name}</span><small>${roi.confidence}</small>`;
+  btn.innerHTML = `<i style="--c:${roi.color}"></i><span>${roi.name}</span><small>${roi.tag}</small>`;
   btn.addEventListener('click', () => {
     if (!overlayVisible) setOverlay(true);
     selectRoi(roi.id, true);
@@ -143,7 +151,7 @@ function setOverlay(visible) {
 }
 
 function resetView() {
-  map.fitBounds(BOUNDS, { padding: [18, 18], animate: false });
+  map.fitBounds(BOUNDS, { padding: window.innerWidth <= 760 ? [8, 8] : [14, 14], animate: false });
   renderCallouts();
 }
 
@@ -162,7 +170,7 @@ imageLayer.once('load', () => {
 });
 imageLayer.once('error', () => {
   const ready = document.querySelector('[data-testid="ready"]');
-  ready.textContent = '影像载入失败。';
+  ready.textContent = '图幅载入失败。';
   ready.dataset.state = 'error';
 });
 resetView();

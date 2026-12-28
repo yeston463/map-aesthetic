@@ -29,19 +29,19 @@ const draw = (kind, pane, style) => L.geoJSON(context, {
 }).addTo(map);
 
 /* ---------- basemap ---------- */
-draw('water', 'land', { fillColor: '#c6dbd5', fillOpacity: .94, color: '#b5ceca', weight: .5 });
-draw('park', 'land', { fillColor: '#dae3d4', fillOpacity: .9, color: '#c7d6c6', weight: .5 });
-draw('building', 'buildings', { fillColor: '#e2e0d4', fillOpacity: .85, color: '#d8d8cd', opacity: .65, weight: .5 });
-draw('minor-road', 'roads', { color: '#d3cec1', weight: 3.4, opacity: .75, lineCap: 'round', lineJoin: 'round' });
-draw('minor-road', 'roads', { color: '#fbfaf3', weight: 2.2, opacity: 1, lineCap: 'round', lineJoin: 'round' });
-draw('major-road', 'roads', { color: '#cbbb9c', weight: 7.4, opacity: .92, lineCap: 'round', lineJoin: 'round' });
-draw('major-road', 'roads', { color: '#fffdf5', weight: 5.2, opacity: 1, lineCap: 'round', lineJoin: 'round' });
+draw('water', 'land', { fillColor: '#b0cdd6', fillOpacity: .96, color: '#8eb2be', weight: .7 });
+draw('park', 'land', { fillColor: '#cfe0c2', fillOpacity: .92, color: '#b7cea8', weight: .6 });
+draw('building', 'buildings', { fillColor: '#e1dacb', fillOpacity: .9, color: '#cdc5b3', opacity: .72, weight: .55 });
+draw('minor-road', 'roads', { color: '#d0c7b4', weight: 3.5, opacity: .85, lineCap: 'round', lineJoin: 'round' });
+draw('minor-road', 'roads', { color: '#fffef9', weight: 2.1, opacity: 1, lineCap: 'round', lineJoin: 'round' });
+draw('major-road', 'roads', { color: '#bcae92', weight: 7.8, opacity: .96, lineCap: 'round', lineJoin: 'round' });
+draw('major-road', 'roads', { color: '#fffdf5', weight: 5.4, opacity: 1, lineCap: 'round', lineJoin: 'round' });
 
 /* ---------- route + stops ---------- */
 const routeCoordinates = route.features[0].geometry.coordinates.map(([lon, lat]) => [lat, lon]);
 const routePolyline = L.layerGroup([
-  L.polyline(routeCoordinates, { pane: 'route', color: '#fffdf7', opacity: 1, weight: 8, lineJoin: 'round', lineCap: 'round', interactive: false }),
-  L.polyline(routeCoordinates, { pane: 'route', color: '#a9432f', opacity: .96, weight: 3.4, lineJoin: 'round', lineCap: 'round', interactive: false }),
+  L.polyline(routeCoordinates, { pane: 'route', color: '#fffdf7', opacity: 1, weight: 8.6, lineJoin: 'round', lineCap: 'round', interactive: false }),
+  L.polyline(routeCoordinates, { pane: 'route', color: '#a63a28', opacity: .98, weight: 3.8, lineJoin: 'round', lineCap: 'round', interactive: false }),
 ]);
 const routeLayers = L.layerGroup([routePolyline]).addTo(map);
 
